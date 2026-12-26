@@ -2094,6 +2094,12 @@ main a[class~="group"][class~="no-underline"] {
     height: 36px;
   }
 
+  .mirror-premium main h1,
+  .mirror-premium main h2,
+  .mirror-premium main h3 {
+    overflow-wrap: anywhere;
+  }
+
   .mirror-premium .mirror-mobile-nav {
     display: block;
     position: sticky;
