@@ -222,19 +222,6 @@ html {
   border-block: 1px solid rgba(88, 66, 56, 0.16);
 }
 
-.premium-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, transparent, black 15%, black 75%, transparent);
-}
-
 .premium-section::after {
   content: "";
   position: absolute;

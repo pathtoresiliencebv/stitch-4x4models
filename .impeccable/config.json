@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "src/lib/puck/config.tsx"
+        ],
+        "createdAt": "2026-12-26T23:39:04.221Z",
+        "reason": "Codex review: selected icons are white on blue and unselected icons use slate 700 on slate 100."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "public/mirror-overrides.css"
+        ],
+        "createdAt": "2026-12-26T23:39:04.255Z",
+        "reason": "Codex review: the left rule marks an editorial blockquote in article text."
+      }
+    ]
+  }
+}
