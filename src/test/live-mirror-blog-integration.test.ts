@@ -15,6 +15,15 @@ const publishedPost = {
   published_at: "2026-08-24T12:00:00.000Z",
 };
 
+const publishedJournalPost = {
+  ...publishedPost,
+  id: "live-journal",
+  title: "Journalbericht rechtstreeks uit Base44",
+  slug: "journalbericht-base44",
+  journal_category: "NIEUWS",
+  published_at: "2026-08-25T12:00:00.000Z",
+};
+
 function responseForUrl(url: string) {
   if (url.includes("/entities/BlogPost?")) {
     return new Response(JSON.stringify({ records: [publishedPost] }), {
@@ -62,6 +71,97 @@ describe("live mirror BlogPost integration", () => {
     expect(JSON.parse(blogUrl.searchParams.get("q") || "{}")).toEqual({
       status: "published",
       is_product: false,
+    });
+  });
+
+  it("keeps BlogPost cards visible with structured CMS sections but no duplicate WebsiteCards", async () => {
+    process.env.BASE44_MIRROR_ENABLED = "true";
+    const collectionCards = Array.from({ length: 4 }, (_value, index) => ({
+      id: `collection-${index + 1}`,
+      page_slug: "home",
+      section_key: "uitgelichte-collecties",
+      card_type: "collection",
+      title: `CMS collectie ${index + 1}`,
+      href: index === 0 ? "/collecties" : `/collecties/cms-${index + 1}`,
+      image_url: `/images/collections/collection-${index + 1}.jpg`,
+      status: "published",
+      sort_order: index + 1,
+      locale: "nl",
+    }));
+    const recordsByEntity: Record<string, unknown[]> = {
+      BlogPost: [publishedPost, publishedJournalPost],
+      WebsitePage: [{
+        id: "home-page",
+        slug: "home",
+        title: "4x4models",
+        status: "published",
+      }],
+      WebsiteSection: [
+        {
+          id: "collections-section",
+          page_slug: "home",
+          section_key: "uitgelichte-collecties",
+          section_type: "card_grid",
+          title: "Uitgelichte collecties",
+          image_url: "/images/hero/homepage.jpg",
+          status: "published",
+          sort_order: 1,
+          locale: "nl",
+        },
+        {
+          id: "journal-section",
+          page_slug: "home",
+          section_key: "uit-het-journal",
+          section_type: "article_grid",
+          title: "Uit het journal",
+          image_url: "/images/hero/homepage.jpg",
+          status: "published",
+          sort_order: 2,
+          locale: "nl",
+        },
+        {
+          id: "blog-section",
+          page_slug: "home",
+          section_key: "uitgelichte-artikelen",
+          section_type: "article_grid",
+          title: "Uitgelichte artikelen",
+          image_url: "/images/hero/homepage.jpg",
+          status: "published",
+          sort_order: 3,
+          locale: "nl",
+        },
+      ],
+      WebsiteCard: collectionCards,
+      SiteContent: [],
+    };
+    vi.stubGlobal("fetch", vi.fn((input: string | URL | Request) => {
+      const entity = String(input).match(/\/entities\/([^?]+)/)?.[1] || "";
+      return Promise.resolve(new Response(JSON.stringify({ records: recordsByEntity[entity] || [] }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      }));
+    }));
+
+    const response = await GET(
+      new Request("https://www.4x4models.com/nl"),
+      { params: Promise.resolve({ path: ["nl"] }) },
+    );
+    const html = await response.text();
+    const $ = cheerio.load(html);
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("x-mirror-source")).toBe("base44-structured");
+    expect(response.headers.get("x-cms-blogposts")).toBe("2");
+    expect(response.headers.get("x-cms-carousels")).toBe("1");
+    expect($(".cms-blog-home-grid[data-cms-blog-grid='journal'] > .cms-blog-card-slide")).toHaveLength(1);
+    expect($(".cms-blog-home-grid[data-cms-blog-grid='blog'] > .cms-blog-card-slide")).toHaveLength(1);
+    expect($('a[href="/nl/journal/journalbericht-base44"]')).toHaveLength(1);
+    expect($('a[href="/nl/blog/automatisch-gepubliceerd"]')).toHaveLength(1);
+    expect($(".bg-sky-soft")).toHaveLength(0);
+    expect($("[data-cms-image='/images/hero/homepage.jpg']")).toHaveLength(0);
+    expect($("[data-mirror-carousel-kind='collections'] .mirror-carousel__slide")).toHaveLength(4);
+    $("[data-mirror-carousel-kind='collections'] .mirror-carousel__slide").each((_index, slide) => {
+      expect($(slide).children("a[href]")).toHaveLength(1);
     });
   });
 

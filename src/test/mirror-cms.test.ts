@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import * as cheerio from "cheerio";
 import { applyMirrorCmsContent, mirrorCmsFallbackBundle } from "@/lib/mirror-cms";
 
 const shell = `<!doctype html>
@@ -269,5 +270,30 @@ describe("mirror CMS structured rendering", () => {
     expect(result.html).toContain('src="/images/journal/defender-octa-2026-update.jpg"');
     expect(result.html).toContain('alt="Land Rover Defender OCTA"');
     expect(result.html).toContain("Managed card");
+  });
+
+  it("does not append a standalone hero image below a CMS card grid", () => {
+    const result = applyMirrorCmsContent(shell, {
+      page: { id: "page-1", slug: "merken", title: "Merken" },
+      sections: [{
+        id: "grid-section",
+        page_slug: "merken",
+        section_key: "brand-grid",
+        section_type: "brand_grid",
+        title: "Merken uit het CMS",
+        image_url: "/images/hero/homepage.jpg",
+        image_alt: "Decoratief overzicht",
+        status: "published",
+      }],
+      cards: [],
+      globalContent: [],
+      pageContent: [],
+    }, "/merken");
+    const $ = cheerio.load(result.html);
+    const section = $('[data-cms-section-key="brand-grid"]');
+
+    expect(section.find(".cms-managed-section__image")).toHaveLength(0);
+    expect(section.attr("data-cms-image")).toBeUndefined();
+    expect(section.attr("style") || "").not.toContain("--cms-section-photo");
   });
 });

@@ -14,6 +14,13 @@ describe("CMS image helpers", () => {
       .toBe("/images/brands/hummer.jpg");
   });
 
+  it("allows Base44 uploads while rejecting malformed or insecure sources", () => {
+    const photo = "https://media.base44.com/images/public/4x4/photo.webp";
+    expect(normalizeCmsImageUrl(photo)).toBe(photo);
+    expect(normalizeCmsImageUrl(photo.replace("https:", "http:"))).toBe("");
+    expect(normalizeCmsImageUrl("//foreign.example/banner.jpg")).toBe("");
+  });
+
   it("rejects expired demo images so admin previews can fall back", () => {
     expect(normalizeCmsImageUrl("https://lh3.googleusercontent.com/aida-public/demo"))
       .toBe("");

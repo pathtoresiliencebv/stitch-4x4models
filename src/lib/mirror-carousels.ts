@@ -7,28 +7,82 @@ export type MirrorCarouselApplyResult = {
   applied: number;
 };
 
-function isVehicleHref(href?: string) {
-  if (!href) return false;
-  return href.replace(/^\/(?:nl|en)/, "").startsWith("/merken/");
+type CarouselKind = "brands" | "collections";
+
+function stripLocale(href?: string) {
+  return String(href || "")
+    .replace(/^\/(?:nl|en)(?=\/|$)/, "")
+    .split(/[?#]/)[0]
+    .replace(/\/$/, "");
+}
+
+function isBrandHref(href?: string) {
+  const pathname = stripLocale(href);
+  return pathname === "/merken" || pathname.startsWith("/merken/");
+}
+
+function isCollectionHref(href?: string) {
+  const pathname = stripLocale(href);
+  return pathname === "/collecties" || pathname.startsWith("/collecties/");
+}
+
+function isVisualCard(
+  $: cheerio.CheerioAPI,
+  element: Element,
+  kind: CarouselKind,
+) {
+  const anchor = $(element);
+  const href = anchor.attr("href");
+  const matchingHref = kind === "brands" ? isBrandHref(href) : isCollectionHref(href);
+  if (!matchingHref) return false;
+  return anchor.is(".group.no-underline") || anchor.find("img").length > 0;
+}
+
+function cardElements(
+  $: cheerio.CheerioAPI,
+  root: cheerio.Cheerio<Element>,
+  kind: CarouselKind,
+) {
+  return root.find("a[href]").filter((_index, element) => (
+    isVisualCard($, element as Element, kind)
+  ));
+}
+
+function sectionCarouselKind(
+  $: cheerio.CheerioAPI,
+  section: cheerio.Cheerio<Element>,
+): CarouselKind | undefined {
+  const heading = section.find("h1, h2, h3").first().text().replace(/\s+/g, " ").trim().toLowerCase();
+  const collectionCards = cardElements($, section, "collections");
+  if (
+    collectionCards.length >= 4 &&
+    /(?:uitgelichte collecties|featured collections)/.test(heading)
+  ) {
+    return "collections";
+  }
+  return cardElements($, section, "brands").length >= 4 ? "brands" : undefined;
 }
 
 function cardTrack(
   $: cheerio.CheerioAPI,
   section: cheerio.Cheerio<Element>,
+  kind: CarouselKind,
 ) {
-  const firstCard = section.find("a[href]").filter((_index, element) => (
-    isVehicleHref($(element).attr("href"))
-  )).first();
-  if (!firstCard.length) return undefined;
-  const wrapper = firstCard.parent();
-  const parent = wrapper.parent();
-  const wrapperVehicleCount = wrapper.find("a[href]").filter((_index, element) => (
-    isVehicleHref($(element).attr("href"))
-  )).length;
-  if (wrapperVehicleCount >= 4) return wrapper as cheerio.Cheerio<Element>;
-  return (parent.find("a[href]").filter((_index, element) => (
-    isVehicleHref($(element).attr("href"))
-  )).length >= 4 ? parent : wrapper) as cheerio.Cheerio<Element>;
+  const cards = cardElements($, section, kind);
+  if (cards.length < 4) return undefined;
+
+  let candidate = cards.first().parent() as cheerio.Cheerio<Element>;
+  while (candidate.length && !candidate.is(section)) {
+    const candidateCards = cardElements($, candidate, kind);
+    if (
+      candidateCards.length === cards.length &&
+      (candidate.is(".grid, ul, ol, [data-carousel-track]") || candidate.hasClass("cms-managed-grid"))
+    ) {
+      return candidate;
+    }
+    candidate = candidate.parent() as cheerio.Cheerio<Element>;
+  }
+  return undefined;
 }
 
 function safeId(value: string) {
@@ -38,6 +92,22 @@ function safeId(value: string) {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "") || "models";
+}
+
+function fallbackLabel(kind: CarouselKind, locale: Locale) {
+  if (kind === "collections") return locale === "nl" ? "4x4-collecties" : "4x4 collections";
+  return locale === "nl" ? "4x4-modellen" : "4x4 models";
+}
+
+function controlLabels(kind: CarouselKind, locale: Locale) {
+  if (kind === "collections") {
+    return locale === "nl"
+      ? { previous: "Vorige collecties", next: "Volgende collecties" }
+      : { previous: "Previous collections", next: "Next collections" };
+  }
+  return locale === "nl"
+    ? { previous: "Vorige modellen", next: "Volgende modellen" }
+    : { previous: "Previous models", next: "Next models" };
 }
 
 export function applyVehicleCarousels(
@@ -50,26 +120,14 @@ export function applyVehicleCarousels(
 
   $("main section").each((_sectionIndex, sectionElement) => {
     const section = $(sectionElement);
-    const vehicleLinks = section.find("a[href]").filter((_index, element) => (
-      isVehicleHref($(element).attr("href"))
-    ));
-    if (vehicleLinks.length < 4) return;
-    const track = cardTrack($, section);
+    const kind = sectionCarouselKind($, section);
+    if (!kind) return;
+    const track = cardTrack($, section, kind);
     const trackElement = track?.get(0);
     if (!track?.length || !trackElement || usedTracks.has(trackElement)) return;
 
-    track.children("a[href]").filter((_index, element) => (
-      isVehicleHref($(element).attr("href"))
-    )).each((_index, element) => {
-      $(element).wrap('<div class="mirror-carousel__item"></div>');
-    });
-
-    const slides = track.children().filter((_index, element) => (
-      $(element).find("a[href]").filter((_linkIndex, link) => (
-        isVehicleHref($(link).attr("href"))
-      )).length > 0
-    ));
-    if (slides.length < 4) return;
+    const cards = cardElements($, track, kind).toArray();
+    if (cards.length < 4) return;
 
     usedTracks.add(trackElement);
     const trackHeadings = new Set(track.find("h1, h2, h3").toArray());
@@ -84,29 +142,33 @@ export function applyVehicleCarousels(
       role: "region",
       "aria-roledescription": locale === "nl" ? "carrousel" : "carousel",
       "data-mirror-carousel": "true",
+      "data-mirror-carousel-kind": kind,
     };
     if (headingId) regionAttributes["aria-labelledby"] = headingId;
-    else regionAttributes["aria-label"] = locale === "nl" ? "4x4-modellen" : "4x4 models";
+    else regionAttributes["aria-label"] = fallbackLabel(kind, locale);
     section
       .addClass("mirror-carousel-section")
       .attr(regionAttributes);
+
     track
+      .empty()
       .addClass("mirror-carousel__track")
       .attr({ id: `${carouselId}-track`, "data-carousel-track": "true" });
-    slides.each((slideIndex, slideElement) => {
-      $(slideElement)
+    cards.forEach((cardElement, slideIndex) => {
+      const slide = $("<div>")
         .addClass("mirror-carousel__slide")
         .attr({
           role: "group",
-          "aria-roledescription": locale === "nl" ? "slide" : "slide",
+          "aria-roledescription": "slide",
           "aria-label": locale === "nl"
-            ? `${slideIndex + 1} van ${slides.length}`
-            : `${slideIndex + 1} of ${slides.length}`,
+            ? `${slideIndex + 1} van ${cards.length}`
+            : `${slideIndex + 1} of ${cards.length}`,
         });
+      slide.append($(cardElement));
+      track.append(slide);
     });
 
-    const previousLabel = locale === "nl" ? "Vorige modellen" : "Previous models";
-    const nextLabel = locale === "nl" ? "Volgende modellen" : "Next models";
+    const labels = controlLabels(kind, locale);
     const controls = $("<div>").addClass("mirror-carousel__controls").attr("data-carousel-controls", "true");
     $("<p>")
       .addClass("mirror-carousel__status sr-only")
@@ -115,12 +177,12 @@ export function applyVehicleCarousels(
     const buttons = $("<div>").addClass("mirror-carousel__buttons");
     $("<button>")
       .addClass("mirror-carousel__button mirror-carousel__button--previous")
-      .attr({ type: "button", "aria-label": previousLabel, "aria-controls": `${carouselId}-track`, "data-carousel-previous": "true" })
+      .attr({ type: "button", "aria-label": labels.previous, "aria-controls": `${carouselId}-track`, "data-carousel-previous": "true" })
       .html('<span aria-hidden="true">←</span>')
       .appendTo(buttons);
     $("<button>")
       .addClass("mirror-carousel__button mirror-carousel__button--next")
-      .attr({ type: "button", "aria-label": nextLabel, "aria-controls": `${carouselId}-track`, "data-carousel-next": "true" })
+      .attr({ type: "button", "aria-label": labels.next, "aria-controls": `${carouselId}-track`, "data-carousel-next": "true" })
       .html('<span aria-hidden="true">→</span>')
       .appendTo(buttons);
     controls.append(buttons);

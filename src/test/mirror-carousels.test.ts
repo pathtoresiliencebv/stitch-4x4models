@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import * as cheerio from "cheerio";
 import { applyVehicleCarousels } from "@/lib/mirror-carousels";
 
 const vehicleCards = Array.from({ length: 5 }, (_, index) => `
@@ -42,9 +43,47 @@ describe("accessible 4x4 carousels", () => {
   it("enhances the real mirrored homepage model grid", () => {
     const homepage = readFileSync("src/data/live-mirror/pages/__root__.html", "utf8");
     const result = applyVehicleCarousels(homepage, "nl");
+    const $ = cheerio.load(result.html);
     expect(result.applied).toBeGreaterThan(0);
     expect(result.html).toContain("Uitgelichte merken");
     expect(result.html).toContain("mirror-carousel__track");
+    $(".mirror-carousel__slide").each((_index, slide) => {
+      expect($(slide).children("a[href]")).toHaveLength(1);
+    });
+  });
+
+  it("turns a four-card featured collection grid into one card per slide", () => {
+    const collections = `<!doctype html><html><body><main><section>
+      <h2>Uitgelichte collecties</h2>
+      <div class="grid">
+        <div><a class="group no-underline" href="/collecties"><img src="/all.jpg" alt=""><h3>Alle collecties</h3></a><a class="group no-underline" href="/collecties/woestijn"><img src="/desert.jpg" alt=""><h3>Woestijn</h3></a></div>
+        <div><a class="group no-underline" href="/collecties/amerikaans"><img src="/us.jpg" alt=""><h3>Amerikaans</h3></a></div>
+        <div><a class="group no-underline" href="/collecties/overlanding"><img src="/overland.jpg" alt=""><h3>Overlanding</h3></a></div>
+      </div>
+    </section></main></body></html>`;
+    const result = applyVehicleCarousels(collections, "nl");
+    const $ = cheerio.load(result.html);
+
+    expect(result.applied).toBe(1);
+    expect($('[data-mirror-carousel-kind="collections"]')).toHaveLength(1);
+    expect($(".mirror-carousel__slide")).toHaveLength(4);
+    expect($('[aria-label="Vorige collecties"]')).toHaveLength(1);
+    $(".mirror-carousel__slide").each((_index, slide) => {
+      expect($(slide).children("a[href]")).toHaveLength(1);
+    });
+  });
+
+  it("does not misclassify prose with inline brand links as a carousel", () => {
+    const article = `<!doctype html><html><body><main><section class="prose-article">
+      <h1>Vier systemen uitgelegd</h1>
+      <p><a href="/merken/toyota">Toyota</a>, <a href="/merken/jeep">Jeep</a>,
+      <a href="/merken/land-rover">Land Rover</a> en <a href="/merken/mercedes-benz">Mercedes-Benz</a>
+      gebruiken elk een andere aanpak.</p>
+    </section></main></body></html>`;
+    const result = applyVehicleCarousels(article, "nl");
+
+    expect(result.applied).toBe(0);
+    expect(result.html).not.toContain("mirror-carousel__track");
   });
 
   it("enhances the flatter card structure on the real brands page", () => {

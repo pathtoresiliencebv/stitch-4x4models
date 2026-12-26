@@ -51,6 +51,10 @@ function hasManagedMarkup(value?: string | null) {
   return /<(?:p|h[1-6]|ul|ol|li|blockquote|strong|em|a|figure|img|table)\b/i.test(value || "");
 }
 
+function supportsStandaloneSectionImage(sectionType?: string | null) {
+  return ["hero", "text", "media", "feature"].includes(sectionType || "text");
+}
+
 function slugify(value?: string | null) {
   return plainText(value)
     .toLowerCase()
@@ -387,19 +391,21 @@ function applySection(
   const normalizedImage = normalizeCmsImageUrl(section.image_url);
   if (normalizedImage) {
     let image = target.find("img").filter((_index, item) => $(item).closest("a").length === 0).first();
-    if (!image.length) {
+    if (!image.length && supportsStandaloneSectionImage(section.section_type)) {
       image = ($("<img>")
         .addClass("cms-managed-section__image")
         .attr({ loading: "lazy", decoding: "async" })) as cheerio.Cheerio<Element>;
       target.append(image);
     }
-    image.attr("src", normalizedImage);
-    image.removeAttr("srcset");
-    if (section.image_alt || section.title) {
-      image.attr("alt", plainText(section.image_alt || section.title));
+    if (image.length) {
+      image.attr("src", normalizedImage);
+      image.removeAttr("srcset");
+      if (section.image_alt || section.title) {
+        image.attr("alt", plainText(section.image_alt || section.title));
+      }
+      target.attr("data-cms-image", normalizedImage);
+      target.css("--cms-section-photo", `url('${normalizedImage.replace(/['"\\]/g, "")}')`);
     }
-    target.attr("data-cms-image", normalizedImage);
-    target.css("--cms-section-photo", `url('${normalizedImage.replace(/['"\\]/g, "")}')`);
   }
 
   if (section.cta_url) {
@@ -499,7 +505,7 @@ function createManagedSection(
   }
 
   const normalizedImage = normalizeCmsImageUrl(section.image_url);
-  if (normalizedImage) {
+  if (normalizedImage && supportsStandaloneSectionImage(section.section_type)) {
     $("<img>")
       .attr({
         src: normalizedImage,

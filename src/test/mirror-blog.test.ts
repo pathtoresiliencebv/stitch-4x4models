@@ -125,6 +125,38 @@ describe("published Base44 blog rendering", () => {
     expect($(".cms-blog-detail__content img").attr("alt")).toBe("Afbeelding bij Nieuwe gepubliceerde 4x4-test");
   });
 
+  it("removes a CMS body heading that duplicates the article title", () => {
+    const duplicateTitleRecords: BlogPost[] = [{
+      ...records[0],
+      content: "<h1>Nieuwe gepubliceerde 4x4-test</h1><p>Inleiding.</p><h2>Techniek</h2><p>Uitleg.</p>",
+    }];
+    const result = applyPublishedBlogPosts(shell, duplicateTitleRecords, "/nl/blog/nieuwe-4x4-test", "nl");
+    const $ = cheerio.load(result.html);
+
+    expect($("main h1")).toHaveLength(1);
+    expect($(".cms-blog-detail__content h2").map((_index, heading) => $(heading).text()).get())
+      .toEqual(["Techniek"]);
+  });
+
+  it("replaces the broken homepage journal strip with a clean CMS card grid", () => {
+    const homepage = `<!doctype html><html><body><main>
+      <section>
+        <h2>Uit het journal</h2>
+        <div class="bg-sky-soft"><div class="flex"><a href="/journal/oud">Oude ticker</a></div></div>
+        <div class="cms-managed-grid"><a class="group no-underline" href="/journal/oud">Oude kaart</a></div>
+      </section>
+    </main></body></html>`;
+    const result = applyPublishedBlogPosts(homepage, records, "/nl", "nl");
+    const $ = cheerio.load(result.html);
+
+    expect(result.applied).toBe(1);
+    expect($(".bg-sky-soft")).toHaveLength(0);
+    expect($(".cms-blog-home-grid > .cms-blog-card-slide")).toHaveLength(1);
+    expect($(".cms-blog-home-grid > .cms-blog-card-slide > a.cms-blog-card").attr("href"))
+      .toBe("/journal/trailnieuws");
+    expect($("main").text()).not.toContain("Oude ticker");
+  });
+
   it("turns plain-text CMS copy into readable paragraphs", () => {
     const plainTextRecords: BlogPost[] = [{
       ...records[0],

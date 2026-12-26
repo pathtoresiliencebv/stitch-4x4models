@@ -63,7 +63,7 @@ export function normalizeCmsImageUrl(value?: string | null) {
 
   try {
     const url = new URL(trimmed);
-    if (url.hostname === "media.base44.com") return url.toString();
+    if (!isTrustedRemoteImage(url) || url.username || url.password) return "";
 
     if (url.hostname === "4x4models.com" || url.hostname === "www.4x4models.com") {
       const decoded = decodeNextImageUrl(url.pathname, url.search);
@@ -71,9 +71,9 @@ export function normalizeCmsImageUrl(value?: string | null) {
       if (url.pathname.startsWith("/images/")) return url.pathname;
     }
 
-    return isTrustedRemoteImage(url) ? url.toString() : "";
+    return url.toString();
   } catch {
-    return trimmed;
+    return "";
   }
 }
 

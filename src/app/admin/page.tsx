@@ -333,8 +333,11 @@ export default async function AdminDashboardPage() {
   if (!session) redirect("/api/auth/login?returnTo=/admin");
   if (session.user.role !== "admin") notFound();
 
-  const appId = process.env.NEXT_PUBLIC_BASE44_APP_ID && process.env.NEXT_PUBLIC_BASE44_APP_ID !== "[SENSITIVE]" ? process.env.NEXT_PUBLIC_BASE44_APP_ID : "699871557dfcaafa02868052";
-  const base44EditorUrl = `https://app.base44.com/apps/${appId}/editor/preview`;
+  const crm = "https://stimulating-growth-suite-ai.base44.app";
+  const shopQuery = process.env.NEXT_PUBLIC_WEBSHOP_ID
+    ? `?id=${encodeURIComponent(process.env.NEXT_PUBLIC_WEBSHOP_ID)}`
+    : "";
+  const base44EditorUrl = `${crm}/WebsiteAdmin${shopQuery}`;
   const mirrorEnabled = Boolean(bridgeSecret()) || process.env.BASE44_MIRROR_ENABLED === "true";
   const webshopId = process.env.NEXT_PUBLIC_WEBSHOP_ID;
 
@@ -461,6 +464,9 @@ export default async function AdminDashboardPage() {
               <div className="mt-7 flex flex-wrap gap-3">
                 <DashboardButton href={base44EditorUrl} external>
                   Open CRM admin
+                </DashboardButton>
+                <DashboardButton href={`${crm}/ContentCalendar`} external>
+                  Publicaties plannen
                 </DashboardButton>
                 <DashboardButton href="/admin/puck?page=home&locale=nl">
                   Bewerk homepage
@@ -639,6 +645,9 @@ export default async function AdminDashboardPage() {
             <DashboardButton href="/admin/content?slug=home">
               Open paginabeheer
             </DashboardButton>
+            <DashboardButton href={`${crm}/WebsiteLibrary${shopQuery}`} external>
+              Fotobibliotheek
+            </DashboardButton>
             <DashboardButton href="/admin/seo">
               Open SEO tools
             </DashboardButton>
@@ -813,7 +822,7 @@ export default async function AdminDashboardPage() {
             meta: vehicle.brand || "4x4",
             image: imageForVehicleRecord(vehicle),
           }))}
-          href={base44EditorUrl}
+          href={`${crm}/Vehicles${shopQuery}`}
         />
         <ContentPreviewCard
           icon={BookOpen}
@@ -824,7 +833,7 @@ export default async function AdminDashboardPage() {
             meta: article.journal_category || article.locale || "Journal",
             image: imageForArticleRecord(article),
           }))}
-          href={base44EditorUrl}
+          href={`${crm}/WebsitePosts${shopQuery}`}
         />
         <ContentPreviewCard
           icon={Store}
@@ -835,7 +844,7 @@ export default async function AdminDashboardPage() {
             meta: product.sku || product.product_type || "Shop",
             image: imageForProductRecord(product),
           }))}
-          href={base44EditorUrl}
+          href={`${crm}/Products${shopQuery}`}
         />
       </section>
     </main>

@@ -2335,6 +2335,22 @@ main a[class~="group"][class~="no-underline"] {
   }
 }
 
+@media (max-width: 360px) {
+  .mirror-premium > header > div {
+    gap: 10px !important;
+  }
+
+  .mirror-premium > header a[aria-label*="4x4models"],
+  .mirror-premium > header img[src="/images/brand/logo.png"] {
+    min-width: 124px !important;
+    width: 124px !important;
+  }
+
+  .mirror-premium > header .flex.md\:hidden {
+    gap: 8px !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mirror-premium .mirror-carousel__track {
     scroll-behavior: auto;

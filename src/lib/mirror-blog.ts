@@ -98,6 +98,21 @@ function safeHtml(
   return fragment.root().html() || "";
 }
 
+function removeLeadingDuplicateHeading(html: string, title: string) {
+  if (!html || !title) return html;
+  const fragment = cheerio.load(html, null, false);
+  const firstMeaningful = fragment.root().children().filter((_index, element) => (
+    Boolean(plainText(fragment(element).text()))
+  )).first();
+  if (
+    firstMeaningful.is("h1, h2, h3, h4, h5, h6") &&
+    plainText(firstMeaningful.text()).toLowerCase() === plainText(title).toLowerCase()
+  ) {
+    firstMeaningful.remove();
+  }
+  return fragment.root().html() || "";
+}
+
 export function needsStructuredArticleFallback(content?: string | null) {
   if (!content) return true;
   const fragment = cheerio.load(content, null, false);
@@ -251,14 +266,31 @@ function cardGrid(
   $: cheerio.CheerioAPI,
   section: cheerio.Cheerio<Element>,
   surface: BlogSurface,
+  home = false,
 ) {
+  if (home) {
+    const managedGrid = section.children(".cms-managed-grid").first();
+    if (managedGrid.length) return managedGrid as cheerio.Cheerio<Element>;
+  }
   const firstCard = section
     .find(`a[href^="/${surface}/"], a[href^="/nl/${surface}/"], a[href^="/en/${surface}/"], a.group.no-underline`)
     .first();
-  if (!firstCard.length) return undefined;
-  const wrapper = firstCard.parent();
-  const parent = wrapper.parent();
-  return (parent.find("a.group.no-underline").length > 1 ? parent : wrapper) as cheerio.Cheerio<Element>;
+  if (!firstCard.length) {
+    return $("<div>")
+      .addClass("cms-managed-grid")
+      .appendTo(section) as cheerio.Cheerio<Element>;
+  }
+  let candidate = firstCard.parent() as cheerio.Cheerio<Element>;
+  let fallback = candidate;
+  while (candidate.length && !candidate.is(section)) {
+    const className = String(candidate.attr("class") || "");
+    if (/(?:^|\s)(?:grid|cms-managed-grid)(?:\s|$)/.test(className)) {
+      return candidate;
+    }
+    fallback = candidate;
+    candidate = candidate.parent() as cheerio.Cheerio<Element>;
+  }
+  return fallback;
 }
 
 function applyPostCards(
@@ -268,16 +300,25 @@ function applyPostCards(
   locale: Locale,
   surface: BlogSurface,
   limit?: number,
+  home = false,
 ) {
   if (!section.length || !posts.length) return 0;
-  const grid = cardGrid($, section, surface);
+  const grid = cardGrid($, section, surface, home);
   if (!grid?.length) return 0;
   const selected = posts
     .filter((post) => blogSurfaceForPost(post) === surface)
     .slice(0, limit || posts.length);
   if (!selected.length) return 0;
 
-  selected.forEach((post) => {
+  if (home) {
+    const gridElement = grid.get(0);
+    section.children(".bg-sky-soft").filter((_index, element) => (
+      element !== gridElement && (!gridElement || $(element).find(gridElement).length === 0)
+    )).remove();
+    grid.empty().addClass("cms-blog-home-grid");
+  }
+
+  if (!home) selected.forEach((post) => {
     const slug = plainText(post.slug);
     grid.find("a[href]").filter((_index, element) => {
       const href = $(element).attr("href") || "";
@@ -352,11 +393,11 @@ function renderPostDetail(
   const backLabel = surface === "journal"
     ? (locale === "nl" ? "Terug naar het journal" : "Back to the journal")
     : (locale === "nl" ? "Terug naar alle artikelen" : "Back to all articles");
-  const bodyHtml = safeHtml(
+  const bodyHtml = removeLeadingDuplicateHeading(safeHtml(
     post.content,
     locale === "nl" ? `Afbeelding bij ${title}` : `Image for ${title}`,
     locale === "nl" ? "Tabel in dit artikel" : "Table in this article",
-  ) || (excerpt ? `<p>${cheerio.load(excerpt, null, false).text()}</p>` : "");
+  ), title) || (excerpt ? `<p>${cheerio.load(excerpt, null, false).text()}</p>` : "");
   const article = $("<article>").addClass("cms-blog-detail").attr("data-cms-blog-slug", plainText(post.slug));
   const hero = $("<header>").addClass("cms-blog-detail__hero");
   $("<img>").attr({ src: image, alt: imageAlt, decoding: "async", fetchpriority: "high" }).appendTo(hero);
@@ -489,8 +530,8 @@ export function applyPublishedBlogPosts(
 
   let applied = 0;
   if (basePathname === "/") {
-    applied += applyPostCards($, findHomeSection($, "journal"), published, locale, "journal", 6);
-    applied += applyPostCards($, findHomeSection($, "blog"), published, locale, "blog", 6);
+    applied += applyPostCards($, findHomeSection($, "journal"), published, locale, "journal", 6, true);
+    applied += applyPostCards($, findHomeSection($, "blog"), published, locale, "blog", 6, true);
   } else if (basePathname === "/blog" || basePathname === "/journal") {
     const surface = basePathname.slice(1) as BlogSurface;
     applied += applyPostCards($, findListingSection($, surface), published, locale, surface);
