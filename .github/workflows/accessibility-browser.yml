@@ -1,0 +1,62 @@
+# Explicit public test URL only. No product URL or test coverage is inferred.
+name: Accessibility browser scan
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Public test URL to evaluate (no credentials or private data)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  axe:
+    name: Axe public-page scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Install isolated pinned browser tools
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/a11y-runtime"
+          cd "$RUNNER_TEMP/a11y-runtime"
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.56.1 @axe-core/playwright@4.11.0
+          npx --no-install playwright install --with-deps chromium
+      - name: Scan with axe-core
+        env:
+          TARGET_URL: ${{ inputs.url }}
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/a11y-runtime"
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import AxeBuilder from '@axe-core/playwright';
+          import fs from 'node:fs';
+          const url = new URL(process.env.TARGET_URL);
+          if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) {
+            throw new Error('Supply a public HTTP(S) URL without credentials');
+          }
+          const browser = await chromium.launch();
+          try {
+            const context = await browser.newContext();
+            const page = await context.newPage();
+            const response = await page.goto(url.href, {waitUntil: 'networkidle', timeout: 45000});
+            if (!response || !response.ok()) throw new Error('Test page did not load successfully');
+            const result = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+            fs.writeFileSync('axe-results.json', JSON.stringify(result, null, 2));
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+              `Axe violations: ${result.violations.length}. Incomplete checks: ${result.incomplete.length}.\n\nSingle page/state; no manual testing or WCAG conformance established.\n`);
+            if (result.violations.length) process.exitCode = 1;
+          } finally { await browser.close(); }
+          JS
+      - name: Retain scan evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: accessibility-browser-report
+          path: ${{ runner.temp }}/a11y-runtime/axe-results.json
+          if-no-files-found: warn
+          retention-days: 7
