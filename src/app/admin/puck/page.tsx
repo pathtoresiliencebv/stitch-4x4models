@@ -1,3 +1,4 @@
+import CmsUnavailable from "@/components/admin/CmsUnavailable";
 import { notFound } from "next/navigation";
 import { redirect } from "next/navigation";
 import PuckEditorClient from "@/components/puck/PuckEditorClient";
@@ -179,23 +180,32 @@ export default async function PuckAdminPage({
   searchParams: Promise<{ page?: string; locale?: string }>;
 }) {
   const session = await getAuthSession();
-  if (!session) redirect("/api/auth/login?returnTo=/admin/puck");
+  const params = await searchParams;
+  if (!session) {
+    const query = new URLSearchParams();
+    if (typeof params.page === "string") query.set("page", params.page);
+    if (typeof params.locale === "string") query.set("locale", params.locale);
+    const returnTo = `/admin/puck${query.size ? "?" + query : ""}`;
+    redirect(`/api/auth/login?returnTo=${encodeURIComponent(returnTo)}`);
+  }
   if (session.user.role !== "admin") notFound();
 
-  const params = await searchParams;
   const page = (params.page || "home") as ManagedPage;
   const locale = params.locale || "en";
 
   if (!pages.includes(page) || !isLocale(locale)) notFound();
 
   const lang = locale as Locale;
-  const [content, vehicles, products, articles, existingData] = await Promise.all([
+  if (!process.env.BASE44_API_KEY) return <CmsUnavailable />;
+  const data = await Promise.all([
     siteContentService.getPage(page, lang),
     vehicleService.list(100),
     productService.listPublished({ limit: 100 }),
     blogService.getLatest(100),
     getPuckPageData(page, lang),
-  ]);
+  ]).catch(() => null);
+  if (!data) return <CmsUnavailable />;
+  const [content, vehicles, products, articles, existingData] = data;
 
   const metadata = {
     lang,

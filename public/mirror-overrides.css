@@ -7,6 +7,14 @@
   --mirror-soft: #f4efe7;
 }
 
+.mirror-premium main :is(p, a).text-accent {
+  color: #855311 !important;
+}
+
+.mirror-premium main :is(p, span)[class~="text-[11px]"] {
+  font-size: 0.75rem;
+}
+
 .mirror-premium > header a[aria-label*="4x4models"] {
   gap: 0 !important;
   display: inline-flex !important;
@@ -908,7 +916,7 @@ main a[class~="group"][class~="no-underline"] {
 }
 
 .mirror-premium main a[class~="inline-flex"][href^="/journal/"] span:first-child {
-  color: var(--mirror-accent) !important;
+  color: #855311 !important;
 }
 
 .mirror-premium footer {

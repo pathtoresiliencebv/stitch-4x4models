@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Minus, Plus, ShoppingCart, X } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { orderTotals } from "@/lib/order-totals";
 import { useCart } from "@/lib/CartContext";
 import type { Locale } from "@/types/common";
 
@@ -27,8 +28,7 @@ export type CartLabels = {
 export default function CartClient({ lang, labels }: { lang: Locale; labels: CartLabels }) {
   const { items, updateQuantity, removeItem } = useCart();
   const router = useRouter();
-  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const shipping = subtotal > 500 ? 0 : 45;
+  const { subtotal, shipping, tax, total } = orderTotals(items);
   const formatCurrency = (value: number) =>
     new Intl.NumberFormat(lang === "nl" ? "nl-NL" : "en-US", {
       style: "currency",
@@ -45,7 +45,7 @@ export default function CartClient({ lang, labels }: { lang: Locale; labels: Car
           </h1>
           <Link
             className="btn-primary-glow inline-flex items-center justify-center gap-2 rounded-sm px-7 py-4 font-headline text-sm font-bold uppercase tracking-widest text-on-primary"
-            href={`/${lang}/gear`}
+            href={`/${lang}/shop`}
           >
             {labels.emptyCta}
             <ArrowRight className="h-5 w-5" />
@@ -57,7 +57,7 @@ export default function CartClient({ lang, labels }: { lang: Locale; labels: Car
 
   return (
     <div className="bg-noise">
-      <main className="mx-auto max-w-screen-2xl px-4 py-10 sm:px-6 sm:py-14">
+      <div className="mx-auto max-w-screen-2xl px-4 py-10 sm:px-6 sm:py-14">
         <h1 className="mb-8 font-headline text-4xl font-bold uppercase tracking-tight text-on-surface sm:text-5xl">
           {labels.title}
         </h1>
@@ -92,11 +92,11 @@ export default function CartClient({ lang, labels }: { lang: Locale; labels: Car
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-5">
                     <div className="flex items-center gap-4 border border-outline-variant/15 bg-surface-container-lowest px-4 py-2">
-                      <button onClick={() => updateQuantity(item.id, item.quantity - 1)} type="button" aria-label={labels.decreaseQuantity}>
+                      <button className="grid size-11 place-items-center" onClick={() => updateQuantity(item.id, item.quantity - 1)} type="button" aria-label={labels.decreaseQuantity}>
                         <Minus className="h-4 w-4" />
                       </button>
-                      <span className="w-6 text-center font-bold">{item.quantity}</span>
-                      <button onClick={() => updateQuantity(item.id, item.quantity + 1)} type="button" aria-label={labels.increaseQuantity}>
+                      <span aria-live="polite" className="w-6 text-center font-bold">{item.quantity}</span>
+                      <button className="grid size-11 place-items-center" onClick={() => updateQuantity(item.id, item.quantity + 1)} disabled={item.quantity >= 99} type="button" aria-label={labels.increaseQuantity}>
                         <Plus className="h-4 w-4" />
                       </button>
                     </div>
@@ -120,10 +120,14 @@ export default function CartClient({ lang, labels }: { lang: Locale; labels: Car
                 <span>{labels.shipping}</span>
                 <span className="text-on-surface">{shipping === 0 ? labels.free : formatCurrency(shipping)}</span>
               </div>
+              <div className="flex justify-between gap-6">
+                <span>{lang === "nl" ? "Btw" : "Tax"}</span>
+                <span className="text-on-surface">{formatCurrency(tax)}</span>
+              </div>
             </div>
             <div className="mb-8 flex justify-between gap-6 border-t border-outline-variant/20 pt-5">
               <span className="font-headline font-bold uppercase">{labels.total}</span>
-              <span className="font-headline text-2xl font-bold text-primary">{formatCurrency(subtotal + shipping)}</span>
+              <span className="font-headline text-2xl font-bold text-primary">{formatCurrency(total)}</span>
             </div>
             <button
               onClick={() => router.push(`/${lang}/shop/checkout`)}
@@ -135,7 +139,7 @@ export default function CartClient({ lang, labels }: { lang: Locale; labels: Car
             </button>
           </aside>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

@@ -51,8 +51,7 @@ export default function Footer({
           <div>
             <h4 className={headingClass}>{labels.explore || "Explore"}</h4>
             <nav className="flex flex-col">
-              <Link href={href("/vehicles")} className={linkClass}>{labels.vehicles || "Vehicles"}<span aria-hidden="true">+</span></Link>
-              <Link href={href("/gear")} className={linkClass}>{labels.gear || "Gear & Mods"}<span aria-hidden="true">+</span></Link>
+              <Link href={href("/merken")} className={linkClass}>{labels.vehicles || "Vehicles"}<span aria-hidden="true">+</span></Link>
               <Link href={href("/journal")} className={linkClass}>{labels.journal || "Journal"}<span aria-hidden="true">+</span></Link>
               <Link href={href("/shop")} className={linkClass}>{labels.shop || "Shop"}<span aria-hidden="true">+</span></Link>
             </nav>
@@ -60,16 +59,14 @@ export default function Footer({
           <div>
             <h4 className={headingClass}>{labels.support || "Support"}</h4>
             <nav className="flex flex-col">
-              <Link href="#" className={linkClass}>{labels.about || "About"}<span aria-hidden="true">+</span></Link>
-              <Link href="#" className={linkClass}>{labels.contact || "Contact"}<span aria-hidden="true">+</span></Link>
-              <Link href="#" className={linkClass}>{labels.faq || "FAQ"}<span aria-hidden="true">+</span></Link>
+              <Link href={href("/over-ons")} className={linkClass}>{labels.about || "About"}<span aria-hidden="true">+</span></Link>
             </nav>
           </div>
           <div>
-            <h4 className={headingClass}>{labels.legal || "Legal"}</h4>
+            <h4 className={headingClass}>Community</h4>
             <nav className="flex flex-col">
-              <Link href="#" className={linkClass}>{labels.privacy || "Privacy policy"}<span aria-hidden="true">+</span></Link>
-              <Link href="#" className={linkClass}>{labels.terms || "Terms of service"}<span aria-hidden="true">+</span></Link>
+              <Link href={href("/forum")} className={linkClass}>Forum<span aria-hidden="true">+</span></Link>
+              <Link href={href("/blog")} className={linkClass}>Blog<span aria-hidden="true">+</span></Link>
             </nav>
           </div>
         </div>

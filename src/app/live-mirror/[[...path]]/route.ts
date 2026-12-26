@@ -166,7 +166,7 @@ function addPremiumBodyClass(html: string) {
 }
 
 function fixMirrorA11ySemantics(html: string) {
-  return html.replace(
+  return html.replaceAll('<span aria-label="Recent"', '<span role="img" aria-label="Recent"').replace(
     /(<div class="mt-5 flex items-center gap-2") role="list"(?= aria-label="(?:Volg|Follow))/g,
     '$1 role="navigation"',
   );

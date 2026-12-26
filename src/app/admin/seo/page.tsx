@@ -1,3 +1,4 @@
+import CmsUnavailable from "@/components/admin/CmsUnavailable";
 import { notFound, redirect } from "next/navigation";
 import AdminSeoManager from "@/components/admin/AdminSeoManager";
 import { getAuthSession } from "@/lib/auth/casdoor";
@@ -17,7 +18,8 @@ export default async function AdminSeoPage() {
   if (!session) redirect("/api/auth/login?returnTo=/admin/seo");
   if (session.user.role !== "admin") notFound();
 
-  const [pages, tasks, issues, snapshots, queries] = await Promise.all([
+  if (!process.env.BASE44_API_KEY) return <CmsUnavailable />;
+  const data = await Promise.all([
     base44List<WebsitePage & { updated_date?: string }>("WebsitePage", {
       limit: 500,
       sort_by: "slug",
@@ -38,7 +40,9 @@ export default async function AdminSeoPage() {
       limit: 500,
       sort_by: "-opportunity_score",
     }),
-  ]);
+  ]).catch(() => null);
+  if (!data) return <CmsUnavailable />;
+  const [pages, tasks, issues, snapshots, queries] = data;
 
   return (
     <AdminSeoManager

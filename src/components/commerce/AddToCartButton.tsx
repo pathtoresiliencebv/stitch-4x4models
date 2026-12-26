@@ -15,7 +15,7 @@ export default function AddToCartButton({ product }: { product: Product }) {
         addItem({
           product_id: product.id || product.slug || product.title || "product",
           title: product.title || "Product",
-          price: product.price || 0,
+          price: product.sale_price ?? product.price ?? 0,
           featured_image_url: product.featured_image_url || null,
           sku: product.sku || product.slug,
         });
@@ -26,7 +26,7 @@ export default function AddToCartButton({ product }: { product: Product }) {
       type="button"
     >
       <ShoppingCart className="h-4 w-4" />
-      {added ? "Added" : "Add"}
+      <span role="status">{added ? "Added" : "Add"}</span>
     </button>
   );
 }

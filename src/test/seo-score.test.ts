@@ -39,7 +39,9 @@ describe("SEO score", () => {
   });
 
   it("normalizes canonical routes and managed text", () => {
-    expect(canonicalForCmsSlug("home")).toBe("https://www.4x4models.com/");
+    expect(canonicalForCmsSlug("home")).toBe("https://www.4x4models.com/nl");
+    expect(canonicalForCmsSlug("en")).toBe("https://www.4x4models.com/");
+    expect(canonicalForCmsSlug("en/shop")).toBe("https://www.4x4models.com/shop");
     expect(canonicalForCmsSlug("/nl/merken/ford/")).toBe("https://www.4x4models.com/nl/merken/ford");
     expect(plainText("<p>Ford &amp; Hummer &#x27;models&#x27;</p>")).toBe("Ford & Hummer 'models'");
   });

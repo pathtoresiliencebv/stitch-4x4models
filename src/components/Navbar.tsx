@@ -13,7 +13,6 @@ import {
   LogOut,
   Menu,
   Newspaper,
-  Package,
   Search,
   ShoppingCart,
   User,
@@ -62,11 +61,10 @@ type NavbarProps = {
   };
 };
 
-type MenuKey = "vehicles" | "gear" | "journal" | "shop";
+type MenuKey = "vehicles" | "journal" | "shop";
 
 const menuIcons = {
   vehicles: Compass,
-  gear: Package,
   journal: Newspaper,
   shop: ShoppingCart,
 };
@@ -108,8 +106,7 @@ export default function Navbar({
   };
 
   const primaryNav: Array<{ key: MenuKey; label: string; href: string }> = [
-    { key: "vehicles", label: text.vehicles, href: href("/vehicles") },
-    { key: "gear", label: text.gear, href: href("/gear") },
+    { key: "vehicles", label: text.vehicles, href: href("/merken") },
     { key: "journal", label: text.journal, href: href("/journal") },
     { key: "shop", label: text.shop, href: href("/shop") },
   ];
@@ -144,7 +141,15 @@ export default function Navbar({
   return (
     <header
       className="fixed top-0 z-50 w-full border-b border-outline-variant/15 bg-surface/82 shadow-[0_18px_60px_rgba(0,0,0,0.28)] backdrop-blur-2xl transition-all duration-300"
-      onMouseLeave={() => setActiveMenu(null)}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.currentTarget.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')?.focus();
+          closeMenu();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+      }}
     >
       <div className="mx-auto flex max-w-screen-2xl items-center justify-between px-4 py-2.5 sm:px-6">
         <Link href={`/${lang}`} className="group flex items-center gap-3" onClick={closeMenu}>
@@ -165,8 +170,7 @@ export default function Navbar({
                 <button
                   className={`inline-flex items-center gap-2 rounded-sm border px-4 py-2 text-on-surface transition-colors duration-300 hover:border-primary/25 hover:bg-primary/10 hover:text-primary ${isActive ? "border-primary/30 bg-primary/10 text-primary" : "border-transparent"}`}
                   onClick={() => setActiveMenu(isActive ? null : item.key)}
-                  onFocus={() => setActiveMenu(item.key)}
-                  onMouseEnter={() => setActiveMenu(item.key)}
+                  aria-expanded={isActive}
                   type="button"
                 >
                   <Icon className="h-4 w-4" />
@@ -180,7 +184,7 @@ export default function Navbar({
 
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
-            href={href("/journal")}
+            href={href(lang === "nl" ? "/zoeken" : "/search")}
             className={`hidden sm:inline-flex ${iconButton}`}
             aria-label={text.search}
           >
@@ -218,6 +222,7 @@ export default function Navbar({
             className="inline-flex h-11 items-center gap-2 border border-outline-variant/20 bg-surface-container-low/85 px-3 text-on-surface transition-colors hover:border-primary/50 hover:bg-primary/10 hover:text-primary lg:hidden"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={text.menu}
+            aria-expanded={isOpen}
             type="button"
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

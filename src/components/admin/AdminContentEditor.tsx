@@ -17,6 +17,7 @@ import {
   SearchCheck,
   Trash2,
 } from "lucide-react";
+import { publicPathForCmsSlug } from "@/lib/i18n-routing";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import MediaImagePicker from "@/components/puck/MediaImagePicker";
@@ -44,10 +45,6 @@ function editorKey(prefix: string) {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function livePath(slug: string) {
-  return slug === "home" ? "/" : `/${slug}`;
-}
-
 function scoreTone(score: number) {
   if (score >= 82) return "bg-emerald-100 text-emerald-800";
   if (score >= 65) return "bg-amber-100 text-amber-800";
@@ -66,12 +63,12 @@ function FieldLabel({
   hint?: string;
 }) {
   return (
-    <label className="block">
+    <span className="block">
       <span className="mb-1.5 flex items-center justify-between gap-3 text-xs font-bold uppercase tracking-[0.12em] text-[#675f55]">
         {children}
-        {hint ? <span className="font-normal normal-case tracking-normal text-[#9b9186]">{hint}</span> : null}
+        {hint ? <span className="font-normal normal-case tracking-normal text-[#675f55]">{hint}</span> : null}
       </span>
-    </label>
+    </span>
   );
 }
 
@@ -96,44 +93,44 @@ function CardEditor({
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-semibold">{card.title || "Nieuwe kaart"}</span>
-          <span className="block truncate text-xs text-[#8c8174]">{card.href || "Nog geen link"}</span>
+          <span className="block truncate text-xs text-[#675f55]">{card.href || "Nog geen link"}</span>
         </span>
-        <ChevronDown className="h-4 w-4 text-[#8c8174]" />
+        <ChevronDown className="h-4 w-4 text-[#675f55]" />
       </summary>
 
       <div className="grid gap-5 border-t border-[#eee7db] p-4 xl:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="sm:col-span-2">
+          <label className="block sm:col-span-2">
             <FieldLabel>Titel</FieldLabel>
             <input className={fieldClass()} value={card.title || ""} onChange={(event) => onChange({ title: event.target.value })} />
-          </div>
-          <div>
+          </label>
+          <label className="block">
             <FieldLabel>Label / badge</FieldLabel>
             <input className={fieldClass()} value={card.badge || ""} onChange={(event) => onChange({ badge: event.target.value })} />
-          </div>
-          <div>
+          </label>
+          <label className="block">
             <FieldLabel>Metadata</FieldLabel>
             <input className={fieldClass()} value={card.meta || ""} onChange={(event) => onChange({ meta: event.target.value })} />
-          </div>
-          <div className="sm:col-span-2">
+          </label>
+          <label className="block sm:col-span-2">
             <FieldLabel>Tekst</FieldLabel>
             <textarea className={`${fieldClass()} min-h-28 resize-y`} value={card.body || ""} onChange={(event) => onChange({ body: event.target.value })} />
-          </div>
-          <div>
+          </label>
+          <label className="block">
             <FieldLabel>Knoptekst</FieldLabel>
             <input className={fieldClass()} value={card.cta_label || ""} onChange={(event) => onChange({ cta_label: event.target.value })} placeholder="Bekijk model" />
-          </div>
-          <div>
+          </label>
+          <label className="block">
             <FieldLabel>Knoplink</FieldLabel>
             <span className="flex items-center rounded-md border border-[#d8cfc0] bg-white pl-3 focus-within:border-[#a3681a] focus-within:ring-2 focus-within:ring-[#a3681a]/15">
-              <Link2 className="h-4 w-4 shrink-0 text-[#8c8174]" />
+              <Link2 className="h-4 w-4 shrink-0 text-[#675f55]" />
               <input className="min-w-0 flex-1 bg-transparent px-2 py-2.5 text-sm outline-none" value={card.href || ""} onChange={(event) => onChange({ href: event.target.value })} placeholder="/merken/ford" />
             </span>
-          </div>
-          <div className="sm:col-span-2">
+          </label>
+          <label className="block sm:col-span-2">
             <FieldLabel>Alt-tekst foto</FieldLabel>
             <input className={fieldClass()} value={card.image_alt || ""} onChange={(event) => onChange({ image_alt: event.target.value })} />
-          </div>
+          </label>
           <div className="sm:col-span-2 flex justify-end">
             <button className="inline-flex items-center gap-2 rounded-md border border-red-200 px-3 py-2 text-xs font-bold uppercase tracking-[0.1em] text-red-700 hover:bg-red-50" onClick={onRemove} type="button">
               <Trash2 className="h-4 w-4" />
@@ -202,21 +199,21 @@ function SectionEditor({
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate font-semibold">{section.title || section.section_key || "Nieuwe sectie"}</span>
-          <span className="block text-xs uppercase tracking-[0.12em] text-[#8c8174]">
+          <span className="block text-xs uppercase tracking-[0.12em] text-[#675f55]">
             {section.section_type || "content"} · {section.cards.length} kaarten
           </span>
         </span>
         <ChevronDown className="h-5 w-5 text-[#675f55]" />
       </summary>
 
-      <div className="space-y-5 border-t border-[#d8cfc0] bg-white p-4 sm:p-5">
+      <div className="min-w-0 space-y-5 border-t border-[#d8cfc0] bg-white p-4 sm:p-5">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="grid gap-4 sm:grid-cols-2">
-            <div>
+            <label className="block">
               <FieldLabel>Interne sectiesleutel</FieldLabel>
               <input className={fieldClass()} value={section.section_key || ""} onChange={(event) => onChange({ ...section, section_key: event.target.value })} />
-            </div>
-            <div>
+            </label>
+            <label className="block">
               <FieldLabel>Type</FieldLabel>
               <select className={fieldClass()} value={section.section_type || "card_grid"} onChange={(event) => onChange({ ...section, section_type: event.target.value })}>
                 <option value="hero">Hero</option>
@@ -228,31 +225,31 @@ function SectionEditor({
                 <option value="feature">Feature</option>
                 <option value="cta">CTA</option>
               </select>
-            </div>
-            <div className="sm:col-span-2">
+            </label>
+            <label className="block sm:col-span-2">
               <FieldLabel>Kleine bovenregel</FieldLabel>
               <input className={fieldClass()} value={section.eyebrow || ""} onChange={(event) => onChange({ ...section, eyebrow: event.target.value })} />
-            </div>
-            <div className="sm:col-span-2">
+            </label>
+            <label className="block sm:col-span-2">
               <FieldLabel>Sectietitel</FieldLabel>
               <input className={`${fieldClass()} text-lg font-semibold`} value={section.title || ""} onChange={(event) => onChange({ ...section, title: event.target.value })} />
-            </div>
-            <div className="sm:col-span-2">
+            </label>
+            <label className="block sm:col-span-2">
               <FieldLabel>Tekst</FieldLabel>
               <textarea className={`${fieldClass()} min-h-32 resize-y leading-6`} value={section.body || ""} onChange={(event) => onChange({ ...section, body: event.target.value })} />
-            </div>
-            <div>
+            </label>
+            <label className="block">
               <FieldLabel>Knoptekst</FieldLabel>
               <input className={fieldClass()} value={section.cta_label || ""} onChange={(event) => onChange({ ...section, cta_label: event.target.value })} />
-            </div>
-            <div>
+            </label>
+            <label className="block">
               <FieldLabel>Knoplink</FieldLabel>
               <input className={fieldClass()} value={section.cta_url || ""} onChange={(event) => onChange({ ...section, cta_url: event.target.value })} placeholder="/contact" />
-            </div>
-            <div className="sm:col-span-2">
+            </label>
+            <label className="block sm:col-span-2">
               <FieldLabel>Alt-tekst foto</FieldLabel>
               <input className={fieldClass()} value={section.image_alt || ""} onChange={(event) => onChange({ ...section, image_alt: event.target.value })} />
-            </div>
+            </label>
           </div>
           <MediaImagePicker id={`section-image-${key}`} value={section.image_url} onChange={(image_url) => onChange({ ...section, image_url })} />
         </div>
@@ -260,7 +257,7 @@ function SectionEditor({
         <div className="border-t border-[#eee7db] pt-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#a3681a]">Kaarten</p>
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#855311]">Kaarten</p>
               <p className="mt-1 text-sm text-[#675f55]">Foto, tekst en knop worden samen op de publieke kaart verwerkt.</p>
             </div>
             <button className="inline-flex items-center gap-2 rounded-md bg-[#171411] px-3 py-2 text-xs font-bold uppercase tracking-[0.1em] text-white hover:bg-[#a3681a]" onClick={addCard} type="button">
@@ -378,6 +375,7 @@ export default function AdminContentEditor({
   }
 
   async function save() {
+    setSavedAt("");
     setSaving(true);
     setError("");
 
@@ -423,21 +421,25 @@ export default function AdminContentEditor({
   }
 
   const canonical = page.canonical_url || canonicalForCmsSlug(page.slug);
-  const pagePath = livePath(page.slug);
+  const pagePath = publicPathForCmsSlug(page.slug);
+  const locale = pagePath === "/nl" || pagePath.startsWith("/nl/") ? "nl" : "en";
+  const previewPath = `${pagePath}?lang=${locale}`;
 
   return (
     <main className="min-h-screen bg-[#f3eee5] text-[#171411]">
-      <header className="sticky top-0 z-40 border-b border-[#ded5c8] bg-white/95 shadow-sm backdrop-blur">
+      <header className="lg:sticky top-0 z-40 border-b border-[#ded5c8] bg-white/95 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
-          <Link className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#ddd4c7] text-[#675f55] hover:border-[#a3681a] hover:text-[#a3681a]" href="/admin" title="Terug naar dashboard">
+          <Link className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#ddd4c7] text-[#675f55] hover:border-[#a3681a] hover:text-[#855311]" href="/admin" title="Terug naar dashboard">
             <ArrowLeft className="h-5 w-5" />
           </Link>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#a3681a]">Websitebeheer</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#855311]">Websitebeheer</p>
             <h1 className="truncate text-lg font-semibold">{page.title}</h1>
           </div>
           <select
-            className="min-w-52 rounded-md border border-[#d8cfc0] bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-[#a3681a]"
+            aria-label="Pagina kiezen"
+            disabled={saving}
+            className="w-full min-w-0 sm:w-auto sm:max-w-xs rounded-md border border-[#d8cfc0] bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-[#a3681a]"
             onChange={(event) => {
               window.location.href = `/admin/content?slug=${encodeURIComponent(event.target.value)}`;
             }}
@@ -449,7 +451,7 @@ export default function AdminContentEditor({
               </option>
             ))}
           </select>
-          <a className="inline-flex h-10 items-center gap-2 rounded-md border border-[#d8cfc0] bg-white px-3 text-sm font-semibold hover:border-[#a3681a] hover:text-[#a3681a]" href={pagePath} target="_blank" rel="noreferrer">
+          <a className="inline-flex h-10 items-center gap-2 rounded-md border border-[#d8cfc0] bg-white px-3 text-sm font-semibold hover:border-[#a3681a] hover:text-[#855311]" href={previewPath} target="_blank" rel="noreferrer">
             <ExternalLink className="h-4 w-4" />
             Live
           </a>
@@ -467,7 +469,7 @@ export default function AdminContentEditor({
             <button
               className={[
                 "inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold",
-                tab === value ? "border-[#a3681a] text-[#a3681a]" : "border-transparent text-[#675f55] hover:text-[#171411]",
+                tab === value ? "border-[#a3681a] text-[#855311]" : "border-transparent text-[#675f55] hover:text-[#171411]",
               ].join(" ")}
               key={value}
               onClick={() => setTab(value)}
@@ -485,17 +487,17 @@ export default function AdminContentEditor({
       </header>
 
       <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
-        {error ? <div className="mb-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</div> : null}
+        {error ? <div role="alert" className="mb-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</div> : null}
         {savedAt ? (
-          <div className="mb-5 flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">
+          <div role="status" className="mb-5 flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">
             <Check className="h-4 w-4" />
             Pagina, SEO en vertaalwachtrij bijgewerkt om {savedAt}.
           </div>
         ) : null}
 
         {tab === "content" ? (
-          <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
-            <div className="space-y-5">
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+            <div className="min-w-0 space-y-5">
               <section className="rounded-lg border border-[#d8cfc0] bg-white p-5 shadow-sm">
                 <div className="mb-5 flex items-center gap-3">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-[#171411] text-white">
@@ -507,27 +509,27 @@ export default function AdminContentEditor({
                   </div>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="sm:col-span-2">
+                  <label className="block sm:col-span-2">
                     <FieldLabel>Paginatitel</FieldLabel>
                     <input className={`${fieldClass()} text-xl font-semibold`} value={page.title || ""} onChange={(event) => setPage({ ...page, title: event.target.value })} />
-                  </div>
-                  <div>
+                  </label>
+                  <label className="block">
                     <FieldLabel>Route</FieldLabel>
                     <input className={`${fieldClass()} bg-[#f6f2eb]`} readOnly value={page.slug} />
-                  </div>
-                  <div>
+                  </label>
+                  <label className="block">
                     <FieldLabel>Status</FieldLabel>
                     <select className={fieldClass()} value={page.status || "published"} onChange={(event) => setPage({ ...page, status: event.target.value })}>
                       <option value="published">Gepubliceerd</option>
                       <option value="draft">Concept</option>
                     </select>
-                  </div>
+                  </label>
                 </div>
               </section>
 
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#a3681a]">{page.sections.length} secties</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#855311]">{page.sections.length} secties</p>
                   <h2 className="mt-1 text-2xl font-semibold">Visuele pagina-opbouw</h2>
                 </div>
                 <button className="inline-flex items-center gap-2 rounded-md bg-[#a3681a] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#855311]" onClick={addSection} type="button">
@@ -550,10 +552,10 @@ export default function AdminContentEditor({
               ))}
             </div>
 
-            <aside className="space-y-5 xl:sticky xl:top-36 xl:self-start">
+            <aside className="min-w-0 space-y-5 xl:sticky xl:top-36 xl:self-start">
               <div className="rounded-lg border border-[#d8cfc0] bg-white p-4 shadow-sm">
                 <div className="mb-3 flex items-center gap-2">
-                  <ImageIcon className="h-4 w-4 text-[#a3681a]" />
+                  <ImageIcon className="h-4 w-4 text-[#855311]" />
                   <p className="text-sm font-bold">Hoofdbeeld pagina</p>
                 </div>
                 <MediaImagePicker id="page-featured-image" value={page.featured_image_url} onChange={(featured_image_url) => setPage({ ...page, featured_image_url })} />
@@ -572,29 +574,29 @@ export default function AdminContentEditor({
         ) : null}
 
         {tab === "seo" ? (
-          <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_28rem]">
-            <section className="rounded-lg border border-[#d8cfc0] bg-white p-5 shadow-sm sm:p-6">
-              <div className="mb-6 flex items-start justify-between gap-4">
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_28rem]">
+            <section className="min-w-0 rounded-lg border border-[#d8cfc0] bg-white p-5 shadow-sm sm:p-6">
+              <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#a3681a]">SEO-editor</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#855311]">SEO-editor</p>
                   <h2 className="mt-2 text-2xl font-semibold">Zoekresultaat en inhoudskwaliteit</h2>
                 </div>
                 <span className={`rounded-full px-4 py-2 text-sm font-bold ${scoreTone(seo.score)}`}>{seo.score}/100</span>
               </div>
-              <div className="space-y-5">
-                <div>
+              <div className="min-w-0 space-y-5">
+                <label className="block">
                   <FieldLabel hint={`${(page.seo_title || "").length}/70`}>SEO-titel</FieldLabel>
                   <input className={fieldClass()} maxLength={70} value={page.seo_title || ""} onChange={(event) => setPage({ ...page, seo_title: event.target.value })} />
-                </div>
-                <div>
+                </label>
+                <label className="block">
                   <FieldLabel hint={`${(page.meta_description || "").length}/160`}>Metaomschrijving</FieldLabel>
                   <textarea className={`${fieldClass()} min-h-28 resize-y`} maxLength={170} value={page.meta_description || ""} onChange={(event) => setPage({ ...page, meta_description: event.target.value })} />
-                </div>
-                <div>
+                </label>
+                <label className="block">
                   <FieldLabel>Hoofdzoekwoord</FieldLabel>
                   <input className={fieldClass()} value={page.focus_keyword || ""} onChange={(event) => setPage({ ...page, focus_keyword: event.target.value })} />
-                </div>
-                <div>
+                </label>
+                <label className="block">
                   <FieldLabel>Secundaire zoekwoorden <span className="normal-case tracking-normal">(komma gescheiden)</span></FieldLabel>
                   <input
                     className={fieldClass()}
@@ -604,15 +606,15 @@ export default function AdminContentEditor({
                       secondary_keywords: event.target.value.split(",").map((value) => value.trim()).filter(Boolean),
                     })}
                   />
-                </div>
-                <div>
+                </label>
+                <label className="block">
                   <FieldLabel>Canonical URL</FieldLabel>
                   <input className={fieldClass()} value={page.canonical_url || ""} onChange={(event) => setPage({ ...page, canonical_url: event.target.value })} placeholder={canonicalForCmsSlug(page.slug)} />
-                </div>
+                </label>
               </div>
             </section>
 
-            <aside className="space-y-5">
+            <aside className="min-w-0 space-y-5">
               <div className="rounded-lg border border-[#dfe7f6] bg-white p-5 shadow-sm">
                 <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-[#675f55]">Google-preview</p>
                 <p className="line-clamp-2 text-xl leading-6 text-[#1a0dab]">{page.seo_title || page.title}</p>
@@ -631,7 +633,7 @@ export default function AdminContentEditor({
                         {check.passed ? <Check className="h-3.5 w-3.5" /> : <span className="text-xs font-bold">!</span>}
                       </span>
                       <span className="flex-1">{check.label}</span>
-                      <span className="text-xs font-semibold text-[#8c8174]">+{check.points}</span>
+                      <span className="text-xs font-semibold text-[#675f55]">+{check.points}</span>
                     </div>
                   ))}
                 </div>
@@ -647,12 +649,12 @@ export default function AdminContentEditor({
                 <p className="text-sm font-semibold">{pagePath}</p>
                 <p className="text-xs text-[#675f55]">De preview vernieuwt na publiceren.</p>
               </div>
-              <button className="inline-flex items-center gap-2 rounded-md border border-[#d8cfc0] bg-white px-3 py-2 text-sm font-semibold hover:border-[#a3681a] hover:text-[#a3681a]" onClick={() => setPreviewVersion((version) => version + 1)} type="button">
+              <button className="inline-flex items-center gap-2 rounded-md border border-[#d8cfc0] bg-white px-3 py-2 text-sm font-semibold hover:border-[#a3681a] hover:text-[#855311]" onClick={() => setPreviewVersion((version) => version + 1)} type="button">
                 <RefreshCw className="h-4 w-4" />
                 Vernieuwen
               </button>
             </div>
-            <iframe className="h-[calc(100vh-15rem)] min-h-[620px] w-full bg-white" key={previewVersion} src={`${pagePath}?cmsPreview=${previewVersion}`} title={`Preview van ${page.title}`} />
+            <iframe className="h-[calc(100vh-15rem)] min-h-[620px] w-full bg-white" key={previewVersion} src={`${previewPath}&cmsPreview=${previewVersion}`} title={`Preview van ${page.title}`} />
           </section>
         ) : null}
       </div>

@@ -79,7 +79,7 @@ export function proxy(request: NextRequest) {
     if (!hasSession) {
       const loginUrl = request.nextUrl.clone();
       loginUrl.pathname = "/api/auth/login";
-      loginUrl.search = `?returnTo=${encodeURIComponent(pathname)}`;
+      loginUrl.search = `?returnTo=${encodeURIComponent(pathname + request.nextUrl.search)}`;
       return NextResponse.redirect(loginUrl);
     }
   }
@@ -94,6 +94,16 @@ export function proxy(request: NextRequest) {
   const localeOverride = localeOverrideFromRequest(request);
   if (localeOverride) {
     return redirectToLocale(request, localeOverride);
+  }
+
+  // Checkout and payment returns are app routes, not mirrored content.
+  if (/^\/(en|nl)\/shop\/(cart|checkout|order-confirmed)$/.test(pathname)) {
+    return NextResponse.next();
+  }
+  if (/^\/shop\/(cart|checkout|order-confirmed)$/.test(pathname)) {
+    const shopUrl = request.nextUrl.clone();
+    shopUrl.pathname = `/${shouldRedirectToDutch(request) ? "nl" : "en"}${pathname}`;
+    return NextResponse.redirect(shopUrl);
   }
 
   if (isLegacyEnglishPath(pathname)) {

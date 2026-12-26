@@ -22,7 +22,7 @@ export default async function LocaleLayout({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  const globalContent = await siteContentService.getPage("global", lang as Locale);
+  const globalContent = await siteContentService.getPage("global", lang as Locale).catch(() => ({}));
   const [vehicles, articles, products] = await Promise.all([
     vehicleService.list(6).catch(() => []),
     blogService.getLatest(6).catch(() => []),
@@ -85,7 +85,7 @@ export default async function LocaleLayout({
             })),
         }}
       />
-      <main className="flex-1 pt-16">{children}</main>
+      <main lang={lang} className="flex-1 bg-surface pt-20 text-on-surface">{children}</main>
       <Footer
         lang={lang as Locale}
         brandName={brandName}

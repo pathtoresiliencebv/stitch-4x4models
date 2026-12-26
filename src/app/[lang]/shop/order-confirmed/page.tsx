@@ -12,7 +12,7 @@ const label = (locale: Locale, en: string, nl: string) => (locale === "nl" ? nl 
 export async function generateMetadata({ params }: PageProps<"/[lang]/shop/order-confirmed">): Promise<Metadata> {
   const { lang } = await params;
   const locale = isLocale(lang) ? (lang as Locale) : "en";
-  const content = await siteContentService.getPage("order-confirmed", locale);
+  const content = await siteContentService.getPage("order-confirmed", locale).catch(() => ({}));
 
   return pageMetadata({
     locale,
@@ -29,7 +29,7 @@ export default async function OrderConfirmedPage({
   if (!isLocale(lang)) return null;
 
   const locale = lang as Locale;
-  const content = await siteContentService.getPage("order-confirmed", locale);
+  const content = await siteContentService.getPage("order-confirmed", locale).catch(() => ({}));
 
   return (
     <div className="flex min-h-[70vh] items-center justify-center bg-noise px-4 py-14 sm:px-6">
@@ -47,7 +47,7 @@ export default async function OrderConfirmedPage({
           )}
         </p>
         <Link
-          href={`/${locale}/gear`}
+          href={`/${locale}/shop`}
           className="btn-primary-glow inline-flex rounded-sm px-8 py-4 font-headline text-sm font-bold uppercase tracking-widest text-on-primary"
         >
           {contentText(content, "hero", "cta", label(locale, "Continue shopping", "Verder winkelen"))}

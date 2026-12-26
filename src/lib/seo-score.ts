@@ -1,3 +1,5 @@
+import { publicPathForCmsSlug } from "@/lib/i18n-routing";
+
 export type SeoScoreInput = {
   title: string;
   description: string;
@@ -88,7 +90,6 @@ export function calculateSeoScore(input: SeoScoreInput): SeoScoreResult {
 }
 
 export function canonicalForCmsSlug(slug: string) {
-  const normalized = slug.replace(/^\/+|\/+$/g, "") || "home";
-  const pathname = normalized === "home" ? "/" : `/${normalized}`;
+  const pathname = publicPathForCmsSlug(slug);
   return new URL(pathname, "https://www.4x4models.com").toString();
 }

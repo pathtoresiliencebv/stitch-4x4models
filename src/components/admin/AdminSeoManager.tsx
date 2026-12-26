@@ -51,6 +51,7 @@ export default function AdminSeoManager({
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  const busy = syncing || Boolean(workingId);
   const visiblePages = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return initialPages
@@ -66,66 +67,76 @@ export default function AdminSeoManager({
   ) {
     setWorkingId(id);
     setError("");
-    const response = await fetch("/api/cms/seo/tasks", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        entity,
-        id,
-        status,
-        scheduled_date: scheduledDate,
-      }),
-    });
-    const result = (await response.json()) as {
-      record?: SeoTask | SeoAuditIssue;
-      error?: string;
-    };
-    if (!response.ok || !result.record) {
-      setError(result.error || "SEO-status kon niet worden opgeslagen.");
+    setMessage("");
+    try {
+      const response = await fetch("/api/cms/seo/tasks", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          entity,
+          id,
+          status,
+          scheduled_date: scheduledDate,
+        }),
+      });
+      const result = (await response.json()) as {
+        record?: SeoTask | SeoAuditIssue;
+        error?: string;
+      };
+      if (!response.ok || !result.record) {
+        setError(result.error || "SEO-status kon niet worden opgeslagen.");
+        return;
+      }
+      if (entity === "SeoTask") {
+        setTasks((current) => current.map((record) => record.id === id ? result.record as SeoTask : record));
+      } else {
+        setIssues((current) => current.map((record) => record.id === id ? result.record as SeoAuditIssue : record));
+      }
+      setMessage("SEO-planning bijgewerkt.");
+    } catch {
+      setError("SEO-status kon niet worden opgeslagen. Controleer de verbinding en probeer opnieuw.");
+    } finally {
       setWorkingId("");
-      return;
     }
-    if (entity === "SeoTask") {
-      setTasks((current) => current.map((record) => record.id === id ? result.record as SeoTask : record));
-    } else {
-      setIssues((current) => current.map((record) => record.id === id ? result.record as SeoAuditIssue : record));
-    }
-    setMessage("SEO-planning bijgewerkt.");
-    setWorkingId("");
   }
 
   async function syncSearchConsole() {
     setSyncing(true);
     setError("");
     setMessage("");
-    const response = await fetch("/api/cms/seo/search-console", { method: "POST" });
-    const result = (await response.json()) as {
-      result?: { queryCount: number; pageCount: number; clicks: number; impressions: number };
-      error?: string;
-    };
-    if (!response.ok || !result.result) {
-      setError(result.error || "Search Console sync is mislukt.");
-    } else {
-      setMessage(
-        `Search Console bijgewerkt: ${result.result.queryCount} zoekopdrachten, ${result.result.pageCount} pagina's, ${result.result.clicks} klikken en ${result.result.impressions} vertoningen.`,
-      );
-      window.setTimeout(() => window.location.reload(), 800);
+    try {
+      const response = await fetch("/api/cms/seo/search-console", { method: "POST" });
+      const result = (await response.json()) as {
+        result?: { queryCount: number; pageCount: number; clicks: number; impressions: number };
+        error?: string;
+      };
+      if (!response.ok || !result.result) {
+        setError(result.error || "Search Console sync is mislukt.");
+      } else {
+        setMessage(
+          `Search Console bijgewerkt: ${result.result.queryCount} zoekopdrachten, ${result.result.pageCount} pagina's, ${result.result.clicks} klikken en ${result.result.impressions} vertoningen.`,
+        );
+        window.setTimeout(() => window.location.reload(), 800);
+      }
+    } catch {
+      setError("Search Console sync is mislukt. Controleer de verbinding en probeer opnieuw.");
+    } finally {
+      setSyncing(false);
     }
-    setSyncing(false);
   }
 
   return (
     <main className="min-h-screen bg-[#f3eee5] text-[#171411]">
       <header className="border-b border-[#ded5c8] bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-5 py-5 sm:px-8">
-          <Link className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#ddd4c7] text-[#675f55] hover:border-[#a3681a] hover:text-[#a3681a]" href="/admin">
+          <Link className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#ddd4c7] text-[#675f55] hover:border-[#a3681a] hover:text-[#855311]" href="/admin" aria-label="Terug naar dashboard">
             <ArrowLeft className="h-5 w-5" />
           </Link>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#a3681a]">SEO tools</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#855311]">SEO tools</p>
             <h1 className="mt-1 text-2xl font-semibold">Scores, planning en echte zoekdata</h1>
           </div>
-          <button className="inline-flex items-center gap-2 rounded-md bg-[#171411] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#a3681a] disabled:opacity-60" disabled={syncing} onClick={syncSearchConsole} type="button">
+          <button className="inline-flex items-center gap-2 rounded-md bg-[#171411] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#a3681a] disabled:opacity-60" disabled={busy} onClick={syncSearchConsole} type="button">
             {syncing ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
             {syncing ? "Synchroniseren..." : "Search Console sync"}
           </button>
@@ -133,8 +144,8 @@ export default function AdminSeoManager({
       </header>
 
       <div className="mx-auto max-w-7xl space-y-6 px-5 py-6 sm:px-8">
-        {error ? <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</div> : null}
-        {message ? <div className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{message}</div> : null}
+        {error ? <div role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</div> : null}
+        {message ? <div role="status" className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{message}</div> : null}
 
         <section className="grid gap-4 md:grid-cols-4">
           <div className="rounded-lg border border-[#d8cfc0] bg-white p-5 shadow-sm">
@@ -160,12 +171,13 @@ export default function AdminSeoManager({
           <div className="overflow-hidden rounded-lg border border-[#d8cfc0] bg-white shadow-sm">
             <div className="flex flex-wrap items-center gap-4 border-b border-[#eee7db] bg-[#fbfaf7] p-5">
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#a3681a]">{initialPages.length} pagina&apos;s</p>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#855311]">{initialPages.length} pagina&apos;s</p>
                 <h2 className="mt-1 text-xl font-semibold">SEO per pagina</h2>
               </div>
-              <label className="flex min-w-64 items-center gap-2 rounded-md border border-[#d8cfc0] bg-white px-3 py-2">
-                <Search className="h-4 w-4 text-[#8c8174]" />
-                <input className="min-w-0 flex-1 bg-transparent text-sm outline-none" onChange={(event) => setQuery(event.target.value)} placeholder="Zoek pagina..." type="search" value={query} />
+              <label className="flex w-full min-w-0 items-center sm:w-64 gap-2 rounded-md border border-[#d8cfc0] bg-white px-3 py-2">
+                <Search className="h-4 w-4 text-[#675f55]" />
+                <span className="sr-only">Pagina zoeken</span>
+                <input className="min-w-0 flex-1 bg-transparent text-sm" onChange={(event) => setQuery(event.target.value)} placeholder="Zoek pagina..." type="search" value={query} />
               </label>
             </div>
             <div className="max-h-[54rem] divide-y divide-[#eee7db] overflow-y-auto">
@@ -173,10 +185,10 @@ export default function AdminSeoManager({
                 <div className="grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center" key={page.id}>
                   <div className="min-w-0">
                     <p className="truncate font-semibold">{page.title}</p>
-                    <p className="mt-1 truncate text-xs text-[#8c8174]">/{page.slug === "home" ? "" : page.slug} · {page.focus_keyword || "geen zoekwoord"}</p>
+                    <p className="mt-1 truncate text-xs text-[#675f55]">/{page.slug === "home" ? "" : page.slug} · {page.focus_keyword || "geen zoekwoord"}</p>
                   </div>
                   <span className={`justify-self-start rounded-full px-3 py-1 text-xs font-bold ${scoreTone(page.seo_score)}`}>{page.seo_score ?? 0}/100</span>
-                  <a className="inline-flex items-center gap-1.5 text-sm font-bold text-[#a3681a] hover:text-[#171411]" href={`/admin/content?slug=${encodeURIComponent(page.slug)}`}>
+                  <a className="inline-flex items-center gap-1.5 text-sm font-bold text-[#855311] hover:text-[#171411]" href={`/admin/content?slug=${encodeURIComponent(page.slug)}`}>
                     Bewerken
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
@@ -188,17 +200,17 @@ export default function AdminSeoManager({
           <div className="space-y-6">
             <div className="rounded-lg border border-[#d8cfc0] bg-white p-5 shadow-sm">
               <div className="mb-4 flex items-center gap-3">
-                <CalendarClock className="h-5 w-5 text-[#a3681a]" />
+                <CalendarClock className="h-5 w-5 text-[#855311]" />
                 <div>
                   <p className="font-semibold">SEO-planning</p>
                   <p className="text-sm text-[#675f55]">Zet werk klaar, plan het in of markeer het als afgerond.</p>
                 </div>
               </div>
               <div className="space-y-3">
-                {tasks.slice(0, 12).map((task) => (
+                {tasks.map((task) => (
                   <div className="rounded-md border border-[#eee7db] bg-[#fbfaf7] p-3" key={task.id}>
                     <div className="flex items-start gap-3">
-                      <SearchCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#a3681a]" />
+                      <SearchCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#855311]" />
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-semibold">{task.title}</p>
                         <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#675f55]">{task.recommendation}</p>
@@ -207,6 +219,8 @@ export default function AdminSeoManager({
                     </div>
                     <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto]">
                       <select
+                        disabled={busy}
+                        aria-label={`Status van ${task.title}`}
                         className="rounded border border-[#d8cfc0] bg-white px-2 py-2 text-xs font-semibold"
                         onChange={(event) => updateSeoRecord("SeoTask", task.id, event.target.value)}
                         value={task.status || "todo"}
@@ -217,7 +231,7 @@ export default function AdminSeoManager({
                         <option value="scheduled">Ingepland</option>
                         <option value="done">Afgerond</option>
                       </select>
-                      <a className="rounded border border-[#d8cfc0] bg-white px-3 py-2 text-center text-xs font-bold text-[#a3681a]" href={`/admin/content?slug=${encodeURIComponent(task.page_slug || "home")}`}>Open pagina</a>
+                      <a className="rounded border border-[#d8cfc0] bg-white px-3 py-2 text-center text-xs font-bold text-[#855311]" href={`/admin/content?slug=${encodeURIComponent(task.page_slug || "home")}`}>Open pagina</a>
                     </div>
                   </div>
                 ))}
@@ -226,20 +240,20 @@ export default function AdminSeoManager({
 
             <div className="rounded-lg border border-[#d8cfc0] bg-white p-5 shadow-sm">
               <div className="mb-4 flex items-center gap-3">
-                <TriangleAlert className="h-5 w-5 text-[#a3681a]" />
+                <TriangleAlert className="h-5 w-5 text-[#855311]" />
                 <p className="font-semibold">Auditpunten</p>
               </div>
               <div className="space-y-3">
-                {issues.filter((issue) => !["fixed", "ignored"].includes(issue.status || "")).slice(0, 12).map((issue) => (
+                {issues.filter((issue) => !["fixed", "ignored"].includes(issue.status || "")).map((issue) => (
                   <div className="rounded-md border border-[#eee7db] p-3" key={issue.id}>
                     <p className="text-sm font-semibold">{issue.title}</p>
                     <p className="mt-1 text-xs leading-5 text-[#675f55]">{issue.recommendation}</p>
                     <div className="mt-3 flex gap-2">
-                      <button className="inline-flex items-center gap-1.5 rounded bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-100" onClick={() => updateSeoRecord("SeoAuditIssue", issue.id, "fixed")} type="button">
+                      <button className="inline-flex items-center gap-1.5 rounded bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-100" disabled={busy} onClick={() => updateSeoRecord("SeoAuditIssue", issue.id, "fixed")} type="button">
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Opgelost
                       </button>
-                      <button className="rounded bg-stone-100 px-2.5 py-1.5 text-xs font-bold text-stone-700 hover:bg-stone-200" onClick={() => updateSeoRecord("SeoAuditIssue", issue.id, "ignored")} type="button">
+                      <button className="rounded bg-stone-100 px-2.5 py-1.5 text-xs font-bold text-stone-700 hover:bg-stone-200" disabled={busy} onClick={() => updateSeoRecord("SeoAuditIssue", issue.id, "ignored")} type="button">
                         Negeren
                       </button>
                     </div>
@@ -253,7 +267,7 @@ export default function AdminSeoManager({
         <section className="rounded-lg border border-[#d8cfc0] bg-white p-5 shadow-sm">
           <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#a3681a]">Echte zoekprestaties</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#855311]">Echte zoekprestaties</p>
               <h2 className="mt-1 text-xl font-semibold">Search Console kansen</h2>
             </div>
             <p className="text-sm text-[#675f55]">

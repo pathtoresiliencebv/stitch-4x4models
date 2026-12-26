@@ -29,6 +29,13 @@ export function publicPathForLocale(pathname: string, locale: Locale) {
   return basePath;
 }
 
+// CMS stores Dutch pages without a prefix and English pages under en/.
+export function publicPathForCmsSlug(slug: string) {
+  const clean = slug.replace(/^\/+|\/+$/g, "");
+  const path = !clean || clean === "home" ? "/" : `/${clean}`;
+  return publicPathForLocale(path, isLegacyEnglishPath(path) ? "en" : "nl");
+}
+
 export function isLegacyEnglishPath(pathname: string) {
   return pathname === "/en" || pathname.startsWith("/en/");
 }

@@ -1,3 +1,4 @@
+import { orderTotals } from "@/lib/order-totals";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { base44Fetch } from "@/lib/base44-api";
@@ -65,6 +66,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Cart is empty." }, { status: 400 });
     }
 
+    if (lang !== "en" && lang !== "nl") {
+      return NextResponse.json({ error: "Unsupported language." }, { status: 400 });
+    }
     const normalized = await Promise.all(
       items.map(async (item) => {
         const productId = item.productId || item.product_id;
@@ -73,17 +77,18 @@ export async function POST(req: Request) {
         if (!product?.is_product || !["active", "published"].includes(product.status || "")) {
           throw new Error("Product is not available.");
         }
-        const quantity = Math.max(1, Math.min(99, Number(item.quantity || 1)));
+        const quantity = item.quantity ?? 1;
+        if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) throw new Error("Invalid quantity.");
         const price = product.sale_price ?? product.price;
         if (!price || price <= 0) throw new Error("Product price is missing.");
         return { ...item, product, quantity, unitAmount: Math.round(price * 100) };
       })
     );
 
-    const subtotal = normalized.reduce((sum, item) => sum + (item.unitAmount / 100) * item.quantity, 0);
-    const shipping = subtotal > 500 ? 0 : 45;
-    const tax = subtotal * 0.21;
-    const total = subtotal + shipping + tax;
+    const { subtotal, shipping, tax, total } = orderTotals(
+      normalized.map(({ unitAmount, quantity }) => ({ price: unitAmount / 100, quantity }))
+    );
+    const client = stripe();
     const order = await base44Fetch<{ id: string; order_number?: string }>("/entities/Order", {
       method: "POST",
       body: JSON.stringify({
@@ -105,7 +110,7 @@ export async function POST(req: Request) {
     });
     await createOrderItems(order.id, normalized);
 
-    const session = await stripe().checkout.sessions.create({
+    const session = await client.checkout.sessions.create({
       mode: "payment",
       customer_email: customer.email,
       metadata: { order_id: order.id },

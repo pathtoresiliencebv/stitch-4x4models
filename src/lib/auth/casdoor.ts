@@ -127,8 +127,10 @@ export async function getAuthSession(): Promise<AuthSession | null> {
 
 export function sanitizeReturnTo(value?: string | null) {
   if (!value || !value.startsWith("/") || value.startsWith("//")) return "/";
-  if (value.startsWith("/api/auth/")) return "/";
-  return value;
+  if (/[\\\t\r\n]/.test(value)) return "/";
+  const target = new URL(value, "https://local.invalid");
+  if (target.pathname.startsWith("//") || target.pathname.startsWith("/api/auth/")) return "/";
+  return target.pathname + target.search + target.hash;
 }
 
 export function authCookieOptions(maxAge = 60 * 60 * 24 * 7) {

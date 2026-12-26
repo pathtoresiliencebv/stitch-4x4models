@@ -46,23 +46,38 @@ function sameCustomization(a?: Record<string, string>, b?: Record<string, string
 
 function readCachedCart() {
   if (typeof window === "undefined") return [];
-  const savedCart = localStorage.getItem(CART_STORAGE_KEY);
-  if (!savedCart) return [];
-
   try {
-    return JSON.parse(savedCart) as CartItem[];
+    const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+    if (!savedCart) return [];
+    const items: unknown = JSON.parse(savedCart);
+    return Array.isArray(items) ? items.filter((item): item is CartItem =>
+      typeof item?.id === "string" && Number.isFinite(item.price) &&
+      Number.isInteger(item.quantity) && item.quantity > 0
+    ) : [];
   } catch {
-    localStorage.removeItem(CART_STORAGE_KEY);
     return [];
   }
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>(readCachedCart);
-  const [isLoading] = useState(false);
+  const [items, setItems] = useState<CartItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (!isLoading) localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    // Read browser storage only after hydration so server and client start alike.
+    const cached = readCachedCart();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setItems(cached);
+    setIsLoading(false);
+  }, []);
+
+  useEffect(() => {
+    if (isLoading) return;
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // Storage may be disabled. Keep the current cart usable in memory.
+    }
   }, [items, isLoading]);
 
   const addItem = useCallback((item: (Omit<CartItem, "id" | "quantity"> & { quantity?: number }) | LegacyCartInput) => {

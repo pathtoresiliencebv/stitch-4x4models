@@ -1,5 +1,5 @@
 import type { Config, CustomField } from "@puckeditor/core";
-import type { MouseEvent, ReactElement } from "react";
+import type { ReactElement } from "react";
 import { DEFAULT_CMS_IMAGE } from "@/lib/cms-images";
 import MediaImagePicker from "@/components/puck/MediaImagePicker";
 import {
@@ -442,12 +442,8 @@ const linkUrlField = (label: string): CustomField<string> => ({
 });
 
 function editorSafeLink(url?: string, isEditing?: boolean) {
-  return {
-    href: url || "#",
-    onClick: (event: MouseEvent<HTMLAnchorElement>) => {
-      if (isEditing || !url || url === "#") event.preventDefault();
-    },
-  };
+  // Puck renders each editable block as a button.
+  return { href: isEditing || url === "#" ? undefined : url };
 }
 
 const splitBlockFields = {
@@ -981,12 +977,12 @@ export const puckConfig: Config<PuckComponents, PuckRootProps> = {
                   <div className="premium-panel sticky top-16 z-10 mb-6 grid gap-4 p-3 sm:grid-cols-[1fr_auto] sm:items-center lg:top-24">
                     <nav aria-label={isNl ? "Merken" : "Brands"} className="flex gap-2 overflow-x-auto pb-1">
                       {brands.map((brand) => (
-                        <a key={brand} href={`#brand-${brand.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="premium-index-link whitespace-nowrap border border-outline-variant/15 bg-surface-container-low px-3 py-2 font-label text-[11px] font-bold uppercase text-on-surface hover:border-primary hover:bg-primary/10 hover:text-primary">
+                        <a key={brand} {...editorSafeLink(`#brand-${brand.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, puck?.isEditing)} className="premium-index-link whitespace-nowrap border border-outline-variant/15 bg-surface-container-low px-3 py-2 font-label text-[11px] font-bold uppercase text-on-surface hover:border-primary hover:bg-primary/10 hover:text-primary">
                           {brand}
                         </a>
                       ))}
                     </nav>
-                    <a className="premium-link inline-flex justify-center border border-primary/40 px-5 py-3 font-label text-xs font-bold uppercase text-primary hover:bg-primary hover:text-on-primary" href={`/${lang}/journal`}>
+                    <a className="premium-link inline-flex justify-center border border-primary/40 px-5 py-3 font-label text-xs font-bold uppercase text-primary hover:bg-primary hover:text-on-primary" {...editorSafeLink(`/${lang}/journal`, puck?.isEditing)}>
                       {isNl ? "Laatste verhalen" : "Latest stories"}
                     </a>
                   </div>
@@ -1197,7 +1193,7 @@ export const puckConfig: Config<PuckComponents, PuckRootProps> = {
         background: { type: "select", label: "Background", options: backgroundOptions },
       },
       defaultProps: { icon: "compass", title: "", body: "", placeholder: "", buttonText: "", background: "surface" },
-      render: ({ icon, title, body, placeholder, buttonText, background }) => (
+      render: ({ icon, title, body, placeholder, buttonText, background, puck }) => (
         <section className={`premium-section ${sectionBg[background || "surface"]} py-20`}>
           <div className="premium-panel mx-auto max-w-3xl px-5 py-10 text-center sm:px-10">
             <div className="mx-auto mb-5 inline-flex h-12 w-12 items-center justify-center rounded-sm border border-primary/30 bg-primary/15 text-primary">
@@ -1205,8 +1201,8 @@ export const puckConfig: Config<PuckComponents, PuckRootProps> = {
             </div>
             <h2 className="premium-heading mb-4 font-headline text-4xl font-bold uppercase text-on-surface">{title}</h2>
             <p className="premium-copy mb-8 text-lg">{body}</p>
-            <form className="mx-auto flex max-w-lg flex-col gap-4 sm:flex-row">
-              <input className="flex-1 border border-outline-variant/30 bg-surface-container-highest/80 px-5 py-4 text-on-surface outline-none placeholder:text-outline/60 focus:border-primary" placeholder={placeholder} type="email" />
+            <form inert={puck?.isEditing} className="mx-auto flex max-w-lg flex-col gap-4 sm:flex-row">
+              <input aria-label="E-mail" className="flex-1 border border-outline-variant/30 bg-surface-container-highest/80 px-5 py-4 text-on-surface outline-none placeholder:text-outline/60 focus:border-primary" placeholder={placeholder} type="email" />
               <button className="premium-link btn-primary-glow rounded-sm px-8 py-4 font-label font-bold uppercase text-on-primary" type="button">
                 {buttonText}
               </button>

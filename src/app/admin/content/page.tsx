@@ -1,3 +1,4 @@
+import CmsUnavailable from "@/components/admin/CmsUnavailable";
 import { notFound, redirect } from "next/navigation";
 import AdminContentEditor from "@/components/admin/AdminContentEditor";
 import { getAuthSession } from "@/lib/auth/casdoor";
@@ -14,15 +15,24 @@ export default async function AdminContentPage({
   searchParams: Promise<{ slug?: string }>;
 }) {
   const session = await getAuthSession();
-  if (!session) redirect("/api/auth/login?returnTo=/admin/content");
+  const params = await searchParams;
+  if (!session) {
+    const query = new URLSearchParams();
+    if (typeof params.slug === "string") query.set("slug", params.slug);
+    const returnTo = `/admin/content${query.size ? "?" + query : ""}`;
+    redirect(`/api/auth/login?returnTo=${encodeURIComponent(returnTo)}`);
+  }
   if (session.user.role !== "admin") notFound();
 
-  const params = await searchParams;
+  if (Array.isArray(params.slug)) notFound();
   const slug = params.slug?.replace(/^\/+|\/+$/g, "") || "home";
-  const [page, pages] = await Promise.all([
+  if (!process.env.BASE44_API_KEY) return <CmsUnavailable />;
+  const data = await Promise.all([
     getCmsEditorPage(slug),
     listCmsEditorPages(),
-  ]);
+  ]).catch(() => null);
+  if (!data) return <CmsUnavailable />;
+  const [page, pages] = data;
 
   if (!page) notFound();
 

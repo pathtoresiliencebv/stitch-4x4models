@@ -1,3 +1,4 @@
+import { publicPathForCmsSlug } from "@/lib/i18n-routing";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -106,7 +107,7 @@ const livePages = [
 ] as const;
 
 function liveUrl(pathname: string) {
-  return `https://www.4x4models.com${pathname === "/" ? "/" : pathname}`;
+  return `https://www.4x4models.com${publicPathForCmsSlug(pathname)}`;
 }
 
 function routeToSlug(pathname: string) {
@@ -185,12 +186,12 @@ function StatCard({
                 ? "bg-white/80 text-emerald-700"
                 : warning
                   ? "bg-white/80 text-amber-700"
-                  : "bg-[#f2eadc] text-[#a3681a]",
+                  : "bg-[#f2eadc] text-[#855311]",
           ].join(" ")}
         >
           <Icon className="h-5 w-5" />
         </span>
-        <span className={dark ? "text-xs uppercase tracking-[0.18em] text-white/45" : "text-xs uppercase tracking-[0.18em] text-[#8c8174]"}>
+        <span className={dark ? "text-xs uppercase tracking-[0.18em] text-white/45" : "text-xs uppercase tracking-[0.18em] text-[#675f55]"}>
           Admin
         </span>
       </div>
@@ -213,7 +214,7 @@ function DashboardButton({
   external?: boolean;
 }) {
   const className =
-    "inline-flex items-center justify-center gap-2 rounded-md border border-[#d8cfc0] bg-white px-4 py-2 text-sm font-semibold text-[#171411] shadow-sm transition hover:border-[#a3681a] hover:text-[#a3681a]";
+    "inline-flex items-center justify-center gap-2 rounded-md border border-[#d8cfc0] bg-white px-4 py-2 text-sm font-semibold text-[#171411] shadow-sm transition hover:border-[#a3681a] hover:text-[#855311]";
 
   if (external) {
     return (
@@ -231,16 +232,14 @@ function DashboardButton({
   );
 }
 
-export default async function AdminDashboardPage() {
-  const session = await getAuthSession();
-  if (!session) redirect("/api/auth/login?returnTo=/admin");
-  if (session.user.role !== "admin") notFound();
-
-  const appId = process.env.NEXT_PUBLIC_BASE44_APP_ID || "699871557dfcaafa02868052";
-  const base44EditorUrl = `https://app.base44.com/apps/${appId}/editor/preview`;
-  const base44Configured = Boolean(process.env.BASE44_API_KEY);
-  const mirrorEnabled = process.env.BASE44_MIRROR_ENABLED === "true";
-  const webshopId = process.env.NEXT_PUBLIC_WEBSHOP_ID;
+async function loadDashboard(webshopId?: string) {
+  let cmsUnavailable = !process.env.BASE44_API_KEY;
+  function optionalList<T>(request: Promise<T[]>): Promise<T[]> {
+    return request.catch(() => {
+      cmsUnavailable = true;
+      return [];
+    });
+  }
 
   const [
     websitePages,
@@ -258,56 +257,103 @@ export default async function AdminDashboardPage() {
     merchantAccounts,
     merchantProducts,
   ] = await Promise.all([
-    base44List<AdminWebsitePage>("WebsitePage", {
+    optionalList(base44List<AdminWebsitePage>("WebsitePage", {
       q: { status: "published" },
       limit: 500,
       sort_by: "slug",
-    }).then((response) => response.records),
-    base44List<SiteContent>("SiteContent", {
+    }).then((response) => response.records)),
+    optionalList(base44List<SiteContent>("SiteContent", {
       q: { section: "puck", key: "data" },
       limit: 100,
       sort_by: "page",
-    }).then((response) => response.records),
-    base44List<SiteContent>("SiteContent", {
+    }).then((response) => response.records)),
+    optionalList(base44List<SiteContent>("SiteContent", {
       q: { page: "media", section: "library" },
       limit: 500,
       sort_by: "-created_date",
-    }).then((response) => response.records),
-    base44List<AdminWebshopPhoto>("WebshopPhoto", {
+    }).then((response) => response.records)),
+    optionalList(base44List<AdminWebshopPhoto>("WebshopPhoto", {
       ...(webshopId ? { q: { webshop_id: webshopId } } : {}),
       limit: 500,
       sort_by: "-created_date",
-    }).then((response) => response.records),
+    }).then((response) => response.records)),
     websiteBuilderService.listOverview(),
-    vehicleService.list(250),
-    productService.listPublished({ limit: 250 }).then((response) => response.records),
-    blogService.getLatest(250),
-    base44List<SeoTask>("SeoTask", {
+    optionalList(vehicleService.list(250)),
+    optionalList(productService.listPublished({ limit: 250 }).then((response) => response.records)),
+    optionalList(blogService.getLatest(250)),
+    optionalList(base44List<SeoTask>("SeoTask", {
       limit: 500,
       sort_by: "-current_score",
-    }).then((response) => response.records),
-    base44List<SeoAuditIssue>("SeoAuditIssue", {
+    }).then((response) => response.records)),
+    optionalList(base44List<SeoAuditIssue>("SeoAuditIssue", {
       q: { status: "open" },
       limit: 500,
       sort_by: "severity",
-    }).then((response) => response.records),
-    base44List<TranslationJob>("TranslationJob", {
+    }).then((response) => response.records)),
+    optionalList(base44List<TranslationJob>("TranslationJob", {
       limit: 500,
       sort_by: "-queued_at",
-    }).then((response) => response.records),
-    base44List<SearchConsoleSnapshot>("SearchConsoleSnapshot", {
+    }).then((response) => response.records)),
+    optionalList(base44List<SearchConsoleSnapshot>("SearchConsoleSnapshot", {
       limit: 1,
       sort_by: "-synced_at",
-    }).then((response) => response.records),
-    base44List<MerchantCenterAccount>("MerchantCenterAccount", {
+    }).then((response) => response.records)),
+    optionalList(base44List<MerchantCenterAccount>("MerchantCenterAccount", {
       limit: 10,
       sort_by: "-synced_at",
-    }).then((response) => response.records),
-    base44List<MerchantCenterProduct>("MerchantCenterProduct", {
+    }).then((response) => response.records)),
+    optionalList(base44List<MerchantCenterProduct>("MerchantCenterProduct", {
       limit: 500,
       sort_by: "-synced_at",
-    }).then((response) => response.records),
+    }).then((response) => response.records)),
   ]);
+
+  return {
+    cmsUnavailable,
+    websitePages,
+    puckRecords,
+    mediaRecords,
+    webshopPhotos,
+    structuredContent,
+    vehicles,
+    products,
+    articles,
+    seoTasks,
+    seoIssues,
+    translationJobs,
+    searchConsoleSnapshots,
+    merchantAccounts,
+    merchantProducts,
+  };
+}
+
+export default async function AdminDashboardPage() {
+  const session = await getAuthSession();
+  if (!session) redirect("/api/auth/login?returnTo=/admin");
+  if (session.user.role !== "admin") notFound();
+
+  const appId = process.env.NEXT_PUBLIC_BASE44_APP_ID || "699871557dfcaafa02868052";
+  const base44EditorUrl = `https://app.base44.com/apps/${appId}/editor/preview`;
+  const mirrorEnabled = process.env.BASE44_MIRROR_ENABLED === "true";
+  const webshopId = process.env.NEXT_PUBLIC_WEBSHOP_ID;
+
+  const {
+    cmsUnavailable,
+    websitePages,
+    puckRecords,
+    mediaRecords,
+    webshopPhotos,
+    structuredContent,
+    vehicles,
+    products,
+    articles,
+    seoTasks,
+    seoIssues,
+    translationJobs,
+    searchConsoleSnapshots,
+    merchantAccounts,
+    merchantProducts,
+  } = await loadDashboard(webshopId);
 
   const manifestPages = Object.keys((manifest as MirrorManifest).pages);
   const pageBySlug = new Map(websitePages.map((page) => [normalizeSlug(page.slug), page]));
@@ -363,6 +409,12 @@ export default async function AdminDashboardPage() {
 
   return (
     <main className="min-h-screen bg-[#f8f5ef] text-[#171411]">
+      {cmsUnavailable && (
+        <p role="alert" className="bg-amber-100 px-5 py-4 text-center text-sm text-amber-950">
+          Niet alle CMS-gegevens zijn beschikbaar. Aantallen en scores kunnen onvolledig zijn.
+          Controleer de Base44-verbinding en toegangsrechten.
+        </p>
+      )}
       <section className="border-b border-[#e4ded2] bg-white">
         <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8">
           <div className="flex flex-wrap items-center justify-between gap-5">
@@ -383,19 +435,19 @@ export default async function AdminDashboardPage() {
               <span
                 className={[
                   "rounded-full border px-3 py-1 font-semibold",
-                  base44Configured
+                  !cmsUnavailable
                     ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                     : "border-amber-200 bg-amber-50 text-amber-700",
                 ].join(" ")}
               >
-                {base44Configured ? "CMS gekoppeld" : "CMS key ontbreekt lokaal"}
+                {cmsUnavailable ? "CMS onvolledig" : "CMS gekoppeld"}
               </span>
             </div>
           </div>
 
           <div className="grid gap-8 py-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <div>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-[#a3681a]">
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-[#855311]">
                 4x4models website beheer
               </p>
               <h1 className="max-w-3xl text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
@@ -508,13 +560,13 @@ export default async function AdminDashboardPage() {
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-6 px-5 pb-8 sm:px-8 lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="rounded-lg border border-[#e4ded2] bg-white p-5 shadow-sm sm:p-6">
+        <div className="min-w-0 rounded-lg border border-[#e4ded2] bg-white p-5 shadow-sm sm:p-6">
           <div className="mb-5 flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a3681a]">SEO cockpit</p>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#855311]">SEO cockpit</p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">Scores, previews en acties</h2>
             </div>
-            <TrendingUp className="h-5 w-5 text-[#a3681a]" />
+            <TrendingUp className="h-5 w-5 text-[#855311]" />
           </div>
           <div className="grid gap-3">
             {websitePages
@@ -526,7 +578,7 @@ export default async function AdminDashboardPage() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <p className="font-semibold">{page.title}</p>
-                      <p className="mt-1 text-xs text-[#8c8174]">{page.google_preview_url || page.canonical_url || `/${page.slug}`}</p>
+                      <p className="mt-1 text-xs text-[#675f55]">{page.google_preview_url || page.canonical_url || `/${page.slug}`}</p>
                     </div>
                     <span className={seoBadgeClass(page.seo_score)}>
                       {page.seo_score}/100
@@ -542,13 +594,13 @@ export default async function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-lg border border-[#e4ded2] bg-white p-5 shadow-sm sm:p-6">
+        <div className="min-w-0 rounded-lg border border-[#e4ded2] bg-white p-5 shadow-sm sm:p-6">
           <div className="mb-5 flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a3681a]">Zoekdata</p>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#855311]">Zoekdata</p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">Search Console & Merchant</h2>
             </div>
-            <Store className="h-5 w-5 text-[#a3681a]" />
+            <Store className="h-5 w-5 text-[#855311]" />
           </div>
           <div className="space-y-4">
             <div className="rounded-md border border-[#eee7db] bg-[#fbfaf7] p-4">
@@ -578,7 +630,7 @@ export default async function AdminDashboardPage() {
         <div className="overflow-hidden rounded-lg border border-[#e4ded2] bg-white shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#eee7db] bg-[#fbfaf7] px-5 py-4 sm:px-6">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a3681a]">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#855311]">
                 Vastgezette media library
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">Foto&apos;s klaar voor pagina&apos;s, cards en producten</h2>
@@ -609,7 +661,7 @@ export default async function AdminDashboardPage() {
                 </div>
                 <div className="bg-white px-3 py-2">
                   <p className="truncate text-sm font-semibold text-[#171411]">{item.title}</p>
-                  <p className="mt-1 truncate text-xs text-[#8c8174]">{item.url}</p>
+                  <p className="mt-1 truncate text-xs text-[#675f55]">{item.url}</p>
                 </div>
               </div>
             ))}
@@ -618,15 +670,15 @@ export default async function AdminDashboardPage() {
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-6 px-5 pb-8 sm:px-8 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="rounded-lg border border-[#e4ded2] bg-white p-5 shadow-sm sm:p-6">
+        <div className="min-w-0 rounded-lg border border-[#e4ded2] bg-white p-5 shadow-sm sm:p-6">
           <div className="mb-5 flex items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a3681a]">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#855311]">
                 Snelle bewerking
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">Visuele pagina&apos;s</h2>
             </div>
-            <Wrench className="h-5 w-5 text-[#a3681a]" />
+            <Wrench className="h-5 w-5 text-[#855311]" />
           </div>
           <div className="grid gap-4">
             {editorPages.map((item) => (
@@ -651,13 +703,13 @@ export default async function AdminDashboardPage() {
                       NL bewerken
                     </Link>
                     <Link
-                      className="rounded-md border border-[#d8cfc0] bg-white px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[#171411] transition hover:border-[#a3681a] hover:text-[#a3681a]"
+                      className="rounded-md border border-[#d8cfc0] bg-white px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[#171411] transition hover:border-[#a3681a] hover:text-[#855311]"
                       href={`/admin/content?slug=${encodeURIComponent(`en/${item.cmsSlug === "home" ? "" : item.cmsSlug}`.replace(/\/$/, ""))}`}
                     >
                       EN bewerken
                     </Link>
                     <a
-                      className="rounded-md border border-[#d8cfc0] bg-white px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[#675f55] transition hover:border-[#a3681a] hover:text-[#a3681a]"
+                      className="rounded-md border border-[#d8cfc0] bg-white px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[#675f55] transition hover:border-[#a3681a] hover:text-[#855311]"
                       href={liveUrl(item.livePath)}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -671,17 +723,17 @@ export default async function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-lg border border-[#e4ded2] bg-white p-5 shadow-sm sm:p-6">
+        <div className="min-w-0 rounded-lg border border-[#e4ded2] bg-white p-5 shadow-sm sm:p-6">
           <div className="mb-5 flex items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a3681a]">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#855311]">
                 Live mirror
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight">Belangrijke publieke pagina&apos;s</h2>
             </div>
-            <FilePenLine className="h-5 w-5 text-[#a3681a]" />
+            <FilePenLine className="h-5 w-5 text-[#855311]" />
           </div>
-          <div className="overflow-hidden rounded-md border border-[#eee7db]">
+          <div className="overflow-x-auto rounded-md border border-[#eee7db]" role="region" aria-label="Publieke pagina’s" tabIndex={0}>
             <table className="w-full border-collapse text-left text-sm">
               <thead className="bg-[#f3eee5] text-xs uppercase tracking-[0.14em] text-[#675f55]">
                 <tr>
@@ -700,7 +752,7 @@ export default async function AdminDashboardPage() {
                     <tr key={page.path} className="bg-white">
                       <td className="px-4 py-3">
                         <p className="font-semibold">{page.title}</p>
-                        <p className="text-xs text-[#8c8174]">{page.path}</p>
+                        <p className="text-xs text-[#675f55]">{page.path}</p>
                       </td>
                       <td className="px-4 py-3">
                         <span
@@ -718,7 +770,7 @@ export default async function AdminDashboardPage() {
                       <td className="px-4 py-3">
                         <div className="flex flex-wrap gap-2">
                           <a
-                            className="rounded border border-[#d8cfc0] px-2.5 py-1.5 text-xs font-semibold text-[#171411] hover:border-[#a3681a] hover:text-[#a3681a]"
+                            className="rounded border border-[#d8cfc0] px-2.5 py-1.5 text-xs font-semibold text-[#171411] hover:border-[#a3681a] hover:text-[#855311]"
                             href={liveUrl(page.path)}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -726,13 +778,13 @@ export default async function AdminDashboardPage() {
                             Bekijk
                           </a>
                           <Link
-                            className="rounded border border-[#d8cfc0] px-2.5 py-1.5 text-xs font-semibold text-[#171411] hover:border-[#a3681a] hover:text-[#a3681a]"
+                            className="rounded border border-[#d8cfc0] px-2.5 py-1.5 text-xs font-semibold text-[#171411] hover:border-[#a3681a] hover:text-[#855311]"
                             href={`/admin/content?slug=${encodeURIComponent(routeToSlug(page.path))}`}
                           >
                             Bewerk
                           </Link>
                           <a
-                            className="rounded border border-[#d8cfc0] px-2.5 py-1.5 text-xs font-semibold text-[#171411] hover:border-[#a3681a] hover:text-[#a3681a]"
+                            className="rounded border border-[#d8cfc0] px-2.5 py-1.5 text-xs font-semibold text-[#171411] hover:border-[#a3681a] hover:text-[#855311]"
                             href={base44EditorUrl}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -803,13 +855,13 @@ function ContentPreviewCard({
   href: string;
 }) {
   return (
-    <div className="rounded-lg border border-[#e4ded2] bg-white p-5 shadow-sm sm:p-6">
+    <div className="min-w-0 rounded-lg border border-[#e4ded2] bg-white p-5 shadow-sm sm:p-6">
       <div className="mb-5 flex items-center justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a3681a]">{count} records</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#855311]">{count} records</p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight">{title}</h2>
         </div>
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-[#f2eadc] text-[#a3681a]">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-[#f2eadc] text-[#855311]">
           <Icon className="h-5 w-5" />
         </span>
       </div>
@@ -828,7 +880,7 @@ function ContentPreviewCard({
               </div>
               <div className="min-w-0 py-1">
                 <p className="truncate font-semibold">{item.title}</p>
-                <p className="mt-1 truncate text-xs uppercase tracking-[0.14em] text-[#8c8174]">{item.meta}</p>
+                <p className="mt-1 truncate text-xs uppercase tracking-[0.14em] text-[#675f55]">{item.meta}</p>
               </div>
             </div>
           ))
@@ -839,7 +891,7 @@ function ContentPreviewCard({
         )}
       </div>
       <a
-        className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#a3681a] hover:text-[#171411]"
+        className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#855311] hover:text-[#171411]"
         href={href}
         target="_blank"
         rel="noopener noreferrer"
