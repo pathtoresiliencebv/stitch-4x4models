@@ -1,3 +1,4 @@
+import { bridgeSecret, hasCmsConnection, requestEntity } from "@/lib/base44-transport";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import manifest from "@/data/live-mirror/manifest.json";
@@ -63,9 +64,6 @@ type Base44MirrorPage = {
   cms: MirrorCmsBundle;
 };
 
-const BASE44_BASE_URL =
-  process.env.NEXT_PUBLIC_BASE44_API_URL ||
-  "https://stimulating-growth-suite-ai.base44.app/api";
 const SITE_ORIGIN = "https://www.4x4models.com";
 
 const mobileNavItems = {
@@ -572,7 +570,7 @@ function replaceMainContent(shellHtml: string, content: string) {
 }
 
 function shouldReadBase44Mirror() {
-  return process.env.BASE44_MIRROR_ENABLED === "true" && Boolean(process.env.BASE44_API_KEY);
+  return Boolean(bridgeSecret()) || (process.env.BASE44_MIRROR_ENABLED === "true" && hasCmsConnection());
 }
 
 async function readLocalMirrorHtml(fileName: string) {
@@ -594,13 +592,7 @@ async function readBase44EntityResult<T>(
   if (options.sortBy) query.set("sort_by", options.sortBy);
 
   try {
-    const response = await fetch(`${BASE44_BASE_URL}/entities/${entity}?${query}`, {
-      headers: {
-        "Content-Type": "application/json",
-        api_key: process.env.BASE44_API_KEY || "",
-      },
-      cache: "no-store",
-    });
+    const response = await requestEntity(`/entities/${entity}?${query}`);
 
     if (!response.ok) {
       console.warn(`Base44 ${entity} read failed: ${response.status}`);
@@ -666,7 +658,7 @@ async function readPublishedBlogPosts(pathname: string) {
   if (!isBlogPublicSurface(pathname)) {
     return { records: [], status: "not-requested" } satisfies Base44ReadResult<BlogPost>;
   }
-  if (!process.env.BASE44_API_KEY) {
+  if (!hasCmsConnection()) {
     return { records: [], status: "missing-key" } satisfies Base44ReadResult<BlogPost>;
   }
   const filter: Record<string, unknown> = {

@@ -1,3 +1,4 @@
+import { bridgeSecret, hasCmsConnection } from "@/lib/base44-transport";
 import { publicPathForCmsSlug } from "@/lib/i18n-routing";
 import Image from "next/image";
 import Link from "next/link";
@@ -233,7 +234,7 @@ function DashboardButton({
 }
 
 async function loadDashboard(webshopId?: string) {
-  let cmsUnavailable = !process.env.BASE44_API_KEY;
+  let cmsUnavailable = !hasCmsConnection();
   function optionalList<T>(request: Promise<T[]>): Promise<T[]> {
     return request.catch(() => {
       cmsUnavailable = true;
@@ -332,9 +333,9 @@ export default async function AdminDashboardPage() {
   if (!session) redirect("/api/auth/login?returnTo=/admin");
   if (session.user.role !== "admin") notFound();
 
-  const appId = process.env.NEXT_PUBLIC_BASE44_APP_ID || "699871557dfcaafa02868052";
+  const appId = process.env.NEXT_PUBLIC_BASE44_APP_ID && process.env.NEXT_PUBLIC_BASE44_APP_ID !== "[SENSITIVE]" ? process.env.NEXT_PUBLIC_BASE44_APP_ID : "699871557dfcaafa02868052";
   const base44EditorUrl = `https://app.base44.com/apps/${appId}/editor/preview`;
-  const mirrorEnabled = process.env.BASE44_MIRROR_ENABLED === "true";
+  const mirrorEnabled = Boolean(bridgeSecret()) || process.env.BASE44_MIRROR_ENABLED === "true";
   const webshopId = process.env.NEXT_PUBLIC_WEBSHOP_ID;
 
   const {

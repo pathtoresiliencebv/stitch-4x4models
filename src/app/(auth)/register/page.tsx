@@ -1,4 +1,5 @@
-import { isCasdoorConfigured } from "@/lib/auth/casdoor";
+import { redirect } from "next/navigation";
+import { isCasdoorConfigured, isBase44AuthEnabled } from "@/lib/auth/casdoor";
 import Link from "next/link";
 import { ArrowRight, UserPlus } from "lucide-react";
 
@@ -9,6 +10,7 @@ export default async function RegisterPage({
 }) {
   const params = await searchParams;
   const returnTo = params.returnTo || "/";
+  if (isBase44AuthEnabled()) redirect(`/login?returnTo=${encodeURIComponent(returnTo)}`);
   const signupHref = `/api/auth/signup?returnTo=${encodeURIComponent(returnTo)}`;
   const unavailable = !isCasdoorConfigured();
 

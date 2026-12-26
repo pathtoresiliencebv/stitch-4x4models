@@ -17,6 +17,9 @@ function readParams(request: NextRequest) {
 }
 
 export async function GET(request: NextRequest) {
+  const auth = await requireAdminApiSession();
+  if (auth.response) return auth.response;
+
   const params = readParams(request);
   if ("error" in params) {
     return NextResponse.json({ error: params.error }, { status: 400 });

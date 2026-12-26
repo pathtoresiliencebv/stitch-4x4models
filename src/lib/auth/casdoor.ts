@@ -1,4 +1,6 @@
 import "server-only";
+import { bridgeSecret } from "@/lib/base44-transport";
+import { base44User } from "./base44";
 import { cookies } from "next/headers";
 import { SDK } from "casdoor-nodejs-sdk";
 import type { Config } from "casdoor-nodejs-sdk/lib/cjs/config";
@@ -35,8 +37,12 @@ export function isCasdoorConfigured() {
   return requiredCasdoorEnv.every((key) => Boolean(process.env[key]));
 }
 
+export function isBase44AuthEnabled() {
+  return !isCasdoorConfigured() && Boolean(bridgeSecret());
+}
+
 export function isLocalDevAuthEnabled() {
-  return process.env.NODE_ENV !== "production" && !isCasdoorConfigured();
+  return process.env.NODE_ENV !== "production" && !isCasdoorConfigured() && !isBase44AuthEnabled();
 }
 
 export function getLocalDevAccessToken() {
@@ -112,6 +118,10 @@ export async function getAuthSession(): Promise<AuthSession | null> {
     };
   }
 
+  if (isBase44AuthEnabled()) {
+    const user = await base44User(accessToken).catch(() => null);
+    return user ? { accessToken, user } : null;
+  }
   if (!isCasdoorConfigured()) return null;
 
   try {

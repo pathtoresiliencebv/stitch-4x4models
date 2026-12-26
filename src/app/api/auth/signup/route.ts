@@ -6,12 +6,17 @@ import {
   getCasdoorSdk,
   isCasdoorConfigured,
   sanitizeReturnTo,
+  isBase44AuthEnabled,
 } from "@/lib/auth/casdoor";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
   const returnTo = sanitizeReturnTo(request.nextUrl.searchParams.get("returnTo"));
+
+  if (isBase44AuthEnabled()) {
+    return NextResponse.redirect(new URL(`/login?returnTo=${encodeURIComponent(returnTo)}`, request.url));
+  }
 
   if (!isCasdoorConfigured()) {
     return NextResponse.redirect(new URL(`/register?auth=not-configured&returnTo=${encodeURIComponent(returnTo)}`, request.url));

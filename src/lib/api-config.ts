@@ -1,3 +1,4 @@
+import { base44Fetch, normalizeListResponse } from "./base44-api";
 import "server-only";
 
 export const API_CONFIG = {
@@ -6,29 +7,10 @@ export const API_CONFIG = {
   apiKey: process.env.BASE44_API_KEY || '',
 } as const;
 
-type ApiErrorPayload = {
-  message?: string;
-};
-
 export async function fetchAPI<T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const url = `${API_CONFIG.baseUrl}${endpoint}`;
-
-  const response = await fetch(url, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      'api_key': API_CONFIG.apiKey,
-      ...options.headers,
-    },
-  });
-
-  if (!response.ok) {
-    const error = (await response.json().catch(() => ({ message: 'API Error' }))) as ApiErrorPayload;
-    throw new Error(error.message || `HTTP ${response.status}`);
-  }
-
-  return response.json() as Promise<T>;
+  const result = await base44Fetch<T>(endpoint, options);
+  return Array.isArray(result) ? normalizeListResponse(result) as T : result;
 }

@@ -1,3 +1,4 @@
+import { hasCmsConnection } from "@/lib/base44-transport";
 import CmsUnavailable from "@/components/admin/CmsUnavailable";
 import { notFound, redirect } from "next/navigation";
 import AdminSeoManager from "@/components/admin/AdminSeoManager";
@@ -18,7 +19,7 @@ export default async function AdminSeoPage() {
   if (!session) redirect("/api/auth/login?returnTo=/admin/seo");
   if (session.user.role !== "admin") notFound();
 
-  if (!process.env.BASE44_API_KEY) return <CmsUnavailable />;
+  if (!hasCmsConnection()) return <CmsUnavailable />;
   const data = await Promise.all([
     base44List<WebsitePage & { updated_date?: string }>("WebsitePage", {
       limit: 500,

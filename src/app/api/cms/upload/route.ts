@@ -1,3 +1,5 @@
+import { requireAdminApiSession } from "@/lib/auth/admin-api";
+import { bridgeSecret, sendToBridge } from "@/lib/base44-transport";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@base44/sdk";
 
@@ -19,6 +21,9 @@ async function withTimeout<T>(promise: Promise<T>, ms: number) {
 }
 
 export async function POST(request: NextRequest) {
+  const auth = await requireAdminApiSession();
+  if (auth.response) return auth.response;
+
   const formData = await request.formData();
   const file = formData.get("file");
 
@@ -28,6 +33,18 @@ export async function POST(request: NextRequest) {
 
   if (!file.type.startsWith("image/")) {
     return NextResponse.json({ error: "Only image files are supported" }, { status: 400 });
+  }
+
+  if (bridgeSecret()) {
+    try {
+      const upload = new FormData();
+      upload.set("file", file);
+      const response = await sendToBridge(upload);
+      if (!response.ok) return NextResponse.json({ error: "Upload failed" }, { status: response.status });
+      return NextResponse.json(await response.json());
+    } catch {
+      return NextResponse.json({ error: "Upload failed" }, { status: 502 });
+    }
   }
 
   const serviceToken = process.env.BASE44_API_KEY;

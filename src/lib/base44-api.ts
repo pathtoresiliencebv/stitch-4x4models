@@ -1,21 +1,7 @@
 import "server-only";
 import type { ApiListResponse } from "@/types/common";
 
-const BASE44_BASE_URL =
-  process.env.NEXT_PUBLIC_BASE44_API_URL ||
-  "https://stimulating-growth-suite-ai.base44.app/api";
-
-function getApiKey() {
-  const apiKey = process.env.BASE44_API_KEY;
-  if (!apiKey) {
-    throw new Error("BASE44_API_KEY is not configured");
-  }
-  return apiKey;
-}
-
-function hasApiKey() {
-  return Boolean(process.env.BASE44_API_KEY);
-}
+import { hasCmsConnection, requestEntity } from "@/lib/base44-transport";
 
 type ApiErrorPayload = {
   message?: string;
@@ -66,15 +52,7 @@ export async function base44Fetch<T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const response = await fetch(`${BASE44_BASE_URL}${endpoint}`, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      api_key: getApiKey(),
-      ...options.headers,
-    },
-    cache: "no-store",
-  });
+  const response = await requestEntity(endpoint, options);
 
   if (!response.ok) {
     const error = (await response.json().catch(() => ({ message: "API Error" }))) as ApiErrorPayload;
@@ -88,7 +66,7 @@ export async function base44List<T>(
   entity: string,
   params: Parameters<typeof buildEntityQuery>[1] = {}
 ): Promise<ApiListResponse<T>> {
-  if (!hasApiKey()) {
+  if (!hasCmsConnection()) {
     return { records: [], total: 0 };
   }
 

@@ -1,3 +1,4 @@
+import { hasCmsConnection } from "@/lib/base44-transport";
 import CmsUnavailable from "@/components/admin/CmsUnavailable";
 import { notFound } from "next/navigation";
 import { redirect } from "next/navigation";
@@ -196,7 +197,7 @@ export default async function PuckAdminPage({
   if (!pages.includes(page) || !isLocale(locale)) notFound();
 
   const lang = locale as Locale;
-  if (!process.env.BASE44_API_KEY) return <CmsUnavailable />;
+  if (!hasCmsConnection()) return <CmsUnavailable />;
   const data = await Promise.all([
     siteContentService.getPage(page, lang),
     vehicleService.list(100),

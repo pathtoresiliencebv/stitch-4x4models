@@ -1,4 +1,4 @@
-import { isCasdoorConfigured, isLocalDevAuthEnabled } from "@/lib/auth/casdoor";
+import { isCasdoorConfigured, isLocalDevAuthEnabled, isBase44AuthEnabled } from "@/lib/auth/casdoor";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 
@@ -11,7 +11,8 @@ export default async function LoginPage({
   const returnTo = params.returnTo || "/";
   const loginHref = `/api/auth/login?returnTo=${encodeURIComponent(returnTo)}`;
   const localDevAuth = isLocalDevAuthEnabled();
-  const unavailable = !localDevAuth && !isCasdoorConfigured();
+  const base44 = isBase44AuthEnabled();
+  const unavailable = !base44 && !localDevAuth && !isCasdoorConfigured();
 
   return (
     <main className="min-h-screen bg-paper px-4 py-24 text-ink">
@@ -40,6 +41,24 @@ export default async function LoginPage({
             <p role="alert" className="mb-6 text-red-800">Inloggen is niet gelukt. Probeer het opnieuw.</p>
           ) : null}
 
+          {base44 ? (
+            <form method="post" action="/api/auth/login" className="grid gap-5">
+              <p>Gebruik je bestaande Base44-account voor 4x4Models.</p>
+              <input type="hidden" name="returnTo" value={returnTo} />
+              <label className="grid gap-2 font-semibold">
+                E-mailadres
+                <input className="min-w-0 border border-ink-soft p-3" type="email" name="email" autoComplete="username" required />
+              </label>
+              <label className="grid gap-2 font-semibold">
+                Wachtwoord
+                <input className="min-w-0 border border-ink-soft p-3" type="password" name="password" autoComplete="current-password" required />
+              </label>
+              <button type="submit" className="bg-ink px-5 py-4 font-bold text-white hover:bg-[#855311]">Inloggen</button>
+              <a className="py-3 underline" href="https://stimulating-growth-suite-ai.base44.app/login">
+                Wachtwoord vergeten? Open Base44
+              </a>
+            </form>
+          ) : (
           <a
             className="inline-flex w-full items-center justify-center gap-3 bg-ink px-6 py-4 font-label text-sm font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#855311]"
             href={unavailable ? "/" : loginHref}
@@ -47,6 +66,7 @@ export default async function LoginPage({
             {unavailable ? "Terug naar de website" : localDevAuth ? "Open lokale admin" : "Verder met Casdoor"}
             <ArrowRight className="h-4 w-4" />
           </a>
+          )}
 
           {isCasdoorConfigured() && <p className="mt-6 text-center text-sm text-on-surface-variant">
             Nog geen account?{" "}

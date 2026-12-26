@@ -52,6 +52,9 @@ function dedupeMediaItems(items: MediaItem[]) {
 }
 
 export async function GET() {
+  const auth = await requireAdminApiSession();
+  if (auth.response) return auth.response;
+
   const webshopId = process.env.NEXT_PUBLIC_WEBSHOP_ID;
 
   const base44Items = await base44List<SiteContent>("SiteContent", {

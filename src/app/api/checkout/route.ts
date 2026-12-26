@@ -72,7 +72,7 @@ export async function POST(req: Request) {
     const normalized = await Promise.all(
       items.map(async (item) => {
         const productId = item.productId || item.product_id;
-        if (!productId) throw new Error("Missing product id.");
+        if (!productId || !/^[a-f0-9]{24}$/.test(productId)) throw new Error("Invalid product id.");
         const product = await base44Fetch<Product>(`/entities/BlogPost/${productId}`);
         if (!product?.is_product || !["active", "published"].includes(product.status || "")) {
           throw new Error("Product is not available.");

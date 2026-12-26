@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   const secret = process.env.REVALIDATE_SECRET;
   const payload = (await req.json().catch(() => ({}))) as RevalidatePayload;
 
-  if (secret && payload.secret !== secret) {
+  if (!secret || payload.secret !== secret) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

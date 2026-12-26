@@ -1,3 +1,4 @@
+import { hasCmsConnection } from "@/lib/base44-transport";
 import CmsUnavailable from "@/components/admin/CmsUnavailable";
 import { notFound, redirect } from "next/navigation";
 import AdminContentEditor from "@/components/admin/AdminContentEditor";
@@ -26,7 +27,7 @@ export default async function AdminContentPage({
 
   if (Array.isArray(params.slug)) notFound();
   const slug = params.slug?.replace(/^\/+|\/+$/g, "") || "home";
-  if (!process.env.BASE44_API_KEY) return <CmsUnavailable />;
+  if (!hasCmsConnection()) return <CmsUnavailable />;
   const data = await Promise.all([
     getCmsEditorPage(slug),
     listCmsEditorPages(),
