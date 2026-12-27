@@ -18,14 +18,30 @@ const reserved = /^\/(?:api|admin|live-mirror|login|register|search|zoeken|check
 
 type SitemapEntries = Map<string, MetadataRoute.Sitemap[number]>;
 
+// These editorial changes shipped outside Base44. Preserve later CMS edits
+// and never substitute the time of a crawler request.
+const guideRevision = new Set([
+  "/nl/blog/10-beste-4x4-modellen-aller-tijden",
+  "/nl/blog/4x4-met-7-zitplaatsen-gezins-4x4",
+  "/nl/amerikaans", "/nl/collecties", "/nl/leren", "/nl/forum", "/nl/journal", "/nl/merken/hummer", "/nl/shop",
+]);
+
+function lastModified(path: string, base: string, cmsDate?: string) {
+  const updated = Date.parse(cmsDate || "");
+  const cmsTime = Number.isFinite(updated) && updated <= Date.now() ? updated : 0;
+  const model = /^\/merken\/[^/]+\/(?!systemen$)[^/]+$/.test(base);
+  const localTime = guideRevision.has(path) || (model && routes.has(base)) ? Date.UTC(2026, 11, 27) : 0;
+  const latest = Math.max(cmsTime, localTime <= Date.now() ? localTime : 0);
+  return latest ? new Date(latest) : undefined;
+}
+
 function addEntry(entries: SitemapEntries, path: string, record?: Pick<PageInfo, "updated_date" | "featured_image_url">) {
   const base = stripSupportedLocalePrefix(path);
   if (reserved.test(base)) return;
-  const updated = Date.parse(record?.updated_date || "");
   const image = imageWithFallback(record?.featured_image_url, base);
   entries.set(path, {
     url: absoluteUrl(path),
-    lastModified: Number.isFinite(updated) && updated <= Date.now() ? new Date(updated) : undefined,
+    lastModified: lastModified(path, base, record?.updated_date),
     // Next serializes image URLs directly into XML.
     images: image ? [absoluteUrl(image).replaceAll("&", "&amp;")] : undefined,
   });

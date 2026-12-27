@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { load } from "cheerio";
 import { buildPublicSitemap } from "@/lib/public-sitemap";
 import { finishMirrorSeo } from "@/lib/mirror-seo";
@@ -163,4 +163,19 @@ it("only updates inherited Dutch catalogue titles", () => {
   const raw = shell.replace("<title>Test</title>", "<title>Collecties · 4x4models</title>");
   expect(load(finishMirrorSeo(raw, "/nl/collecties", true))("title").text()).toContain("overlanding");
   expect(load(finishMirrorSeo(shell, "/nl/collecties", true))("title").text()).toBe("Test");
+});
+
+it("reports local model revisions without overwriting more recent CMS dates", () => {
+  const clock = vi.spyOn(Date, "now").mockReturnValue(Date.UTC(2027, 0, 3));
+  try {
+    const sitemap = buildPublicSitemap([
+      { slug: "merken/toyota/hilux", status: "published", updated_date: "2027-01-02" },
+    ], []);
+    const dateFor = (path: string) => sitemap.find(item => new URL(item.url).pathname === path)?.lastModified;
+    expect(dateFor("/nl/merken/toyota/hilux")).toEqual(new Date("2027-01-02"));
+    expect(dateFor("/merken/toyota/hilux")).toEqual(new Date("2026-12-27"));
+    expect(dateFor("/")).toBeUndefined();
+  } finally {
+    clock.mockRestore();
+  }
 });
