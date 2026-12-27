@@ -86,6 +86,12 @@ describe("accessible 4x4 carousels", () => {
     expect(result.html).not.toContain("mirror-carousel__track");
   });
 
+  it("keeps the six King Shocks brand links in their original list", () => {
+    const html = readFileSync("src/data/live-mirror/pages/amerikaans__tuners__king-shocks.html", "utf8");
+    const $ = cheerio.load(applyVehicleCarousels(html, "nl").html);
+    expect($("main ul > li > a.group[href^='/merken/']:has(> span + span)")).toHaveLength(6);
+  });
+
   it("enhances the flatter card structure on the real brands page", () => {
     const brandsPage = readFileSync("src/data/live-mirror/pages/merken.html", "utf8");
     const result = applyVehicleCarousels(brandsPage, "nl");

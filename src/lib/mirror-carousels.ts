@@ -35,7 +35,7 @@ function isVisualCard(
   const href = anchor.attr("href");
   const matchingHref = kind === "brands" ? isBrandHref(href) : isCollectionHref(href);
   if (!matchingHref) return false;
-  return anchor.is(".group.no-underline") || anchor.find("img").length > 0;
+  return anchor.is(".group.no-underline:has(> div)") || anchor.find("img").length > 0;
 }
 
 function cardElements(

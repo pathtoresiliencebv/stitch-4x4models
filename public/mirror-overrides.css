@@ -381,7 +381,7 @@ main a.group.no-underline {
   position: relative;
 }
 
-main a[class~="group"][class~="no-underline"] {
+main a.group.no-underline:where(:has(> div)) {
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -398,7 +398,7 @@ main a[class~="group"][class~="no-underline"] {
     box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.mirror-premium main a[class~="group"][class~="no-underline"] {
+.mirror-premium main a.group.no-underline:where(:has(> div)) {
   position: relative !important;
   display: block !important;
   min-height: clamp(280px, 27vw, 430px) !important;
@@ -464,7 +464,7 @@ main a[class~="group"][class~="no-underline"] {
     radial-gradient(circle at 78% 12%, rgba(198, 145, 77, 0.12), transparent 18rem) !important;
 }
 
-.mirror-premium main a[class~="group"][class~="no-underline"]:hover {
+.mirror-premium main a.group.no-underline:where(:has(> div)):hover {
   border-color: rgba(169, 111, 45, 0.34) !important;
   background: var(--mirror-graphite) !important;
   box-shadow: 0 28px 70px -46px rgba(18, 14, 10, 0.62) !important;
@@ -480,7 +480,7 @@ main a[class~="group"][class~="no-underline"] {
   --card-action: "View details \2192";
 }
 
-.mirror-premium main a[class~="group"][class~="no-underline"]::after {
+.mirror-premium main a.group.no-underline:where(:has(> div))::after {
   position: absolute;
   left: clamp(18px, 2vw, 26px);
   bottom: clamp(18px, 2vw, 26px);
@@ -497,7 +497,7 @@ main a[class~="group"][class~="no-underline"] {
   letter-spacing: 0.14em !important;
 }
 
-.mirror-premium main a[class~="group"][class~="no-underline"]:hover::after {
+.mirror-premium main a.group.no-underline:where(:has(> div)):hover::after {
   background: var(--mirror-graphite) !important;
   border-color: var(--mirror-graphite) !important;
   color: var(--mirror-ivory) !important;
@@ -989,7 +989,7 @@ main a[class~="group"][class~="no-underline"] {
   padding-bottom: 0;
 }
 
-.mirror-premium main a[class~="group"][class~="no-underline"]:not([href^="/forum/"]):not([href^="/forum?categorie="])::after {
+.mirror-premium main a.group.no-underline:where(:has(> div)):not([href^="/forum/"]):not([href^="/forum?categorie="])::after {
   content: var(--card-action, "Bekijk details \2192");
   align-self: flex-start;
   margin-top: 18px;
@@ -1013,14 +1013,14 @@ main a[class~="group"][class~="no-underline"] {
     background-color 180ms ease, color 180ms ease;
 }
 
-.mirror-premium main a[class~="group"][class~="no-underline"]:hover {
+.mirror-premium main a.group.no-underline:where(:has(> div)):hover {
   border-color: color-mix(in srgb, var(--mirror-accent) 45%, var(--mirror-rule));
   background: rgba(255, 255, 255, 0.72);
   box-shadow: 0 18px 42px -34px rgba(23, 20, 17, 0.48);
   transform: translateY(-3px);
 }
 
-.mirror-premium main a[class~="group"][class~="no-underline"]:not([href^="/forum/"]):not([href^="/forum?categorie="]):hover::after {
+.mirror-premium main a.group.no-underline:where(:has(> div)):not([href^="/forum/"]):not([href^="/forum?categorie="]):hover::after {
   opacity: 1;
   transform: translateY(0);
   background: var(--mirror-accent);
@@ -2062,7 +2062,7 @@ main a[class~="group"][class~="no-underline"] {
 }
 
 @media (hover: none), (pointer: coarse) {
-  .mirror-premium main a[class~="group"][class~="no-underline"]:not([href^="/forum/"]):not([href^="/forum?categorie="])::after {
+  .mirror-premium main a.group.no-underline:where(:has(> div)):not([href^="/forum/"]):not([href^="/forum?categorie="])::after {
     opacity: 1;
     transform: none;
   }
@@ -2538,6 +2538,7 @@ main a[class~="group"][class~="no-underline"] {
   margin: 0;
 }
 
+.mirror-premium main .items-baseline:has(+ ul > li > a.group > span + span) > a,
 .mirror-premium main .flex.items-baseline > h2 + .cms-managed-section__body + a {
   display: inline-flex;
   align-items: center;
@@ -2553,4 +2554,40 @@ main a[class~="group"][class~="no-underline"] {
 
 .mirror-premium main section:has(.prose-article) + section:has(.items-baseline > h2) {
   padding-top: clamp(1.5rem, 4vw, 3rem) !important;
+}
+
+.mirror-premium main section:has(> ul > li > a.group > span + span) {
+  padding-top: clamp(2rem, 4vw, 3rem) !important;
+}
+
+.mirror-premium main .items-baseline:has(+ ul > li > a.group > span + span) {
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.mirror-premium main ul:has(> li > a.group > span + span) {
+  column-gap: clamp(1rem, 4vw, 2rem);
+  row-gap: 0;
+}
+
+.mirror-premium main li > a.group:has(> span + span) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 1rem 0;
+  border-top: 1px solid var(--mirror-rule);
+  color: var(--mirror-graphite);
+}
+
+.mirror-premium main li > a.group > span + span {
+  color: #62594f;
+  letter-spacing: 0.12em;
+}
+
+.mirror-premium main li > a.group:is(:hover, :focus-visible) > span:first-child {
+  color: #854b11;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
