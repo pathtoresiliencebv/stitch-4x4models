@@ -36,12 +36,12 @@ it("keeps article photos distinct and model navigation readable without generic 
 
 it.each([
   ["toyota/4runner", "4runner-n280.jpg"],
-  ["toyota/fj-cruiser-ultimate", "fj-final.jpg"],
+  ["toyota/fj-cruiser-ultimate", "fj-final-jp.jpg"],
   ["mitsubishi/outlander-phev", "outlander-gnw.jpg"],
   ["mitsubishi/l200-triton", "triton-4wd.jpg"],
-  ["ineos-fusilier/fusilier", "fusilier-profile.png"],
-  ["ford/bronco-everglades", "bronco-everglades-profile.png"],
-  ["scout/scout-traveler", "scout-traveler-profile.png"],
+  ["ineos-fusilier/fusilier", "ineos-fusilier.jpg"],
+  ["ford/bronco-everglades", "bronco-everglades.jpg"],
+  ["scout/scout-traveler", "scout-traveler-concept.jpg"],
 ])("does not substitute the brand or another generation for %s", (slug, filename) => {
   const path = "/merken/" + slug;
   const brand = slug.split("/")[0].replace("-fusilier", "");
