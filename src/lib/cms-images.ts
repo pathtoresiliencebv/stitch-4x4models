@@ -36,7 +36,6 @@ function decodeNextImageUrl(pathname: string, search: string) {
 
 function isLikelyExpiredDemoImage(value: string) {
   return /lh3\.googleusercontent\.com\/aida-public/i.test(value) ||
-    /base44\.app\/api\/apps\/[^/]+\/files/i.test(value) ||
     /\/placeholders?\//i.test(value) ||
     /(?:^|\/)(?:lorem|demo|sample)-/i.test(value);
 }
@@ -63,7 +62,16 @@ export function normalizeCmsImageUrl(value?: string | null) {
 
   try {
     const url = new URL(trimmed);
-    if (!isTrustedRemoteImage(url) || url.username || url.password) return "";
+    if (url.username || url.password) return "";
+    // Base44 UploadFile returns an API URL that redirects to the public media CDN.
+    const app = "699871557dfcaafa02868052";
+    const prefix = `/api/apps/${app}/files/mp/public/${app}/`;
+    if (url.origin === "https://base44.app" && url.pathname.startsWith(prefix)) {
+      const file = url.pathname.slice(prefix.length);
+      if (!file || /\/|%2f|%5c/i.test(file)) return "";
+      return `https://media.base44.com/images/public/${app}/${file}`;
+    }
+    if (!isTrustedRemoteImage(url)) return "";
 
     if (url.hostname === "4x4models.com" || url.hostname === "www.4x4models.com") {
       const decoded = decodeNextImageUrl(url.pathname, url.search);

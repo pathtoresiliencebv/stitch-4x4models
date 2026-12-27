@@ -21,6 +21,14 @@ describe("CMS image helpers", () => {
     expect(normalizeCmsImageUrl("//foreign.example/banner.jpg")).toBe("");
   });
 
+  it("maps real public upload paths to the CDN and rejects other shops and private uploads", () => {
+    const app = "699871557dfcaafa02868052";
+    const upload = `https://base44.app/api/apps/${app}/files/mp/public/${app}/photo.png`;
+    expect(normalizeCmsImageUrl(upload)).toBe(`https://media.base44.com/images/public/${app}/photo.png`);
+    expect(normalizeCmsImageUrl(upload.replace("public", "private"))).toBe("");
+    expect(normalizeCmsImageUrl(upload.replace(app, "other"))).toBe("");
+  });
+
   it("rejects expired demo images so admin previews can fall back", () => {
     expect(normalizeCmsImageUrl("https://lh3.googleusercontent.com/aida-public/demo"))
       .toBe("");
