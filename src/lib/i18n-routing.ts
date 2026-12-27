@@ -36,6 +36,12 @@ export function publicPathForCmsSlug(slug: string) {
   return publicPathForLocale(path, isLegacyEnglishPath(path) ? "en" : "nl");
 }
 
+export function cmsSlugForPublicPath(pathname: string) {
+  const base = stripSupportedLocalePrefix(pathname).replace(/^\/+|\/+$/g, "");
+  if (localeForPublicPathname(pathname) === "nl") return base || "home";
+  return base ? "en/" + base : "en";
+}
+
 export function isLegacyEnglishPath(pathname: string) {
   return pathname === "/en" || pathname.startsWith("/en/");
 }

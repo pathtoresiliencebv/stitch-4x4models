@@ -37,13 +37,20 @@ export default async function AdminSeoPage() {
       limit: 20,
       sort_by: "-synced_at",
     }),
-    base44List<SearchConsoleQuery>("SearchConsoleQuery", {
-      limit: 500,
-      sort_by: "-opportunity_score",
-    }),
   ]).catch(() => null);
   if (!data) return <CmsUnavailable />;
-  const [pages, tasks, issues, snapshots, queries] = data;
+  const [pages, tasks, issues, snapshots] = data;
+  const snapshot = snapshots.records[0];
+  const queries = snapshot ? await base44List<SearchConsoleQuery>("SearchConsoleQuery", {
+    q: {
+      site_url: snapshot.site_url,
+      period_start: snapshot.period_start,
+      period_end: snapshot.period_end,
+    },
+    limit: 500,
+    sort_by: "-opportunity_score",
+  }).catch(() => null) : { records: [] };
+  if (!queries) return <CmsUnavailable />;
 
   return (
     <AdminSeoManager

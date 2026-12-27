@@ -1,4 +1,5 @@
 import "server-only";
+import { cmsSlugForPublicPath } from "@/lib/i18n-routing";
 import { base44Fetch, base44List } from "@/lib/base44-api";
 import type {
   SearchConsoleQuery,
@@ -92,8 +93,8 @@ function chooseSite(sites: SearchConsoleSite[]) {
 function pageSlugFromUrl(value: string) {
   try {
     const url = new URL(value);
-    if (!url.hostname.endsWith(DOMAIN)) return "";
-    return url.pathname.replace(/^\/+|\/+$/g, "") || "home";
+    if (url.hostname !== DOMAIN && url.hostname !== "www." + DOMAIN) return "";
+    return cmsSlugForPublicPath(url.pathname);
   } catch {
     return "";
   }

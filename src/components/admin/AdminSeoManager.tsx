@@ -334,7 +334,7 @@ export default function AdminSeoManager({
             </div>
             <p className="text-sm text-[#675f55]">
               {initialSnapshot
-                ? `${initialSnapshot.impressions || 0} vertoningen · gemiddelde positie ${Number(initialSnapshot.position || 0).toFixed(1)}`
+                ? `${initialSnapshot.period_start} t/m ${initialSnapshot.period_end} · ${initialSnapshot.clicks || 0} klikken · ${initialSnapshot.impressions || 0} vertoningen · CTR ${((initialSnapshot.ctr || 0) * 100).toFixed(2).replace(".", ",")}% · gemiddelde positie ${Number(initialSnapshot.position || 0).toFixed(1).replace(".", ",")}`
                 : "Nog geen Search Console-snapshot. Gebruik de syncknop na het koppelen van Google in Maton."}
             </p>
           </div>
