@@ -2479,3 +2479,43 @@ main a[class~="group"][class~="no-underline"] {
   outline: 3px solid currentColor;
   outline-offset: 3px;
 }
+
+.mirror-premium main .model-index {
+  background: #f6f3ed;
+  color: #24211d;
+  padding: 2rem max(1.5rem, (100% - 69rem) / 2);
+}
+.mirror-premium main .model-index h2 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  margin: 0 0 1.5rem;
+}
+.mirror-premium main .model-index > div {
+  columns: 18rem 3;
+  column-gap: 2rem;
+}
+.mirror-premium main .model-index section {
+  break-inside: avoid;
+  padding-bottom: 1.5rem;
+}
+.mirror-premium main .model-index h3 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+.mirror-premium main .model-index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mirror-premium main .model-index a {
+  display: block;
+  padding: .625rem 0;
+  line-height: 1.5;
+  color: #713e13;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.mirror-premium main .model-index a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}

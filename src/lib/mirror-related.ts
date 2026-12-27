@@ -5,6 +5,7 @@ import { publicPathForLocale, type Locale } from "./i18n-routing";
 const catalogue: Record<string, string | Record<Locale, string> | undefined>[] = groups;
 
 export function appendRelatedPages($: CheerioAPI, base: string, locale: Locale) {
+  if (base === "/merken") return appendModelIndex($, locale);
   const links = new Map<string, string>();
   for (const group of catalogue) {
     if (!Object.hasOwn(group, base)) continue;
@@ -40,4 +41,45 @@ function appendItems($: CheerioAPI, list: ReturnType<CheerioAPI>, links: Map<str
   for (const [href, label] of [...links].slice(0, Math.max(0, 4 - list.children().length))) {
     $("<li>").append($("<a>").attr("href", href).text(label)).appendTo(list);
   }
+}
+
+const brands: Record<string, string> = {
+  byd: "BYD", "chevrolet-gmc": "Chevrolet / GMC", dacia: "Dacia", ford: "Ford",
+  hummer: "Hummer", ineos: "INEOS", "ineos-fusilier": "INEOS", isuzu: "Isuzu",
+  jeep: "Jeep", "land-rover": "Land Rover", mahindra: "Mahindra",
+  "mercedes-benz": "Mercedes-Benz", mitsubishi: "Mitsubishi", nissan: "Nissan",
+  ram: "RAM", scout: "Scout", suzuki: "Suzuki", toyota: "Toyota",
+};
+
+function modelGroups(locale: Locale) {
+  const index = new Map<string, Map<string, string>>();
+  for (const group of catalogue) {
+    for (const [path, title] of Object.entries(group)) {
+      if (!title || !path.startsWith("/merken/")) continue;
+      const brand = brands[path.split("/")[2]];
+      if (!brand) continue;
+      const links = index.get(brand) ?? new Map<string, string>();
+      links.set(publicPathForLocale(path, locale), typeof title === "string" ? title : title[locale]);
+      index.set(brand, links);
+    }
+  }
+  return [...index].sort(([a], [b]) => a.localeCompare(b, locale));
+}
+
+function appendModelIndex($: CheerioAPI, locale: Locale) {
+  if ($("#model-index").length) return;
+  const nav = $("<nav>").addClass("model-index").attr("aria-labelledby", "model-index");
+  $("<h2>").attr("id", "model-index")
+    .text(locale === "nl" ? "Modellen en 4x4-systemen per merk" : "Models and 4x4 systems by brand")
+    .appendTo(nav);
+  const columns = $("<div>").appendTo(nav);
+  for (const [brand, links] of modelGroups(locale)) {
+    const group = $("<section>").appendTo(columns);
+    $("<h3>").text(brand).appendTo(group);
+    const list = $("<ul>").appendTo(group);
+    for (const [href, label] of [...links].sort((a, b) => a[1].localeCompare(b[1], locale))) {
+      $("<li>").append($("<a>").attr("href", href).text(label)).appendTo(list);
+    }
+  }
+  $("main").first().append(nav);
 }

@@ -175,6 +175,10 @@ it("reports local model revisions without overwriting more recent CMS dates", ()
     expect(dateFor("/nl/merken/toyota/hilux")).toEqual(new Date("2027-01-02"));
     expect(dateFor("/merken/toyota/hilux")).toEqual(new Date("2026-12-27"));
     expect(dateFor("/")).toBeUndefined();
+    expect(dateFor("/nl/merken")).toEqual(new Date("2026-12-27"));
+    expect(dateFor("/merken/jeep/systemen")).toEqual(new Date("2026-12-27"));
+    expect(dateFor("/nl/amerikaans/events/bronco-safari")).toEqual(new Date("2026-12-27"));
+    expect(dateFor("/shop/boek-defender-het-verhaal")).toBeUndefined();
   } finally {
     clock.mockRestore();
   }
@@ -223,4 +227,19 @@ it("combines static and CMS reading suggestions without claiming a missing CMS r
   expect(paths).toContain("/nl/journal/electric-off-roaders");
   expect(paths).toContain("/nl/collecties/beste-elektrische-4x4-2026");
   expect(paths.length).toBeLessThanOrEqual(4);
+});
+
+it.each(["", "/nl"])("links every model and system once from %s/merken", prefix => {
+  const path = prefix + "/merken";
+  const html = finishMirrorSeo(shell, path, true);
+  const $ = load(finishMirrorSeo(html, path, true));
+  const links = $("nav.model-index a").map((_, a) => $(a).attr("href")).get();
+  const expected = buildPublicSitemap([], []).map(item => new URL(item.url).pathname)
+    .filter(url => url.startsWith(path + "/") && url.slice(path.length + 1).split("/").length === 2);
+  expect(links.sort()).toEqual(expected.sort());
+  expect(links).toContain(path + "/isuzu/mu-x");
+  expect(links).toContain(path + "/suzuki/systemen");
+  expect($("#model-index")).toHaveLength(1);
+  expect($("#model-index").text()).toContain(prefix ? "per merk" : "by brand");
+  expect($("nav.model-index a").toArray().every(a => $(a).text().trim())).toBe(true);
 });
