@@ -358,6 +358,7 @@ function repeatsLink(links: ReturnType<typeof embeddedLinks>, card: WebsiteCard)
   if (!href) return false;
   return links.some(link => link.href === href && (
     link.editorial || link.label === plainText(card.title) ||
+    (link.label.endsWith("→") && plainText(card.title).endsWith("→")) ||
     localized(link.label, "en") === plainText(card.title) ||
     /^([←→]|Bekijk |View |Alle merken|All brands|Terug naar|Back to)/i.test(link.label)
       && /^([←→]|Bekijk |View |Alle merken|All brands|Terug naar|Back to)/i.test(card.title || "")

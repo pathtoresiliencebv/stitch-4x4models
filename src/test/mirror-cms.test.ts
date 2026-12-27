@@ -327,3 +327,23 @@ it("keeps editorial links inline and prevents navigation from replacing product 
   expect($(".prose-article a").text()).toBe("Ford");
   expect($("h3").text()).toBe("Link 2");
 });
+
+it("keeps a translated category action from taking a product card's place", () => {
+  const href = "/shop?categorie=boeken-media#producten";
+  const product = "/shop/boek-land-cruiser-de-legende";
+  const html = `<main><section id="related"><a href="${href}">Alle in Boeken →</a>
+    <div class="grid"><a href="${product}"><h3>Book</h3><span>€ 45</span></a></div></section></main>`;
+  const result = applyMirrorCmsContent(html, {
+    ...mirrorCmsFallbackBundle(),
+    sections: [{ id: "s", section_key: "related", page_slug: "shop", section_type: "product_grid" }],
+    cards: [href, product].map((url, i) => ({
+      id: String(i), section_id: "s", section_key: "related", page_slug: "shop", href: url,
+      title: i === 0 ? "All in Books & Media →" : "Land Cruiser",
+    })),
+  }, "/nl/shop");
+  const $ = cheerio.load(result.html);
+  expect($("a")).toHaveLength(2);
+  expect($("h3").text()).toBe("Land Cruiser");
+  expect($("h3").parent().attr("href")).toBe(product);
+  expect($("h3").siblings("span").text()).toBe("€ 45");
+});
