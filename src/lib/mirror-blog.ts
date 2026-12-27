@@ -350,12 +350,15 @@ function updateListingCount(
   if (!hrefs.size) return;
   const counter = $("main").find("p, span").filter((_index, element) => (
     /\b\d+\s+(?:artikelen|articles|berichten|posts)\b/i.test($(element).text().replace(/\s+/g, " "))
-  )).first();
+  )).filter((_index, element) => !$(element).closest("a").length && !$(element).children().length);
   if (counter.length) {
     const label = surface === "journal"
       ? (locale === "nl" ? "berichten" : "posts")
       : (locale === "nl" ? "artikelen" : "articles");
-    counter.text(`${hrefs.size} ${label}`);
+    counter.each((_, element) => {
+      const node = $(element);
+      node.text(node.text().replace(/\b\d+\s+(?:artikelen|articles|berichten|posts)\b/i, `${hrefs.size} ${label}`));
+    });
   }
 }
 
@@ -386,7 +389,7 @@ function renderPostDetail(
   const href = publicPostPath(post);
   const localizedHref = locale === "nl" ? `/nl${href}` : href;
   const canonical = `${SITE_ORIGIN}${localizedHref}`;
-  const image = normalizeCmsImageUrl(post.featured_image_url) || imageWithFallback(undefined, href);
+  const image = imageWithFallback(post.featured_image_url, href);
   const imageAlt = plainText(post.featured_image_alt || post.title) || "4x4models";
   const category = plainText(post.journal_category) || (locale === "nl" ? "Artikel" : "Article");
   const backLabel = surface === "journal"

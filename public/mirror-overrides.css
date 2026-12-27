@@ -2375,3 +2375,12 @@ main a[class~="group"][class~="no-underline"] {
   color: var(--mirror-accent-strong) !important;
   text-decoration: underline;
 }
+
+.mirror-premium a.photo-credits {
+  display: block;
+  padding: 12px 24px;
+  background: var(--mirror-graphite);
+  color: var(--mirror-ivory) !important;
+  text-decoration: underline;
+  text-align: center;
+}

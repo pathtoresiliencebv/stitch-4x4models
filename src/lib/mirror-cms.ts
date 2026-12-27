@@ -1,3 +1,4 @@
+import { replaceDefaultPhoto } from "./editorial-photos";
 import * as cheerio from "cheerio";
 import type { Element } from "domhandler";
 import { imageWithFallback, normalizeCmsImageUrl } from "@/lib/cms-images";
@@ -304,7 +305,7 @@ function applyCard(
     if (badge.length) badge.text(plainText(card.badge));
   }
 
-  const normalizedImage = normalizeCmsImageUrl(card.image_url);
+  const normalizedImage = replaceDefaultPhoto(anchor.attr("href") || "", normalizeCmsImageUrl(card.image_url));
   if (normalizedImage) {
     const image = anchor.find("img").first();
     if (image.length) {

@@ -1,3 +1,5 @@
+import photos from "@/data/live-mirror/photos.json";
+import { replaceDefaultPhoto } from "./editorial-photos";
 import {
   DEFAULT_MIRROR_IMAGE,
   knownMirrorImagePaths,
@@ -86,7 +88,7 @@ export function normalizeCmsImageUrl(value?: string | null) {
 }
 
 export function imageWithFallback(value: string | null | undefined, fallbackHref?: string) {
-  return normalizeCmsImageUrl(value) || mirrorImageForPath(fallbackHref) || DEFAULT_CMS_IMAGE;
+  return replaceDefaultPhoto(fallbackHref || "", normalizeCmsImageUrl(value)) || mirrorImageForPath(fallbackHref) || DEFAULT_CMS_IMAGE;
 }
 
 export function imageForVehicleRecord(record: ImageRecord & { brand?: string | null }) {
@@ -122,7 +124,7 @@ export function titleFromImagePath(imagePath: string) {
 }
 
 export function localCmsMediaItems() {
-  return knownMirrorImagePaths.map((url) => ({
+  return [...new Set([...knownMirrorImagePaths, ...Object.values(photos.paths)])].map((url) => ({
     id: `local:${url}`,
     title: titleFromImagePath(url),
     url,

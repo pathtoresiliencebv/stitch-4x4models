@@ -1,3 +1,4 @@
+import { editorialSize, replaceDefaultPhoto } from "./editorial-photos";
 import { load, type CheerioAPI } from "cheerio";
 import { knownMirrorImagePaths, mirrorImageForPath } from "@/data/live-mirror/image-map";
 import { normalizeCmsImageUrl } from "./cms-images";
@@ -14,6 +15,8 @@ const squarePhotos = new Set([
 ]);
 
 function dimensions(src: string) {
+  const editorial = editorialSize(src);
+  if (editorial) return editorial;
   if (squarePhotos.has(src)) return { width: "1024", height: "1024" };
   if (src === "/images/brand/logo.png") return { width: "1681", height: "329" };
   if (photos.has(src)) return { width: "2752", height: "1536" };
@@ -73,7 +76,18 @@ type Preview = Page & { title: string; description: string; image: string };
 
 function setLinks($: CheerioAPI, { path, base, locale, url, search }: Page, translated: boolean) {
   const head = $("head");
+  const hero = $("main img").first();
+  const src = hero.attr("src");
+  const photo = replaceDefaultPhoto(base, src || "");
+  if (src && photo !== src) {
+    hero.attr("src", photo).removeAttr("srcset width height");
+    hero.closest("[data-cms-image]").attr("data-cms-image", photo).css("--cms-section-photo", "url('" + photo + "')");
+  }
   sizeImages($);
+  const credits = $("<a>").attr({ href: "/images/editorial/credits.html", class: "photo-credits" })
+    .text(locale === "nl" ? "Fotobronnen" : "Photo credits");
+  const footer = $("footer").last();
+  credits.appendTo(footer.length ? footer : $("body"));
   $('meta[name="viewport"]').slice(1).remove();
   $('link[rel="canonical"],link[rel="alternate"][hreflang]').remove();
   $("<link>").attr({ rel: "canonical", href: url }).appendTo(head);

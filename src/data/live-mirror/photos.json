@@ -1,0 +1,430 @@
+{
+  "paths": {
+    "fang-cheng-bao-bao-5": "/images/editorial/fang-cheng-bao-bao-5.jpg",
+    "yangwang-u8": "/images/editorial/yangwang-u8.jpg",
+    "colorado-zr2": "/images/editorial/colorado-zr2.jpg",
+    "hummer-ev-pickup": "/images/editorial/hummer-ev-pickup.jpg",
+    "bigster": "/images/editorial/bigster.jpg",
+    "duster-4x4": "/images/editorial/duster-4x4.jpg",
+    "bronco-badlands": "/images/editorial/bronco-badlands.jpg",
+    "bronco-raptor": "/images/editorial/bronco-raptor.jpg",
+    "f150-raptor": "/images/editorial/f150-raptor.jpg",
+    "h1": "/images/editorial/h1.jpg",
+    "h2": "/images/editorial/h2.jpg",
+    "h2-sut": "/images/editorial/h2-sut.jpg",
+    "h3": "/images/editorial/h3.jpg",
+    "hummer-ev": "/images/editorial/hummer-ev.jpg",
+    "hummer-ev-pickup-sut": "/images/editorial/hummer-ev-pickup.jpg",
+    "grenadier": "/images/editorial/grenadier.jpg",
+    "grenadier-quartermaster": "/images/editorial/grenadier-quartermaster.jpg",
+    "d-max": "/images/editorial/d-max.jpg",
+    "mu-x": "/images/editorial/mu-x.jpg",
+    "cj-5": "/images/editorial/cj-5.jpg",
+    "cj-7": "/images/editorial/cj-7.jpg",
+    "cj-8-scrambler": "/images/editorial/cj-8-scrambler.jpg",
+    "gladiator": "/images/editorial/gladiator.jpg",
+    "grand-cherokee": "/images/editorial/grand-cherokee.jpg",
+    "wagoneer": "/images/editorial/wagoneer.jpg",
+    "wrangler": "/images/editorial/wrangler.jpg",
+    "defender": "/images/editorial/defender.jpg",
+    "defender-octa": "/images/editorial/defender-octa.jpg",
+    "discovery": "/images/editorial/discovery.jpg",
+    "range-rover": "/images/editorial/range-rover.jpg",
+    "series-i": "/images/editorial/series-i.jpg",
+    "series-ii-iia": "/images/editorial/series-ii-iia.jpg",
+    "roxor": "/images/editorial/roxor.jpg",
+    "thar": "/images/editorial/thar.jpg",
+    "amg-g63": "/images/editorial/amg-g63.jpg",
+    "g-class-w460": "/images/editorial/g-class-w460.jpg",
+    "g-class-w461": "/images/editorial/g-class-w461.jpg",
+    "g550": "/images/editorial/g550.jpg",
+    "g580-eq": "/images/editorial/g580-eq.jpg",
+    "l200-triton": "/images/editorial/l200-triton.jpg",
+    "outlander-phev": "/images/editorial/outlander-phev.jpg",
+    "pajero": "/images/editorial/pajero.jpg",
+    "pajero-sport": "/images/editorial/pajero-sport.jpg",
+    "frontier": "/images/editorial/frontier.jpg",
+    "patrol-y60": "/images/editorial/patrol-y60.jpg",
+    "patrol-y61": "/images/editorial/patrol-y61.jpg",
+    "patrol-y62": "/images/editorial/patrol-y62.jpg",
+    "xterra": "/images/editorial/xterra.jpg",
+    "ram-1500-trx": "/images/editorial/ram-1500-trx.jpg",
+    "ram-2500-power-wagon": "/images/editorial/ram-2500-power-wagon.jpg",
+    "scout-80": "/images/editorial/scout-80.jpg",
+    "scout-ii": "/images/editorial/scout-ii.jpg",
+    "scout-traveler": "/images/editorial/scout-traveler.jpg",
+    "jimny": "/images/editorial/jimny.jpg",
+    "samurai-sj": "/images/editorial/samurai-sj.jpg",
+    "sj410-sj413": "/images/editorial/sj410-sj413.jpg",
+    "4runner": "/images/editorial/4runner.jpg",
+    "fj-cruiser": "/images/editorial/fj-cruiser.jpg",
+    "hilux": "/images/editorial/hilux.jpg",
+    "land-cruiser-250": "/images/editorial/land-cruiser-250.jpg",
+    "land-cruiser-300": "/images/editorial/land-cruiser-300.jpg",
+    "land-cruiser-70": "/images/editorial/land-cruiser-70.jpg",
+    "land-cruiser-fj40": "/images/editorial/land-cruiser-fj40.jpg",
+    "ram-1500-rebel": "/images/editorial/ram-1500-rebel.jpg",
+    "silverado-zr2": "/images/editorial/silverado-zr2.jpg",
+    "wrangler-rubicon-392": "/images/editorial/wrangler-rubicon-392.jpg",
+    "ram-1500-rho": "/images/editorial/ram-1500-rho.jpg",
+    "scorpio-n": "/images/editorial/scorpio-n.jpg",
+    "dual-battery-basics": "/images/editorial/dual-battery-basics.jpg",
+    "compact-catalog-guide": "/images/editorial/duster-4x4.jpg",
+    "family-overland-platforms": "/images/editorial/family-overland-platforms.jpg",
+    "jimny-lightweight-build": "/images/editorial/jimny.jpg",
+    "ranger-raptor-build-plan": "/images/editorial/ranger-raptor-build-plan.jpg",
+    "used-4x4-buying-checklist": "/images/editorial/used-4x4-buying-checklist.jpg",
+    "electric-off-roaders": "/images/editorial/electric-off-roaders.jpg",
+    "payload-mistakes": "/images/editorial/payload-mistakes.jpg",
+    "rooftop-tent-vs-ground-tent": "/images/editorial/rooftop-tent-vs-ground-tent.jpg",
+    "tire-size-without-ruining-the-build": "/images/editorial/tire-size-without-ruining-the-build.jpg",
+    "best-midsize-off-road-trucks": "/images/editorial/best-midsize-off-road-trucks.jpg",
+    "land-cruiser-vs-defender": "/images/editorial/land-cruiser-vs-defender.jpg",
+    "bronco-vs-wrangler": "/images/editorial/bronco-vs-wrangler.jpg",
+    "plan-electrical-loads": "/images/editorial/plan-electrical-loads.jpg",
+    "lean-overland-setup": "/images/editorial/rooftop-tent-vs-ground-tent.jpg",
+    "first-5-upgrades": "/images/editorial/first-5-upgrades.jpg",
+    "welk-4x4-model-is-het-beste-voor-off-road-rijden": "/images/editorial/welk-4x4-model-is-het-beste-voor-off-road-rijden.jpg",
+    "de-geschiedenis-van-de-toyota-hilux": "/images/editorial/de-geschiedenis-van-de-toyota-hilux.jpg",
+    "sierra-at4x": "/images/editorial/sierra-at4x.jpg",
+    "fj-cruiser-ultimate": "/images/editorial/fj-cruiser-ultimate.jpg"
+  },
+  "dimensions": {
+    "fang-cheng-bao-bao-5.jpg": [
+      960,
+      640
+    ],
+    "yangwang-u8.jpg": [
+      960,
+      568
+    ],
+    "colorado-zr2.jpg": [
+      960,
+      742
+    ],
+    "hummer-ev-pickup.jpg": [
+      960,
+      567
+    ],
+    "bigster.jpg": [
+      960,
+      564
+    ],
+    "duster-4x4.jpg": [
+      960,
+      581
+    ],
+    "bronco-badlands.jpg": [
+      960,
+      731
+    ],
+    "bronco-raptor.jpg": [
+      960,
+      629
+    ],
+    "f150-raptor.jpg": [
+      960,
+      532
+    ],
+    "h1.jpg": [
+      960,
+      706
+    ],
+    "h2.jpg": [
+      960,
+      605
+    ],
+    "h2-sut.jpg": [
+      960,
+      683
+    ],
+    "h3.jpg": [
+      960,
+      546
+    ],
+    "hummer-ev.jpg": [
+      960,
+      708
+    ],
+    "grenadier.jpg": [
+      960,
+      640
+    ],
+    "grenadier-quartermaster.jpg": [
+      960,
+      547
+    ],
+    "d-max.jpg": [
+      960,
+      551
+    ],
+    "mu-x.jpg": [
+      960,
+      557
+    ],
+    "cj-5.jpg": [
+      960,
+      715
+    ],
+    "cj-7.jpg": [
+      960,
+      662
+    ],
+    "cj-8-scrambler.jpg": [
+      960,
+      440
+    ],
+    "gladiator.jpg": [
+      960,
+      584
+    ],
+    "grand-cherokee.jpg": [
+      960,
+      589
+    ],
+    "wagoneer.jpg": [
+      960,
+      630
+    ],
+    "wrangler.jpg": [
+      960,
+      527
+    ],
+    "defender.jpg": [
+      960,
+      593
+    ],
+    "defender-octa.jpg": [
+      960,
+      635
+    ],
+    "discovery.jpg": [
+      960,
+      567
+    ],
+    "range-rover.jpg": [
+      960,
+      541
+    ],
+    "series-i.jpg": [
+      960,
+      666
+    ],
+    "series-ii-iia.jpg": [
+      960,
+      720
+    ],
+    "roxor.jpg": [
+      960,
+      720
+    ],
+    "thar.jpg": [
+      960,
+      735
+    ],
+    "amg-g63.jpg": [
+      960,
+      720
+    ],
+    "g-class-w460.jpg": [
+      960,
+      703
+    ],
+    "g-class-w461.jpg": [
+      960,
+      551
+    ],
+    "g550.jpg": [
+      960,
+      720
+    ],
+    "g580-eq.jpg": [
+      960,
+      642
+    ],
+    "l200-triton.jpg": [
+      960,
+      523
+    ],
+    "outlander-phev.jpg": [
+      960,
+      482
+    ],
+    "pajero.jpg": [
+      960,
+      529
+    ],
+    "pajero-sport.jpg": [
+      960,
+      560
+    ],
+    "frontier.jpg": [
+      960,
+      581
+    ],
+    "patrol-y60.jpg": [
+      960,
+      525
+    ],
+    "patrol-y61.jpg": [
+      960,
+      495
+    ],
+    "patrol-y62.jpg": [
+      960,
+      593
+    ],
+    "xterra.jpg": [
+      960,
+      531
+    ],
+    "ram-1500-trx.jpg": [
+      960,
+      648
+    ],
+    "ram-2500-power-wagon.jpg": [
+      960,
+      593
+    ],
+    "scout-80.jpg": [
+      931,
+      627
+    ],
+    "scout-ii.jpg": [
+      960,
+      643
+    ],
+    "scout-traveler.jpg": [
+      960,
+      691
+    ],
+    "jimny.jpg": [
+      960,
+      540
+    ],
+    "samurai-sj.jpg": [
+      960,
+      720
+    ],
+    "sj410-sj413.jpg": [
+      960,
+      720
+    ],
+    "4runner.jpg": [
+      960,
+      537
+    ],
+    "fj-cruiser.jpg": [
+      960,
+      585
+    ],
+    "hilux.jpg": [
+      960,
+      476
+    ],
+    "land-cruiser-250.jpg": [
+      960,
+      599
+    ],
+    "land-cruiser-300.jpg": [
+      960,
+      521
+    ],
+    "land-cruiser-70.jpg": [
+      960,
+      819
+    ],
+    "land-cruiser-fj40.jpg": [
+      960,
+      640
+    ],
+    "ram-1500-rebel.jpg": [
+      960,
+      720
+    ],
+    "silverado-zr2.jpg": [
+      960,
+      669
+    ],
+    "wrangler-rubicon-392.jpg": [
+      960,
+      711
+    ],
+    "ram-1500-rho.jpg": [
+      960,
+      720
+    ],
+    "scorpio-n.jpg": [
+      960,
+      489
+    ],
+    "dual-battery-basics.jpg": [
+      960,
+      918
+    ],
+    "family-overland-platforms.jpg": [
+      960,
+      694
+    ],
+    "ranger-raptor-build-plan.jpg": [
+      960,
+      520
+    ],
+    "used-4x4-buying-checklist.jpg": [
+      960,
+      642
+    ],
+    "electric-off-roaders.jpg": [
+      960,
+      515
+    ],
+    "payload-mistakes.jpg": [
+      960,
+      687
+    ],
+    "rooftop-tent-vs-ground-tent.jpg": [
+      960,
+      640
+    ],
+    "tire-size-without-ruining-the-build.jpg": [
+      960,
+      858
+    ],
+    "best-midsize-off-road-trucks.jpg": [
+      960,
+      509
+    ],
+    "land-cruiser-vs-defender.jpg": [
+      960,
+      609
+    ],
+    "bronco-vs-wrangler.jpg": [
+      960,
+      609
+    ],
+    "plan-electrical-loads.jpg": [
+      960,
+      640
+    ],
+    "first-5-upgrades.jpg": [
+      960,
+      720
+    ],
+    "welk-4x4-model-is-het-beste-voor-off-road-rijden.jpg": [
+      960,
+      720
+    ],
+    "de-geschiedenis-van-de-toyota-hilux.jpg": [
+      960,
+      510
+    ],
+    "sierra-at4x.jpg": [
+      960,
+      682
+    ],
+    "fj-cruiser-ultimate.jpg": [
+      960,
+      564
+    ]
+  }
+}

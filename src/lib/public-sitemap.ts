@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import manifest from "@/data/live-mirror/manifest.json";
-import { mirrorImageForPath } from "@/data/live-mirror/image-map";
-import { normalizeCmsImageUrl } from "./cms-images";
+import { imageWithFallback } from "./cms-images";
 import { publicPathForCmsSlug, publicPathForLocale, stripSupportedLocalePrefix } from "./i18n-routing";
 import { blogSurfaceForPost, publishedPostsForLocale } from "./mirror-blog";
 import { absoluteUrl } from "./seo";
@@ -23,7 +22,7 @@ function addEntry(entries: SitemapEntries, path: string, record?: Pick<PageInfo,
   const base = stripSupportedLocalePrefix(path);
   if (reserved.test(base)) return;
   const updated = Date.parse(record?.updated_date || "");
-  const image = normalizeCmsImageUrl(record?.featured_image_url) || mirrorImageForPath(base);
+  const image = imageWithFallback(record?.featured_image_url, base);
   entries.set(path, {
     url: absoluteUrl(path),
     lastModified: Number.isFinite(updated) && updated <= Date.now() ? new Date(updated) : undefined,

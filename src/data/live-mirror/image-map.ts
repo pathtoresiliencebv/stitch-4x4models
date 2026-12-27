@@ -1,3 +1,4 @@
+import { editorialPhoto } from "@/lib/editorial-photos";
 export const DEFAULT_MIRROR_IMAGE = "/images/hero/homepage.jpg";
 
 const brandImages: Record<string, string> = {
@@ -151,7 +152,7 @@ function cleanInternalPath(href?: string) {
     const url = new URL(href, "https://www.4x4models.com");
     if (!["4x4models.com", "www.4x4models.com"].includes(url.hostname)) return "/";
     const pathname = url.pathname.replace(/\/$/, "") || "/";
-    const localized = pathname.startsWith("/en/") ? pathname.slice(3) : pathname === "/en" ? "/" : pathname;
+    const localized = pathname.replace(/^\/(nl|en)(?=\/|$)/, "") || "/";
     return `${localized}${url.search}`;
   } catch {
     const [pathPart, queryPart] = href.split("?");
@@ -188,6 +189,8 @@ function imageFromKeywords(pathname: string) {
 export function mirrorImageForPath(href?: string) {
   const pathname = cleanInternalPath(href);
   const slug = lastSegment(pathname);
+  const photo = editorialPhoto(pathname);
+  if (photo) return photo;
 
   if (pathname === "/" || pathname === "/home") return DEFAULT_MIRROR_IMAGE;
   if (pathname.startsWith("/forum?categorie=")) {

@@ -35,7 +35,8 @@ describe("CMS image helpers", () => {
   });
 
   it("falls back to known local route images for admin records", () => {
-    expect(imageForVehicleRecord({ brand: "Hummer", slug: "h2" })).toBe("/images/brands/hummer.jpg");
+    expect(imageForVehicleRecord({ brand: "Hummer", slug: "h2" })).toBe("/images/editorial/h2.jpg");
+    expect(imageForVehicleRecord({ brand: "Hummer", slug: "unknown" })).toBe("/images/brands/hummer.jpg");
     expect(imageForArticleRecord({ slug: "defender-octa-2026-update", journal_category: "TECH" }))
       .toBe("/images/journal/defender-octa-2026-update.jpg");
     expect(imageForProductRecord({ slug: "warn-zeon-12-s-lier" })).toBe("/images/shop/warn-zeon-12-s-lier.jpg");
