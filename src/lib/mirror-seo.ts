@@ -1,3 +1,4 @@
+import { prepareShop } from "./mirror-shop";
 import { appendRelatedPages } from "./mirror-related";
 import { applyDutchGuides } from "./mirror-guides";
 import { applyResponsiveImages } from "./mirror-responsive-images";
@@ -180,7 +181,7 @@ function addSchema($: CheerioAPI, { title, description, image, locale, url, base
   $("<script>").attr("type", "application/ld+json").text(data).appendTo("head");
 }
 
-export function finishMirrorSeo(html: string, path: string, translated: boolean) {
+export function finishMirrorSeo(html: string, path: string, translated: boolean, category?: string | null) {
   const $ = load(html);
   const locale = localeForPublicPathname(path);
   const base = stripSupportedLocalePrefix(path);
@@ -188,6 +189,7 @@ export function finishMirrorSeo(html: string, path: string, translated: boolean)
   const url = absoluteUrl(path);
   const page = { path, base, locale, url, search };
   if (!search) localizeMirrorCopy($, base, locale);
+  if (base === "/shop" || base.startsWith("/shop/")) prepareShop($, path, category);
   setLinks($, page, translated);
   if (locale === "nl") applyDutchGuides($, base);
   appendRelatedPages($, base, locale);

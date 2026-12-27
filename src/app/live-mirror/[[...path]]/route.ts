@@ -946,7 +946,7 @@ export async function GET(
   const localizedHtml = rewriteLocalizedInternalLinks(carouselResult.html, resolved.locale);
 
   const translated = !("dynamic" in resolved) || (blogResult.detail && hasAlternate);
-  const result = finishMirrorSeo(localizedHtml, resolved.publicPathname, translated);
+  const result = finishMirrorSeo(localizedHtml, resolved.publicPathname, translated, new URL(request.url).searchParams.get("categorie"));
   return new Response(result, {
     headers: {
       "content-type": "text/html; charset=utf-8",

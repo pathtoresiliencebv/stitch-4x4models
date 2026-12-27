@@ -59,6 +59,15 @@ export function applyResponsiveImages($: CheerioAPI, base: string) {
     if (node === first && isShop) image.attr({ loading: "eager", fetchpriority: "high" });
     if (!sizesByPath.has(path)) sizesByPath.set(path, sizes);
   });
+  updatePreloads($, sizesByPath);
+  $('[style*="/images/"]').each((_index, node) => {
+    const el = $(node);
+    el.attr("style", el.attr("style")!.replace(/url\((['"]?)(\/images\/[\w./-]+\.jpg)\1\)/g,
+      (original, quote, path) => widthFor(path) ? `url(${quote}${asset(path, 480)}${quote})` : original));
+  });
+}
+
+function updatePreloads($: CheerioAPI, sizesByPath: Map<string, string>) {
   $('link[rel="preload"][as="image"]').each((_index, node) => {
     const preload = $(node);
     const path = preload.attr("href") || preload.attr("imagesrcset")?.split(" ")[0] || "";
@@ -69,10 +78,5 @@ export function applyResponsiveImages($: CheerioAPI, base: string) {
       return;
     }
     preload.removeAttr("href").attr({ imagesrcset: candidates(path, widthFor(path)), imagesizes: sizes });
-  });
-  $('[style*="/images/"]').each((_index, node) => {
-    const el = $(node);
-    el.attr("style", el.attr("style")!.replace(/url\((['"]?)(\/images\/[\w./-]+\.jpg)\1\)/g,
-      (original, quote, path) => widthFor(path) ? `url(${quote}${asset(path, 480)}${quote})` : original));
   });
 }

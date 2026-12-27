@@ -704,18 +704,18 @@ main a.group.no-underline:where(:has(> div)) {
 .mirror-premium main a[href="/journal/scout-traveler-productie-2027"] { --card-photo: url("/images/responsive/480/journal/scout-traveler-productie-2027.jpg.webp"); }
 .mirror-premium main a[href="/journal/toyota-land-cruiser-250-europa-2026-trims"] { --card-photo: url("/images/responsive/480/journal/toyota-land-cruiser-250-europa-2026-trims.jpg.webp"); }
 
-.mirror-premium main section:has(.forum-card) {
+.mirror-premium main section:has(.forum-card, .shop-category, .shop-product) {
   padding-top: clamp(1.5rem, 3vw, 3rem) !important;
   padding-bottom: 1.5rem;
 }
 
-.mirror-premium main section:has(.forum-card) > .items-baseline {
+.mirror-premium main section:has(.forum-card, .shop-category, .shop-product) > .items-baseline {
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
   margin-bottom: 1.5rem;
 }
 
-.mirror-premium main .forum-card {
+.mirror-premium main :is(.forum-card, .shop-category) {
   --inset: clamp(1rem, 1.6vw, 1.375rem);
   display: flex;
   flex-direction: column;
@@ -729,81 +729,81 @@ main a.group.no-underline:where(:has(> div)) {
   color: var(--mirror-graphite);
 }
 
-.mirror-premium main .forum-card::before {
+.mirror-premium main :is(.forum-card, .shop-category)::before {
   content: "";
   flex: none;
   aspect-ratio: 16 / 9;
   margin: 0 calc(-1 * var(--inset)) var(--inset);
-  background: var(--mirror-ivory-deep) var(--forum-photo) center / cover no-repeat;
+  background: var(--mirror-ivory-deep) var(--forum-photo, none) center / cover no-repeat;
 }
 
-.mirror-premium main .forum-card > div,
-.mirror-premium main .forum-card > div > div {
+.mirror-premium main :is(.forum-card, .shop-category) > div,
+.mirror-premium main :is(.forum-card, .shop-category) > div > div {
   flex-wrap: wrap;
   gap: 0.5rem;
   color: #62594f;
 }
 
-.mirror-premium main .forum-card :is(span, time, li) {
+.mirror-premium main :is(.forum-card, .shop-category) :is(span, time, li) {
   letter-spacing: 0.06em !important;
   color: #62594f;
 }
 
-.mirror-premium main .forum-card h3 {
+.mirror-premium main :is(.forum-card, .shop-category) h3 {
   font-size: 1.25rem;
   line-height: 1.3;
   color: var(--mirror-graphite);
   overflow-wrap: anywhere;
 }
 
-.mirror-premium main .forum-card > p {
+.mirror-premium main :is(.forum-card, .shop-category) > p {
   color: #514a43;
 }
 
-.mirror-premium main .forum-card:focus-visible {
+.mirror-premium main :is(.forum-card, .shop-category):focus-visible {
   outline: 3px solid #854b11;
   outline-offset: 3px;
 }
 
-.mirror-premium main .forum-card:is(:hover, :focus-visible) h3 {
+.mirror-premium main :is(.forum-card, .shop-category):is(:hover, :focus-visible) h3 {
   color: #854b11;
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 
 @media (max-width: 639px) {
-  .mirror-premium main .grid:has(.forum-card[href*="?categorie="]) {
+  .mirror-premium main .grid:has(:is(.forum-card, .shop-category)[href*="?categorie="]) {
     row-gap: 0.75rem;
   }
 
-  .mirror-premium main .forum-card[href*="?categorie="] {
+  .mirror-premium main :is(.forum-card, .shop-category)[href*="?categorie="] {
     display: grid;
     grid-template-columns: 30% minmax(0, 1fr);
     column-gap: 0.875rem;
     padding: 0;
   }
 
-  .mirror-premium main .forum-card[href*="?categorie="]::before {
+  .mirror-premium main :is(.forum-card, .shop-category)[href*="?categorie="]::before {
     grid-row: 1 / 4;
     margin: 0;
     aspect-ratio: auto;
   }
 
-  .mirror-premium main .forum-card[href*="?categorie="] > * {
+  .mirror-premium main :is(.forum-card, .shop-category)[href*="?categorie="] > * {
     margin: 0;
     padding-right: 0.75rem;
   }
 
-  .mirror-premium main .forum-card[href*="?categorie="] > div {
+  .mirror-premium main :is(.forum-card, .shop-category)[href*="?categorie="] > div {
     padding-top: 0.75rem;
   }
 
-  .mirror-premium main .forum-card[href*="?categorie="] > h3 {
+  .mirror-premium main :is(.forum-card, .shop-category)[href*="?categorie="] > h3 {
     font-size: 1.0625rem;
     margin-block: 0.25rem;
   }
 
-  .mirror-premium main .forum-card[href*="?categorie="] > p {
+  .mirror-premium main :is(.forum-card, .shop-category)[href*="?categorie="] > p {
     margin-bottom: 0.75rem;
     -webkit-line-clamp: 2;
   }
@@ -2512,4 +2512,123 @@ main a.group.no-underline:where(:has(> div)) {
   color: #854b11;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.mirror-premium main .shop-category::before {
+  background-image: var(--card-photo);
+}
+
+.mirror-premium main .shop-category[aria-current] {
+  border-color: #854b11;
+  box-shadow: inset 0 0 0 1px #854b11;
+}
+
+.mirror-premium main .shop-category > p.uppercase {
+  display: none;
+}
+
+.mirror-premium main section:has(.shop-product) > .items-baseline > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #854b11;
+  text-decoration: underline;
+}
+
+.mirror-premium main .shop-product {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--mirror-rule);
+  border-radius: 6px;
+  background: white;
+  min-width: 0;
+}
+
+.mirror-premium main div.aspect-square:has(> img[src^="/images/shop/"]) {
+  aspect-ratio: 16 / 9;
+}
+
+.mirror-premium main .shop-product > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 0;
+  aspect-ratio: auto;
+  background: white;
+  border-radius: 5px 5px 0 0;
+}
+
+.mirror-premium main .shop-product > div:first-child > img {
+  position: static !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  flex: 0 0 100%;
+}
+
+.mirror-premium main .shop-product > div:first-child > div[aria-hidden] {
+  display: none;
+}
+
+.mirror-premium main .shop-product > div:first-child > span {
+  position: static;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  font-size: 0.6875rem;
+  letter-spacing: 0.025em;
+}
+
+.mirror-premium main .shop-product > div:last-child {
+  padding: 1rem;
+}
+
+.mirror-premium main .shop-product > div:last-child > div {
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+}
+
+.mirror-premium main .shop-product > div:last-child > div > span:first-child {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.mirror-premium main .shop-product > div:last-child > span {
+  color: #854b11;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.mirror-premium main .shop-product:focus-visible {
+  outline: 3px solid #854b11;
+  outline-offset: 3px;
+}
+
+.mirror-premium main .shop-product > div:first-child > span:first-of-type {
+  margin-left: 1rem;
+}
+
+.mirror-premium main .shop-product > div:first-child > span:last-of-type {
+  margin-right: 1rem;
+}
+
+.mirror-premium main .shop-product > div:last-child > div > span:last-child {
+  letter-spacing: 0.04em !important;
+}
+
+@container (max-width: 20rem) {
+  .mirror-premium main .shop-product > div:first-child > span:first-of-type {
+    font-size: 0.6875rem !important;
+    letter-spacing: 0.02em !important;
+    text-transform: none;
+  }
+
+  .mirror-premium main .shop-product > div:first-child > span:last-of-type {
+    letter-spacing: 0.02em !important;
+    text-transform: none;
+  }
 }
