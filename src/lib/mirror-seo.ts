@@ -1,3 +1,4 @@
+import { filterForum } from "./mirror-forum";
 import { localizeEnglishControls } from "./mirror-english-controls";
 import { prepareShop } from "./mirror-shop";
 import { appendRelatedPages } from "./mirror-related";
@@ -192,6 +193,7 @@ export function finishMirrorSeo(html: string, path: string, translated: boolean,
   if (!search) localizeMirrorCopy($, base, locale);
   if (base === "/shop" || base.startsWith("/shop/")) prepareShop($, path, category);
   setLinks($, page, translated);
+  if (base === "/forum") filterForum($, path, locale, category);
   if (locale === "en") localizeEnglishControls($, base);
   if (locale === "nl") applyDutchGuides($, base);
   appendRelatedPages($, base, locale);

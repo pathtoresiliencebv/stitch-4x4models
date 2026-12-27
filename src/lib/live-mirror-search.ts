@@ -1,3 +1,4 @@
+import { localizedMetadata } from "./mirror-localization";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import manifest from "@/data/live-mirror/manifest.json";
@@ -138,13 +139,15 @@ async function buildSearchIndex(locale: Locale) {
         path.join(process.cwd(), "src", "data", "live-mirror", "pages", fileName),
         "utf8"
       );
-      const title = firstMatch(html, /<title>([\s\S]*?)<\/title>/i)
+      const rawTitle = firstMatch(html, /<title>([\s\S]*?)<\/title>/i);
+      const title = localizedMetadata("title", rawTitle, locale)
         .replace(/\s*·\s*4x4models$/i, "")
         .replace(/\s*—\s*4x4models.*$/i, "")
         .trim() || (basePath === "/" ? "4x4models" : basePath);
       const h1 = firstMatch(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-      const description = firstMatch(html, /<meta\s+name="description"\s+content="([^"]*)"/i)
+      const rawDescription = firstMatch(html, /<meta\s+name="description"\s+content="([^"]*)"/i)
         || firstMatch(html, /<meta\s+property="og:description"\s+content="([^"]*)"/i);
+      const description = localizedMetadata("description", rawDescription, locale);
       const mainText = firstMatch(html, /<main\b[^>]*>([\s\S]*?)<\/main>/i);
       const body = [h1, description, mainText].filter(Boolean).join(" ");
       const pathLabel = basePath.replace(/[/-]+/g, " ");

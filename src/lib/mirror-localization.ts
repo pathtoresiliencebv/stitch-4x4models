@@ -18,6 +18,11 @@ export function localized(text: string, locale: Locale) {
   return text.replace(/\S[\s\S]*\S|\S/, () => dictionary[key]);
 }
 
+export function localizedMetadata(field: "title" | "description", text: string, locale: Locale) {
+  const key = field + ":" + text.trim();
+  return Object.hasOwn(copy[locale], key) ? copy[locale][key] : localized(text, locale);
+}
+
 function localizeGuide($: CheerioAPI, base: string, locale: Locale) {
   const slug = base.match(/^\/journal\/([^/]+)$/)?.[1];
   if (!slug || !Object.hasOwn(guides, slug)) return;
@@ -40,16 +45,13 @@ export function localizeMirrorCopy($: CheerioAPI, base: string, locale: Locale) 
   const imported = isImportedGuide($, path);
   localizeGuide($, base, locale);
   const title = $("title").first();
-  const key = "title:" + title.text().trim();
-  title.text(Object.hasOwn(copy[locale], key) ? copy[locale][key] : localized(title.text(), locale));
+  title.text(localizedMetadata("title", title.text(), locale));
   $("body, body *").not("script, style, noscript, code, pre, svg, textarea").contents().each((_, node) => {
     if (node.type === "text" && node.data.trim()) node.data = localized(node.data, locale);
   });
   const description = $("meta[name=description]").first();
   const content = description.attr("content") || "";
-  const descriptionKey = "description:" + content.trim();
-  description.attr("content", Object.hasOwn(copy[locale], descriptionKey)
-    ? copy[locale][descriptionKey] : localized(content, locale));
+  description.attr("content", localizedMetadata("description", content, locale));
   for (const [selector, attr] of [["img[alt]", "alt"], ["[aria-label]", "aria-label"]]) {
     $(selector).each((_, node) => {
       const current = $(node).attr(attr);

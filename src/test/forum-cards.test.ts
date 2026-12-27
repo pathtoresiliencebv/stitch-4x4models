@@ -32,3 +32,19 @@ it("keeps a custom forum upload and leaves plain links alone", () => {
   expect($(".forum-card").css("--forum-photo")).toContain(url);
   expect($("main a").not(".forum-card").text()).toBe("Topic");
 });
+
+it.each(["nl", "en"])("filters each %s forum category and links back to all discussions", locale => {
+  const file = locale === "nl" ? "forum" : "en__forum";
+  const path = locale === "nl" ? "/nl/forum" : "/forum";
+  const html = readFileSync("src/data/live-mirror/pages/" + file + ".html", "utf8");
+  for (const [category, count] of Object.entries({ algemeen: 5, techniek: 5, "mods-en-builds": 4, evenementen: 4 })) {
+    const $ = load(finishMirrorSeo(html, path, true, category));
+    const label = $(".forum-card[aria-current=true] h3").text();
+    expect($("#threads h2").text()).toBe(label);
+    expect($("#threads .grid > div")).toHaveLength(count);
+    expect($("#threads .forum-card").map((_, el) => $(el).find("div span").first().text()).get())
+      .toEqual(Array(count).fill(label));
+    expect($("#threads h2").siblings("a").attr("href")).toBe(path + "#threads");
+  }
+  expect(load(finishMirrorSeo(html, path, true, "unknown"))("#threads .forum-card")).toHaveLength(18);
+});
