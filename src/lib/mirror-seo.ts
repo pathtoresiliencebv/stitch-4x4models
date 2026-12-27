@@ -1,3 +1,5 @@
+import { applyDutchGuides } from "./mirror-guides";
+import { applyResponsiveImages } from "./mirror-responsive-images";
 import { localizeMirrorCopy } from "./mirror-localization";
 import { editorialSize, replaceDefaultPhoto } from "./editorial-photos";
 import { load, type CheerioAPI } from "cheerio";
@@ -40,8 +42,8 @@ function sizeImages($: CheerioAPI) {
 
 const titles = {
   "/": ["4x4-modellen, merken en terreinwagentechniek | 4x4models", "4x4 models, brands and off-road technology | 4x4models"],
-  "/forum": ["4x4-forum over techniek, ombouw en offroadritten | 4x4models", "4x4 forum and owner experiences · 4x4models"],
-  "/shop": ["4x4-shop voor schaalmodellen en offroaduitrusting | 4x4models", "4x4 scale models and off-road gear | 4x4models"],
+  "/forum": ["4x4-forum over techniek, projecten en evenementen | 4x4models", "4x4 forum and owner experiences · 4x4models"],
+  "/shop": ["4x4-shop voor schaalmodellen en uitrusting | 4x4models", "4x4 scale models and off-road gear | 4x4models"],
   "/merken": ["4x4-merken en hun terreinwagens | 4x4models", "4x4 brands and their off-road vehicles | 4x4models"],
   "/blog": ["4x4-blog met koopadvies en technische uitleg | 4x4models", "4x4 buying guides and technical articles | 4x4models"],
 };
@@ -102,6 +104,7 @@ function setLinks($: CheerioAPI, { path, base, locale, url, search }: Page, tran
     });
   }
   sizeImages($);
+  applyResponsiveImages($, base);
   const credits = $("<a>").attr({ href: "/images/editorial/credits.html", class: "photo-credits" })
     .text(locale === "nl" ? "Fotobronnen" : "Photo credits");
   const footer = $("footer").last();
@@ -185,6 +188,7 @@ export function finishMirrorSeo(html: string, path: string, translated: boolean)
   const page = { path, base, locale, url, search };
   if (!search) localizeMirrorCopy($, base, locale);
   setLinks($, page, translated);
+  if (locale === "nl") applyDutchGuides($, base);
   const title = pageTitle($, base, locale);
   const headings = $("main h1");
   if (headings.length === 2 && headings.first().text().trim().replace(/ · 4x4models$/, "") === headings.last().text().trim()) {

@@ -137,3 +137,30 @@ it("makes the default forum title descriptive while preserving a custom title", 
   expect(load(finishMirrorSeo(page, "/nl/forum", true))("title").text()).toContain("4x4-forum over techniek");
   expect(load(finishMirrorSeo(shell, "/nl/forum", true))("title").text()).toBe("Test");
 });
+
+it("matches responsive preloads to the displayed shop photo and preserves CMS uploads", () => {
+  const src = "/images/brands/toyota.jpg";
+  const page = shell.replace("</head>", `<link rel="preload" as="image" href="${src}"></head>`)
+    .replace("</main>", '<img src="https://media.base44.com/upload.jpg"></main>');
+  const $ = load(finishMirrorSeo(page, "/nl/shop", true));
+  const first = $("main img").first();
+  expect(first.attr("src")).toBe(src);
+  expect(first.attr("loading")).toBe("eager");
+  expect(first.attr("srcset")).toContain("/images/responsive/480/brands/toyota.jpg.webp 480w");
+  expect($("link[as=image]").attr("imagesrcset")).toBe(first.attr("srcset"));
+  expect($("main img").last().attr("srcset")).toBeUndefined();
+});
+
+it("connects relevant Dutch models with guides and leaves English pages alone", () => {
+  const html = "<main><article><h1>Defender</h1></article></main>";
+  const path = "/merken/land-rover/defender";
+  const nl = load(finishMirrorSeo(html, "/nl" + path, true));
+  expect(nl('.model-guides a[href^="/nl/blog/"]')).toHaveLength(2);
+  expect(load(finishMirrorSeo(html, path, true))(".model-guides")).toHaveLength(0);
+});
+
+it("only updates inherited Dutch catalogue titles", () => {
+  const raw = shell.replace("<title>Test</title>", "<title>Collecties · 4x4models</title>");
+  expect(load(finishMirrorSeo(raw, "/nl/collecties", true))("title").text()).toContain("overlanding");
+  expect(load(finishMirrorSeo(shell, "/nl/collecties", true))("title").text()).toBe("Test");
+});

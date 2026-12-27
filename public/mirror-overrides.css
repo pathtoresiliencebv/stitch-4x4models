@@ -298,7 +298,7 @@
   background:
     linear-gradient(180deg, rgba(9, 8, 7, 0.2), rgba(9, 8, 7, 0.24) 38%, rgba(9, 8, 7, 0.82)),
     linear-gradient(90deg, rgba(7, 6, 5, 0.72), rgba(7, 6, 5, 0.16) 58%, rgba(7, 6, 5, 0.52)),
-    url("/images/hero/homepage.jpg") center / cover no-repeat !important;
+    var(--mirror-cover) center / cover no-repeat !important;
   color: var(--mirror-ivory) !important;
 }
 
@@ -427,7 +427,7 @@ main a[class~="group"][class~="no-underline"] {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: var(--card-photo, url("/images/hero/homepage.jpg"));
+  background-image: var(--card-photo, url("/images/responsive/480/hero/homepage.jpg.webp"));
   background-size: cover;
   background-position: center;
   opacity: 0.9;
@@ -569,7 +569,7 @@ main a[class~="group"][class~="no-underline"] {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: var(--card-photo, url("/images/hero/homepage.jpg"));
+  background-image: var(--card-photo, url("/images/responsive/480/hero/homepage.jpg.webp"));
   background-size: cover;
   background-position: center;
   opacity: 0.82;
@@ -603,7 +603,7 @@ main a[class~="group"][class~="no-underline"] {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: var(--card-photo, url("/images/hero/homepage.jpg"));
+  background-image: var(--card-photo, url("/images/responsive/480/hero/homepage.jpg.webp"));
   background-size: cover;
   background-position: center;
   opacity: 0.88;
@@ -643,62 +643,62 @@ main a[class~="group"][class~="no-underline"] {
 .mirror-premium main a[href="/amerikaans/events/sema-show"],
 .mirror-premium main a[href="/amerikaans/events/mint-400"],
 .mirror-premium main a[href="/amerikaans/events/ultimate-adventure"] {
-  --card-photo: url("/images/brands/ford.jpg");
+  --card-photo: url("/images/responsive/480/brands/ford.jpg.webp");
 }
 
 .mirror-premium main a[href="/amerikaans/tuners/old-man-emu-arb"],
 .mirror-premium main a[href="/amerikaans/events/overland-expo-west"],
 .mirror-premium main a[href="/amerikaans/events/bronco-safari"] {
-  --card-photo: url("/images/collections/beste-4x4-voor-overlanding.jpg");
+  --card-photo: url("/images/responsive/480/collections/beste-4x4-voor-overlanding.jpg.webp");
 }
 
 .mirror-premium main a[href="/amerikaans/tuners/fox-factory"],
 .mirror-premium main a[href="/amerikaans/tuners/king-shocks"],
 .mirror-premium main a[href="/amerikaans/events/king-of-the-hammers"],
 .mirror-premium main a[href="/amerikaans/events/rednecks-with-paychecks"] {
-  --card-photo: url("/images/blog/amerikaanse-v8-4x4-ford-raptor-ram-trx.jpg");
+  --card-photo: url("/images/responsive/480/blog/amerikaanse-v8-4x4-ford-raptor-ram-trx.jpg.webp");
 }
 
 .mirror-premium main a[href="/amerikaans/tuners/dv8-offroad"],
 .mirror-premium main a[href="/amerikaans/tuners/method-race-wheels"],
 .mirror-premium main a[href="/amerikaans/events/jeep-badge-of-honor"] {
-  --card-photo: url("/images/brands/jeep.jpg");
+  --card-photo: url("/images/responsive/480/brands/jeep.jpg.webp");
 }
 
-.mirror-premium main a[href="/merken/byd"] { --card-photo: url("/images/brands/byd.jpg"); }
-.mirror-premium main a[href="/merken/chevrolet-gmc"] { --card-photo: url("/images/brands/chevrolet-gmc.jpg"); }
-.mirror-premium main a[href="/merken/dacia"] { --card-photo: url("/images/brands/dacia.jpg"); }
-.mirror-premium main a[href="/merken/ford"] { --card-photo: url("/images/brands/ford.jpg"); }
-.mirror-premium main a[href="/merken/hummer"] { --card-photo: url("/images/brands/hummer.jpg"); }
+.mirror-premium main a[href="/merken/byd"] { --card-photo: url("/images/responsive/480/brands/byd.jpg.webp"); }
+.mirror-premium main a[href="/merken/chevrolet-gmc"] { --card-photo: url("/images/responsive/480/brands/chevrolet-gmc.jpg.webp"); }
+.mirror-premium main a[href="/merken/dacia"] { --card-photo: url("/images/responsive/480/brands/dacia.jpg.webp"); }
+.mirror-premium main a[href="/merken/ford"] { --card-photo: url("/images/responsive/480/brands/ford.jpg.webp"); }
+.mirror-premium main a[href="/merken/hummer"] { --card-photo: url("/images/responsive/480/brands/hummer.jpg.webp"); }
 .mirror-premium main a[href="/merken/ineos"],
-.mirror-premium main a[href="/merken/ineos-fusilier"] { --card-photo: url("/images/brands/ineos.jpg"); }
-.mirror-premium main a[href="/merken/isuzu"] { --card-photo: url("/images/brands/isuzu.jpg"); }
-.mirror-premium main a[href="/merken/jeep"] { --card-photo: url("/images/brands/jeep.jpg"); }
-.mirror-premium main a[href="/merken/land-rover"] { --card-photo: url("/images/brands/land-rover.jpg"); }
-.mirror-premium main a[href="/merken/mahindra"] { --card-photo: url("/images/brands/mahindra.jpg"); }
-.mirror-premium main a[href="/merken/mercedes-benz"] { --card-photo: url("/images/brands/mercedes-benz.jpg"); }
-.mirror-premium main a[href="/merken/mitsubishi"] { --card-photo: url("/images/brands/mitsubishi.jpg"); }
-.mirror-premium main a[href="/merken/nissan"] { --card-photo: url("/images/brands/nissan.jpg"); }
-.mirror-premium main a[href="/merken/ram"] { --card-photo: url("/images/brands/ram.jpg"); }
-.mirror-premium main a[href="/merken/scout"] { --card-photo: url("/images/brands/scout.jpg"); }
-.mirror-premium main a[href="/merken/suzuki"] { --card-photo: url("/images/brands/suzuki.jpg"); }
-.mirror-premium main a[href="/merken/toyota"] { --card-photo: url("/images/brands/toyota.jpg"); }
+.mirror-premium main a[href="/merken/ineos-fusilier"] { --card-photo: url("/images/responsive/480/brands/ineos.jpg.webp"); }
+.mirror-premium main a[href="/merken/isuzu"] { --card-photo: url("/images/responsive/480/brands/isuzu.jpg.webp"); }
+.mirror-premium main a[href="/merken/jeep"] { --card-photo: url("/images/responsive/480/brands/jeep.jpg.webp"); }
+.mirror-premium main a[href="/merken/land-rover"] { --card-photo: url("/images/responsive/480/brands/land-rover.jpg.webp"); }
+.mirror-premium main a[href="/merken/mahindra"] { --card-photo: url("/images/responsive/480/brands/mahindra.jpg.webp"); }
+.mirror-premium main a[href="/merken/mercedes-benz"] { --card-photo: url("/images/responsive/480/brands/mercedes-benz.jpg.webp"); }
+.mirror-premium main a[href="/merken/mitsubishi"] { --card-photo: url("/images/responsive/480/brands/mitsubishi.jpg.webp"); }
+.mirror-premium main a[href="/merken/nissan"] { --card-photo: url("/images/responsive/480/brands/nissan.jpg.webp"); }
+.mirror-premium main a[href="/merken/ram"] { --card-photo: url("/images/responsive/480/brands/ram.jpg.webp"); }
+.mirror-premium main a[href="/merken/scout"] { --card-photo: url("/images/responsive/480/brands/scout.jpg.webp"); }
+.mirror-premium main a[href="/merken/suzuki"] { --card-photo: url("/images/responsive/480/brands/suzuki.jpg.webp"); }
+.mirror-premium main a[href="/merken/toyota"] { --card-photo: url("/images/responsive/480/brands/toyota.jpg.webp"); }
 
-.mirror-premium main a[href="/collecties/amerikaanse-4x4-v8-legacy"] { --card-photo: url("/images/collections/amerikaanse-4x4-v8-legacy.jpg"); }
-.mirror-premium main a[href="/collecties/beste-4x4-sneeuw-ijs"] { --card-photo: url("/images/collections/beste-4x4-sneeuw-ijs.jpg"); }
-.mirror-premium main a[href="/collecties/beste-4x4-voor-overlanding"] { --card-photo: url("/images/collections/beste-4x4-voor-overlanding.jpg"); }
-.mirror-premium main a[href="/collecties/beste-4x4-woestijn"] { --card-photo: url("/images/collections/beste-4x4-woestijn.jpg"); }
-.mirror-premium main a[href="/collecties/beste-elektrische-4x4-2026"] { --card-photo: url("/images/collections/beste-elektrische-4x4-2026.jpg"); }
-.mirror-premium main a[href="/collecties/budget-4x4-betaalbaar-offroad"] { --card-photo: url("/images/collections/budget-4x4-betaalbaar-offroad.jpg"); }
-.mirror-premium main a[href="/collecties/historische-iconen-4x4-legendes"] { --card-photo: url("/images/collections/historische-iconen-4x4-legendes.jpg"); }
-.mirror-premium main a[href="/collecties/luxe-4x4-premium-offroad"] { --card-photo: url("/images/collections/luxe-4x4-premium-offroad.jpg"); }
+.mirror-premium main a[href="/collecties/amerikaanse-4x4-v8-legacy"] { --card-photo: url("/images/responsive/480/collections/amerikaanse-4x4-v8-legacy.jpg.webp"); }
+.mirror-premium main a[href="/collecties/beste-4x4-sneeuw-ijs"] { --card-photo: url("/images/responsive/480/collections/beste-4x4-sneeuw-ijs.jpg.webp"); }
+.mirror-premium main a[href="/collecties/beste-4x4-voor-overlanding"] { --card-photo: url("/images/responsive/480/collections/beste-4x4-voor-overlanding.jpg.webp"); }
+.mirror-premium main a[href="/collecties/beste-4x4-woestijn"] { --card-photo: url("/images/responsive/480/collections/beste-4x4-woestijn.jpg.webp"); }
+.mirror-premium main a[href="/collecties/beste-elektrische-4x4-2026"] { --card-photo: url("/images/responsive/480/collections/beste-elektrische-4x4-2026.jpg.webp"); }
+.mirror-premium main a[href="/collecties/budget-4x4-betaalbaar-offroad"] { --card-photo: url("/images/responsive/480/collections/budget-4x4-betaalbaar-offroad.jpg.webp"); }
+.mirror-premium main a[href="/collecties/historische-iconen-4x4-legendes"] { --card-photo: url("/images/responsive/480/collections/historische-iconen-4x4-legendes.jpg.webp"); }
+.mirror-premium main a[href="/collecties/luxe-4x4-premium-offroad"] { --card-photo: url("/images/responsive/480/collections/luxe-4x4-premium-offroad.jpg.webp"); }
 
-.mirror-premium main a[href="/journal/defender-octa-2026-update"] { --card-photo: url("/images/journal/defender-octa-2026-update.jpg"); }
-.mirror-premium main a[href="/journal/marktanalyse-4x4-verkopen-europa-q1-2026"] { --card-photo: url("/images/journal/marktanalyse-4x4-verkopen-europa-q1-2026.jpg"); }
-.mirror-premium main a[href="/journal/mercedes-g580-eq-range-kritiek"] { --card-photo: url("/images/journal/mercedes-g580-eq-range-kritiek.jpg"); }
-.mirror-premium main a[href="/journal/ram-1500-rho-vervangt-trx"] { --card-photo: url("/images/journal/ram-1500-rho-vervangt-trx.jpg"); }
-.mirror-premium main a[href="/journal/scout-traveler-productie-2027"] { --card-photo: url("/images/journal/scout-traveler-productie-2027.jpg"); }
-.mirror-premium main a[href="/journal/toyota-land-cruiser-250-europa-2026-trims"] { --card-photo: url("/images/journal/toyota-land-cruiser-250-europa-2026-trims.jpg"); }
+.mirror-premium main a[href="/journal/defender-octa-2026-update"] { --card-photo: url("/images/responsive/480/journal/defender-octa-2026-update.jpg.webp"); }
+.mirror-premium main a[href="/journal/marktanalyse-4x4-verkopen-europa-q1-2026"] { --card-photo: url("/images/responsive/480/journal/marktanalyse-4x4-verkopen-europa-q1-2026.jpg.webp"); }
+.mirror-premium main a[href="/journal/mercedes-g580-eq-range-kritiek"] { --card-photo: url("/images/responsive/480/journal/mercedes-g580-eq-range-kritiek.jpg.webp"); }
+.mirror-premium main a[href="/journal/ram-1500-rho-vervangt-trx"] { --card-photo: url("/images/responsive/480/journal/ram-1500-rho-vervangt-trx.jpg.webp"); }
+.mirror-premium main a[href="/journal/scout-traveler-productie-2027"] { --card-photo: url("/images/responsive/480/journal/scout-traveler-productie-2027.jpg.webp"); }
+.mirror-premium main a[href="/journal/toyota-land-cruiser-250-europa-2026-trims"] { --card-photo: url("/images/responsive/480/journal/toyota-land-cruiser-250-europa-2026-trims.jpg.webp"); }
 
 .mirror-premium main a[href^="/forum/"] {
   display: flex !important;
@@ -715,7 +715,7 @@ main a[class~="group"][class~="no-underline"] {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: var(--forum-photo, var(--forum-category-photo, url("/images/hero/homepage.jpg")));
+  background-image: var(--forum-photo, var(--forum-category-photo, url("/images/responsive/480/hero/homepage.jpg.webp")));
   background-size: cover;
   background-position: center;
   opacity: 0.72;
@@ -798,22 +798,22 @@ main a[class~="group"][class~="no-underline"] {
 .mirror-premium main a[href="/forum/mijn-1998-land-cruiser-hzj75-build"],
 .mirror-premium main a[href="/forum/hoeveel-km-gaat-lc70-motor-mee"],
 .mirror-premium main a[href="/forum/defender-110-naar-130-conversie"] {
-  --forum-photo: url("/images/brands/toyota.jpg");
+  --forum-photo: url("/images/responsive/480/brands/toyota.jpg.webp");
 }
 
 .mirror-premium main a[href="/forum/beste-budget-lift-voor-jimny"],
 .mirror-premium main a[href="/forum/budget-build-jimny-33-cooper"] {
-  --forum-photo: url("/images/brands/suzuki.jpg");
+  --forum-photo: url("/images/responsive/480/brands/suzuki.jpg.webp");
 }
 
 .mirror-premium main a[href="/forum/lada-niva-vs-nieuwe-defender-wie-wint"],
 .mirror-premium main a[href="/forum/is-de-defender-octa-echt-off-road"] {
-  --forum-photo: url("/images/brands/land-rover.jpg");
+  --forum-photo: url("/images/responsive/480/brands/land-rover.jpg.webp");
 }
 
 .mirror-premium main a[href="/forum/mijn-4h-schakelt-pas-na-3-seconden"],
 .mirror-premium main a[href="/forum/differentieelslot-vs-lsd-wanneer-wat"] {
-  --forum-photo: url("/images/blog/differentieelslot-open-limited-slip-locking.jpg");
+  --forum-photo: url("/images/responsive/480/blog/differentieelslot-open-limited-slip-locking.jpg.webp");
 }
 
 .mirror-premium main a[href^="/forum?categorie="] {
@@ -868,19 +868,19 @@ main a[class~="group"][class~="no-underline"] {
 }
 
 .mirror-premium main a[href="/forum?categorie=algemeen#threads"] {
-  --forum-category-photo: url("/images/hero/homepage.jpg");
+  --forum-category-photo: url("/images/responsive/480/hero/homepage.jpg.webp");
 }
 
 .mirror-premium main a[href="/forum?categorie=techniek#threads"] {
-  --forum-category-photo: url("/images/blog/differentieelslot-open-limited-slip-locking.jpg");
+  --forum-category-photo: url("/images/responsive/480/blog/differentieelslot-open-limited-slip-locking.jpg.webp");
 }
 
 .mirror-premium main a[href="/forum?categorie=mods-en-builds#threads"] {
-  --forum-category-photo: url("/images/brands/toyota.jpg");
+  --forum-category-photo: url("/images/responsive/480/brands/toyota.jpg.webp");
 }
 
 .mirror-premium main a[href="/forum?categorie=evenementen#threads"] {
-  --forum-category-photo: url("/images/collections/beste-4x4-voor-overlanding.jpg");
+  --forum-category-photo: url("/images/responsive/480/collections/beste-4x4-voor-overlanding.jpg.webp");
 }
 
 .mirror-premium main a[class~="inline-flex"][href^="/journal/"] {
@@ -1048,7 +1048,7 @@ main a[class~="group"][class~="no-underline"] {
   background:
     linear-gradient(180deg, rgba(10, 9, 8, 0.18), rgba(10, 9, 8, 0.58)),
     linear-gradient(90deg, rgba(12, 10, 9, 0.82), rgba(12, 10, 9, 0.28) 62%, rgba(12, 10, 9, 0.76)),
-    url("/images/hero/homepage.jpg") center / cover no-repeat;
+    var(--mirror-cover) center / cover no-repeat;
   color: var(--mirror-ivory);
 }
 
@@ -2424,4 +2424,28 @@ main a[class~="group"][class~="no-underline"] {
   .mirror-premium main article > section.model-hero {
     grid-template-columns: 55% 45%;
   }
+}
+
+
+.mirror-premium {
+  --mirror-cover: url("/images/responsive/960/hero/homepage.jpg.webp");
+}
+@media (min-width: 961px) {
+  .mirror-premium {
+    --mirror-cover: url("/images/responsive/1600/hero/homepage.jpg.webp");
+  }
+}
+
+.mirror-premium main .model-guides {
+  max-width: 74rem;
+  margin-inline: auto;
+  padding: 1.5rem clamp(1.5rem, 4vw, 3rem) 3rem;
+}
+.mirror-premium main .model-guides a {
+  display: block;
+  width: fit-content;
+  padding-block: .75rem;
+  color: #774412;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
