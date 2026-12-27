@@ -27,6 +27,7 @@ const passThroughFiles = [
   "/mirror-carousel.js",
   "/robots.txt",
   "/sitemap.xml",
+  "/sitemap-review.xml",
 ];
 
 function localeOverrideFromRequest(request: NextRequest): Locale | undefined {
