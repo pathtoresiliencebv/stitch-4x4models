@@ -84,6 +84,20 @@ function setLinks($: CheerioAPI, { path, base, locale, url, search }: Page, tran
     hero.attr("src", photo).removeAttr("srcset width height");
     hero.closest("[data-cms-image]").attr("data-cms-image", photo).css("--cms-section-photo", "url('" + photo + "')");
   }
+  if (/^\/merken\/[^/]+\/(?!systemen$)[^/]+$/.test(base)) {
+    hero.closest("section:has(h1)").addClass("model-hero");
+    // Omit the decorative brand banner when it would illustrate a different vehicle.
+    $('main article img[src^="/images/brands/"], main article img[src="/images/hero/homepage.jpg"]').each((_i, image) => {
+      if (image === hero[0]) return;
+      const section = $(image).closest("section");
+      if ($(image).parent().hasClass("aspect-[21/9]") && !section.text().trim() &&
+        section.find("img, a, button, video, iframe").length === 1) {
+        section.remove();
+      } else {
+        $(image).remove();
+      }
+    });
+  }
   sizeImages($);
   const credits = $("<a>").attr({ href: "/images/editorial/credits.html", class: "photo-credits" })
     .text(locale === "nl" ? "Fotobronnen" : "Photo credits");

@@ -119,3 +119,14 @@ it("removes a duplicate CMS heading with the site name suffix", () => {
   const page = shell.replace("<h1>Toyota</h1>", "<h1>Toyota · 4x4models</h1><h1>Toyota</h1>");
   expect(load(finishMirrorSeo(page, "/blog/toyota", true))("h1")).toHaveLength(1);
 });
+
+it("keeps the model hero visible and removes unrelated brand banners", () => {
+  const page = `<main><article><section><div class="absolute"><img src="/images/brands/ford.jpg"></div>
+    <h1>Bronco Everglades</h1></section><section><div class="aspect-[21/9]">
+    <img src="/images/hero/homepage.jpg"></div></section><section><p>Details</p>
+    <img src="/images/uploads/custom.jpg"></section></article></main>`;
+  const $ = load(finishMirrorSeo(page, "/nl/merken/ford/bronco-everglades", true));
+  expect($(".model-hero img").attr("src")).toBe("/images/editorial/bronco-everglades.jpg");
+  expect($("article section")).toHaveLength(2);
+  expect($("article img").last().attr("src")).toBe("/images/uploads/custom.jpg");
+});

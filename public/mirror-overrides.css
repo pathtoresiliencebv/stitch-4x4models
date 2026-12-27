@@ -2383,3 +2383,45 @@ main a[class~="group"][class~="no-underline"] {
   text-decoration: underline;
   text-align: center;
 }
+
+/* Preserve the full vehicle in narrow portraits and separate the title from the photo. */
+.mirror-premium main article > section.model-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: auto;
+  min-height: 0;
+  padding: 0 !important;
+  background: var(--mirror-graphite) !important;
+  align-items: center;
+}
+.mirror-premium main article > section.model-hero::after,
+.mirror-premium main article > section.model-hero > .absolute:not(:has(img)) {
+  display: none;
+}
+.mirror-premium main article > section.model-hero > .absolute:has(img) {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  transform: none !important;
+}
+.mirror-premium main article > section.model-hero > .absolute > img {
+  object-fit: contain;
+  animation: none;
+  transform: none !important;
+}
+.mirror-premium main article > section.model-hero > .relative {
+  min-width: 0;
+  height: auto;
+}
+.mirror-premium main article > section.model-hero > .relative > div {
+  padding: clamp(24px, 4vw, 64px);
+}
+.mirror-premium main article > section.model-hero h1 {
+  font-size: clamp(28px, 3.6vw, 66px);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 900px) {
+  .mirror-premium main article > section.model-hero {
+    grid-template-columns: 55% 45%;
+  }
+}
