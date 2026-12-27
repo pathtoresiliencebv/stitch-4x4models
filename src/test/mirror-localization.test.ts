@@ -71,3 +71,13 @@ it("only revises descriptions matching the old page copy", () => {
     expect($("meta").attr("content")).toBe("Latest editorial description");
   }
 });
+
+it("publishes the Dutch ranking and Jimny summaries in the final HTML and link previews", () => {
+  for (const path of ["/nl/blog/10-beste-4x4-modellen-aller-tijden", "/nl/forum/beste-budget-lift-voor-jimny"] as const) {
+    const file = path.slice(4).replaceAll("/", "__");
+    const html = readFileSync("src/data/live-mirror/pages/" + file + ".html", "utf8");
+    const $ = load(finishMirrorSeo(html, path, true));
+    expect($("meta[name=description]").attr("content"), path).toBe(descriptions[path].description);
+    expect($('meta[property="og:description"]').attr("content")).toBe(descriptions[path].description);
+  }
+});

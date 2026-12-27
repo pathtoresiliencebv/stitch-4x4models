@@ -19,7 +19,6 @@ const descriptions = new Map([
   ["/shop", ["Een kleine, eerlijke shop voor 4x4-liefhebbers: schaalmodelauto's, off-road gear, boeken en media, kleding en merch. Geen dropship, geen snufjes — werktuig dat werkt als je het nodig hebt.", "Bekijk schaalmodellen van de Land Cruiser en Defender, boeken over terreinwagens en uitrusting voor je volgende offroadrit."]],
   ["/amerikaans", ["De Amerikaanse 4x4-wereld in detail: aftermarket-tuners, evenementen, iconische modellen en sub-culturen. Van SEMA tot King of the Hammers, van Warn...", "Verken de Amerikaanse offroadcultuur, van tuners en accessoires tot rock crawling en evenementen als King of the Hammers."]],
   [family, ["4x4 met 7 zitplaatsen vergeleken: Discovery, Defender 110, Land Cruiser 300, Grand Cherokee L — welke gezins-4x4 past bij jou?", "Welke 4x4 biedt genoeg ruimte op de derde zitrij? Vergelijk de Discovery, Defender 110, Land Cruiser en Grand Cherokee L voor dagelijks gebruik en terrein."]],
-  [classics, ["Van Willys MB tot Land Cruiser: een onderbouwde top tien van 4x4-modellen die de maatstaf hebben gezet voor off-road rijden.", "Waarom staan de Willys MB, Land Cruiser FJ40 en Suzuki Jimny in de top tien? Ontdek per model welke techniek het verschil maakte in het terrein."]],
 ]);
 
 const guides = [
