@@ -78,6 +78,11 @@ function cardTrack(
       candidateCards.length === cards.length &&
       (candidate.is(".grid, ul, ol, [data-carousel-track]") || candidate.hasClass("cms-managed-grid"))
     ) {
+      // A layout grid can contain an entire article alongside its cards.
+      // Only replace the grid when no content outside the cards would be lost.
+      const remainder = candidate.clone();
+      cardElements($, remainder, kind).remove();
+      if (remainder.text().trim() || remainder.find("a, img, form, video, .prose-article").length) return;
       return candidate;
     }
     candidate = candidate.parent() as cheerio.Cheerio<Element>;

@@ -310,3 +310,20 @@ it("retains the original model introduction when the imported body repeats its t
   }, "/merken/toyota/hilux");
   expect(result.html).toContain("Original model introduction");
 });
+
+it("keeps editorial links inline and prevents navigation from replacing product cards", () => {
+  const html = '<main><section id="models"><a href="/nl/merken">Alle merken</a>'
+    + '<p class="prose-article"><a href="/nl/merken/ford">Ford</a></p>'
+    + '<div class="grid"><a href="/nl/merken/ford/bronco"><h3>Bronco</h3></a></div></section></main>';
+  const result = applyMirrorCmsContent(html, {
+    ...mirrorCmsFallbackBundle(),
+    sections: [{ id: "s", section_key: "models", page_slug: "merken", section_type: "brand_grid" }],
+    cards: ["/merken", "/merken/ford", "/merken/ford/bronco"].map((href, i) => ({
+      id: String(i), section_id: "s", section_key: "models", page_slug: "merken", href, title: i === 0 ? "Alle merken" : "Link " + i,
+    })),
+  }, "/nl/merken");
+  const $ = cheerio.load(result.html);
+  expect($("a")).toHaveLength(3);
+  expect($(".prose-article a").text()).toBe("Ford");
+  expect($("h3").text()).toBe("Link 2");
+});

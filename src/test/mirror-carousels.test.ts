@@ -103,3 +103,12 @@ describe("accessible 4x4 carousels", () => {
     expect(runtime).not.toContain("setInterval");
   });
 });
+
+it("never replaces a mixed article layout with its vehicle cards", () => {
+  const html = '<main><section><div class="grid"><aside>Contents</aside><div class="prose-article"><p>Full guide</p></div>'
+    + vehicleCards + '</div></section></main>';
+  const result = applyVehicleCarousels(html, "en");
+  expect(result.applied).toBe(0);
+  expect(result.html).toContain("Full guide");
+  expect(result.html).toContain("Contents");
+});

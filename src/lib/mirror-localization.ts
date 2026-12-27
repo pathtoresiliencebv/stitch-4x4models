@@ -1,3 +1,4 @@
+import { applyArticleCopy, isImportedGuide } from "./mirror-articles";
 import type { CheerioAPI } from "cheerio";
 import type { Locale } from "./i18n-routing";
 import english from "@/data/live-mirror/english-copy.json";
@@ -35,6 +36,8 @@ function localizeGuide($: CheerioAPI, base: string, locale: Locale) {
 
 // Match the original copy exactly so later CMS edits always take precedence.
 export function localizeMirrorCopy($: CheerioAPI, base: string, locale: Locale) {
+  const path = locale === "nl" ? "/nl" + base : base;
+  const imported = isImportedGuide($, path);
   localizeGuide($, base, locale);
   const title = $("title").first();
   const key = "title:" + title.text().trim();
@@ -53,12 +56,19 @@ export function localizeMirrorCopy($: CheerioAPI, base: string, locale: Locale) 
       if (current) $(node).attr(attr, localized(current, locale));
     });
   }
+  applyArticleCopy($, path, imported);
   removeRepeatedCopy($);
 }
 
 function removeRepeatedCopy($: CheerioAPI) {
   $("main .cms-managed-section__body").each((_, node) => {
     const body = $(node);
+    const text = body.text().trim();
+    const cardCopy = body.closest("section").find("a p");
+    if (text && cardCopy.toArray().some(el => $(el).text().trim() === text)) {
+      body.remove();
+      return;
+    }
     const labels = body.siblings(".uppercase, h1, h2").add(body.parent().prev().children(".uppercase"));
     if (labels.toArray().some((el) => $(el).text().trim() === body.text().trim())) body.remove();
   });

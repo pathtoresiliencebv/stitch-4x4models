@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import guides from "@/data/live-mirror/english-guides.json";
+import descriptions from "@/data/live-mirror/page-descriptions.json";
 import { load } from "cheerio";
 import { expect, it } from "vitest";
 import { finishMirrorSeo } from "@/lib/mirror-seo";
@@ -38,4 +41,33 @@ it("keeps English metadata during a CMS outage when only the Dutch shell is avai
   const en = load(finishMirrorSeo(page, "/merken/scout/scout-ii", true));
   expect(en("title").text()).toContain("specs and history");
   expect(en('meta[name=description]').attr("content")).toContain("Specifications");
+});
+
+it("restores the imported English articles with working editorial anchors and preserves CMS replacements", () => {
+  for (const [path, guide] of Object.entries(guides)) {
+    const file = path.slice(1).replaceAll("/", "__");
+    const $ = load(readFileSync("src/data/live-mirror/pages/" + file + ".html", "utf8"));
+    localizeMirrorCopy($, path, "en");
+    const article = $("main article .prose-article").first();
+    expect(article.find("h2").first().text(), path).toBe(guide.sections[0].heading);
+    expect($("main h1"), path).toHaveLength(1);
+    for (const href of Object.values(guide.links)) expect(article.find('a[href="' + href + '"]').length, path).toBeGreaterThan(0);
+    article.html("<p>New editorial copy</p>");
+    localizeMirrorCopy($, path, "en");
+    expect(article.text()).toBe("New editorial copy");
+  }
+});
+
+it("only revises descriptions matching the old page copy", () => {
+  for (const [path, copy] of Object.entries(descriptions)) {
+    const $ = load('<meta name="description">');
+    const base = path.replace(/^\/nl\//, "/");
+    const locale = path === base ? "en" : "nl";
+    $("meta").attr("content", copy.previous);
+    localizeMirrorCopy($, base, locale);
+    expect($("meta").attr("content"), path).toBe(copy.description);
+    $("meta").attr("content", "Latest editorial description");
+    localizeMirrorCopy($, base, locale);
+    expect($("meta").attr("content")).toBe("Latest editorial description");
+  }
 });

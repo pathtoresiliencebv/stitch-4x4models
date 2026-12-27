@@ -342,6 +342,28 @@ function repeatsSectionLabel($: cheerio.CheerioAPI, target: cheerio.Cheerio<Elem
   );
 }
 
+// Imported cards can describe links already embedded in prose or navigation.
+// They must not be assigned to an unrelated visual card by position.
+function embeddedLinks($: cheerio.CheerioAPI, section: cheerio.Cheerio<Element>, candidates: cheerio.Cheerio<Element>) {
+  const links = section.find("a[href]").not(candidates);
+  return links.toArray().map(node => ({
+    href: cleanPublicHref($(node).attr("href")),
+    editorial: $(node).closest(".prose-article, h3, header").length > 0,
+    label: plainText($(node).text()),
+  }));
+}
+
+function repeatsLink(links: ReturnType<typeof embeddedLinks>, card: WebsiteCard) {
+  const href = cleanPublicHref(card.href);
+  if (!href) return false;
+  return links.some(link => link.href === href && (
+    link.editorial || link.label === plainText(card.title) ||
+    localized(link.label, "en") === plainText(card.title) ||
+    /^([←→]|Bekijk |View |Alle merken|All brands|Terug naar|Back to)/i.test(link.label)
+      && /^([←→]|Bekijk |View |Alle merken|All brands|Terug naar|Back to)/i.test(card.title || "")
+  ));
+}
+
 function applySection(
   $: cheerio.CheerioAPI,
   element: Element,
@@ -447,11 +469,13 @@ function applySection(
 
   const candidates = cardCandidates($, target);
   const usedCandidates = new Set<Element>();
+  const inline = embeddedLinks($, target, candidates);
   const container = cardContainer($, target, candidates);
   let appliedCards = 0;
   cards
     .filter((card) => !card.status || card.status === "published" || card.status === "active")
     .sort((left, right) => sortOrder(left) - sortOrder(right))
+    .filter(card => !repeatsLink(inline, card))
     .forEach((card, index) => {
       const available = candidates.filter((_candidateIndex, element) => (
         !usedCandidates.has(element)

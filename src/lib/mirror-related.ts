@@ -7,14 +7,13 @@ const catalogue: Record<string, string | Record<Locale, string> | undefined>[] =
 export function appendRelatedPages($: CheerioAPI, base: string, locale: Locale) {
   if (base === "/merken") return appendModelIndex($, locale);
   const links = new Map<string, string>();
-  for (const group of catalogue) {
-    if (!Object.hasOwn(group, base)) continue;
+  const existing = new Set($("main a[href]").toArray().map(a => $(a).attr("href")));
+  for (const group of catalogue.filter(item => Object.hasOwn(item, base))) {
     for (const [path, title] of Object.entries(group)) {
       if (!title || path === base) continue;
       const href = publicPathForLocale(path, locale);
-      if (!$('main a[href="' + href + '"]').length) {
-        links.set(href, typeof title === "string" ? title : title[locale]);
-      }
+      if (existing.has(href)) continue;
+      links.set(href, typeof title === "string" ? title : title[locale]);
     }
   }
   appendRelatedLinks($, locale, links);
