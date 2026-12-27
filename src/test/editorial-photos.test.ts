@@ -24,3 +24,12 @@ it("ships each credited photo with its measured dimensions", () => {
   expect(imageWithFallback("/images/hero/homepage.jpg", "/journal/dual-battery-basics"))
     .toBe("/images/editorial/dual-battery-basics.jpg");
 });
+
+it("keeps article photos distinct and model navigation readable without generic images", async () => {
+  const { applyMirrorCmsContent, mirrorCmsFallbackBundle } = await import("@/lib/mirror-cms");
+  expect(photos.paths["lean-overland-setup"]).not.toBe(photos.paths["rooftop-tent-vs-ground-tent"]);
+  const html = '<main><a href="/nl/merken/toyota" class="cms-managed-card"><img src="generic.jpg"><h3>Toyota</h3></a></main>';
+  const result = applyMirrorCmsContent(html, mirrorCmsFallbackBundle(), "/nl/merken/toyota/hilux");
+  expect(result.html).toContain(">Toyota</a>");
+  expect(result.html).not.toContain("generic.jpg");
+});

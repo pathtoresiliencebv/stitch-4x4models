@@ -82,7 +82,7 @@
     "land-cruiser-vs-defender": "/images/editorial/land-cruiser-vs-defender.jpg",
     "bronco-vs-wrangler": "/images/editorial/bronco-vs-wrangler.jpg",
     "plan-electrical-loads": "/images/editorial/plan-electrical-loads.jpg",
-    "lean-overland-setup": "/images/editorial/rooftop-tent-vs-ground-tent.jpg",
+    "lean-overland-setup": "/images/editorial/lean-overland-setup.jpg",
     "first-5-upgrades": "/images/editorial/first-5-upgrades.jpg",
     "welk-4x4-model-is-het-beste-voor-off-road-rijden": "/images/editorial/welk-4x4-model-is-het-beste-voor-off-road-rijden.jpg",
     "de-geschiedenis-van-de-toyota-hilux": "/images/editorial/de-geschiedenis-van-de-toyota-hilux.jpg",
@@ -425,6 +425,10 @@
     "fj-cruiser-ultimate.jpg": [
       960,
       564
+    ],
+    "lean-overland-setup.jpg": [
+      795,
+      576
     ]
   }
 }

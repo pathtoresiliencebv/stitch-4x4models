@@ -669,6 +669,21 @@ function applyPageContentOverrides(
   });
 }
 
+function simplifyBrandNavigation($: cheerio.CheerioAPI, pathname: string) {
+  const match = pathname.match(/^\/(?:nl\/|en\/)?merken\/([^/]+)(\/[^/]+)?\/?$/);
+  if (!match) return;
+  const brand = "/merken/" + match[1];
+  const targets = match[2] ? ["/merken", brand] : [brand + "/systemen"];
+  $("main a.cms-managed-card[href]").each((_, element) => {
+    const link = $(element);
+    const href = link.attr("href")?.replace(/^\/(nl|en)\//, "/");
+    const label = link.find("h3").first().text().trim();
+    if (!href || !targets.includes(href) || !label || link.find("p").length) return;
+    link.attr("class", "inline-block py-3 font-medium underline underline-offset-4")
+      .removeAttr("style data-cms-image").text(label);
+  });
+}
+
 export function applyMirrorCmsContent(
   html: string,
   bundle: MirrorCmsBundle,
@@ -726,6 +741,7 @@ export function applyMirrorCmsContent(
     orderedSections.forEach((section) => parent.append(section));
   }
 
+  simplifyBrandNavigation($, publicPathname);
   const appliedGlobals = applyGlobalContent($, bundle.globalContent);
 
   return {
