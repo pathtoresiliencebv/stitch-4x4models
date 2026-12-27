@@ -63,7 +63,10 @@ export function applyArticleCopy($: CheerioAPI, path: string, imported: boolean)
   const meta = $("meta[name=description]").first();
   if (Object.hasOwn(descriptions, path)) {
     const revision = descriptions[path as keyof typeof descriptions];
-    if (meta.attr("content") === revision.previous) meta.attr("content", revision.description);
+    const current = meta.attr("content");
+    if (current === revision.previous || ("cmsPrevious" in revision && current === revision.cmsPrevious)) {
+      meta.attr("content", revision.description);
+    }
   }
   if (!Object.hasOwn(guides, path)) return;
   const guide = guides[path as keyof typeof guides];

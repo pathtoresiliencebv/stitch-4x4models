@@ -81,3 +81,12 @@ it("publishes the Dutch ranking and Jimny summaries in the final HTML and link p
     expect($('meta[property="og:description"]').attr("content")).toBe(descriptions[path].description);
   }
 });
+
+it("recognises the shorter Base44 version of the Jimny forum description", () => {
+  const path = "/nl/forum/beste-budget-lift-voor-jimny";
+  const copy = descriptions[path];
+  const $ = load('<meta name="description">');
+  $("meta").attr("content", copy.cmsPrevious);
+  localizeMirrorCopy($, path.slice(3), "nl");
+  expect($("meta").attr("content")).toBe(copy.description);
+});
