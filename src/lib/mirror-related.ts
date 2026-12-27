@@ -20,13 +20,22 @@ export function appendRelatedPages($: CheerioAPI, base: string, locale: Locale) 
 }
 
 export function appendRelatedLinks($: CheerioAPI, locale: Locale, links: Map<string, string>) {
-  if (!links.size || $("main .related-pages").length) return;
+  if (!links.size) return;
+  const existing = $("main .related-pages ul").first();
+  if (existing.length) {
+    appendItems($, existing, links);
+    return;
+  }
   const heading = locale === "nl" ? "Ook interessant" : "Related pages";
   const aside = $("<aside>").addClass("related-pages").attr("aria-label", heading);
   $("<h2>").text(heading).appendTo(aside);
   const list = $("<ul>").appendTo(aside);
-  for (const [href, label] of [...links].slice(0, 4)) {
+  $("main").first().append(aside);
+  appendItems($, list, links);
+}
+
+function appendItems($: CheerioAPI, list: ReturnType<CheerioAPI>, links: Map<string, string>) {
+  for (const [href, label] of [...links].slice(0, Math.max(0, 4 - list.children().length))) {
     $("<li>").append($("<a>").attr("href", href).text(label)).appendTo(list);
   }
-  $("main").first().append(aside);
 }

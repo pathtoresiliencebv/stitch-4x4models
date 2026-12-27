@@ -516,6 +516,9 @@ const readingGroups = [
   ["compact-catalog-guide", "used-4x4-buying-checklist", "budget-4x4-tweedehands-tot-10000-euro", "welk-4x4-model-is-het-beste-voor-off-road-rijden"],
   ["electric-off-roaders", "elektrisch-off-road-de-toekomst-van-4x4", "elektrische-4x4-2025", "mercedes-g580-eq-range-kritiek", "scout-traveler-productie-2027"],
   ["family-overland-platforms", "4x4-met-7-zitplaatsen-gezins-4x4", "rooftop-tent-vs-ground-tent", "beste-4x4-voor-overlanding-europa"],
+  ["plan-electrical-loads", "dual-battery-basics", "trail-lighting-guide", "lean-overland-setup"],
+  ["lean-overland-setup", "payload-mistakes", "family-overland-platforms", "rooftop-tent-vs-ground-tent"],
+  ["ontdek-de-beste-4x4-modellen-van-2025-4x4models-com", "welk-4x4-model-is-het-beste-voor-off-road-rijden", "compact-catalog-guide", "de-beste-off-road-truck-modellen-voor-avonturiers"],
   ["dual-battery-basics", "trail-lighting-guide", "first-5-upgrades"],
   ["recovery-gear-pack-first", "first-5-upgrades", "tire-size-without-ruining-the-build", "approach-angle-departure-angle-wading-depth"],
   ["jimny-lightweight-build", "payload-mistakes", "rooftop-tent-vs-ground-tent", "ranger-raptor-build-plan"],
@@ -555,7 +558,11 @@ export function applyPublishedBlogPosts(
     const post = published.find((item) => (
       plainText(item.slug) === slug && blogSurfaceForPost(item) === surface
     ));
-    if (!post) return { html, applied: 0, detail: false };
+    if (!post) {
+      // Static editorial pages can point to published CMS guides too.
+      relatedArticles($, published, slug, locale);
+      return { html: $("main .related-pages").length ? $.html() : html, applied: 0, detail: false };
+    }
     renderPostDetail($, post, locale);
     relatedArticles($, published, slug, locale);
     return { html: $.html(), applied: 1, detail: true };

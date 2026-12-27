@@ -207,3 +207,17 @@ it("limits further reading to published articles in the same locale", () => {
   expect($(".related-pages a")).toHaveLength(1);
   expect($(".related-pages a").attr("href")).toBe("/nl/blog/geschiedenis-jeep-wrangler");
 });
+
+it("combines static and CMS reading suggestions without claiming a missing CMS record", () => {
+  const path = "/nl/journal/mercedes-g580-eq-range-kritiek";
+  const article = applyPublishedBlogPosts(shell, [
+    { ...post, slug: "electric-off-roaders", journal_category: "TECH" },
+  ], path, "nl");
+  expect(article.detail).toBe(false);
+  const $ = load(finishMirrorSeo(article.html, path, true));
+  expect($(".related-pages")).toHaveLength(1);
+  const paths = $(".related-pages a").map((_, a) => $(a).attr("href")).get();
+  expect(paths).toContain("/nl/journal/electric-off-roaders");
+  expect(paths).toContain("/nl/collecties/beste-elektrische-4x4-2026");
+  expect(paths.length).toBeLessThanOrEqual(4);
+});

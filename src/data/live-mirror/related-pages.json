@@ -326,5 +326,107 @@
       "en": "How does a differential lock work? Open, limited-slip and locking explained",
       "nl": "Hoe werkt een differentieelslot? Open, limited-slip en locking uitgelegd"
     }
+  },
+  {
+    "/merken/jeep/systemen": {
+      "en": "4x4 systems — Jeep",
+      "nl": "4x4-systemen — Jeep"
+    },
+    "/merken/ford/systemen": {
+      "en": "4x4 systems — Ford Motor Company",
+      "nl": "4x4-systemen — Ford Motor Company"
+    },
+    "/merken/suzuki/systemen": {
+      "en": "4x4 systems — Suzuki Motor Corporation",
+      "nl": "4x4-systemen — Suzuki Motor Corporation"
+    }
+  },
+  {
+    "/merken/land-rover/systemen": {
+      "en": "4x4 systems — Land Rover",
+      "nl": "4x4-systemen — Land Rover"
+    },
+    "/merken/mercedes-benz/systemen": {
+      "en": "4x4 systems — Mercedes-Benz",
+      "nl": "4x4-systemen — Mercedes-Benz"
+    },
+    "/merken/ineos/systemen": {
+      "en": "4x4 systems — INEOS Automotive",
+      "nl": "4x4-systemen — INEOS Automotive"
+    },
+    "/merken/hummer/systemen": {
+      "en": "4x4 systems — Hummer",
+      "nl": "4x4-systemen — Hummer"
+    }
+  },
+  {
+    "/merken/toyota/systemen": {
+      "en": "4x4 systems — Toyota",
+      "nl": "4x4-systemen — Toyota"
+    },
+    "/merken/nissan/systemen": {
+      "en": "4x4 systems — Nissan Motor Corporation",
+      "nl": "4x4-systemen — Nissan Motor Corporation"
+    },
+    "/merken/mitsubishi/systemen": {
+      "en": "4x4 systems — Mitsubishi Motors",
+      "nl": "4x4-systemen — Mitsubishi Motors"
+    }
+  },
+  {
+    "/forum/trophy-4x4-belgie-2026": {
+      "en": "Trophy 4x4 Belgium 2026 — who's going? (and what to bring)",
+      "nl": "Trophy 4x4 België 2026 — wie gaat er? (en wat mee te nemen)"
+    },
+    "/forum/offroad-weekend-ardennen-oktober-tips": {
+      "en": "Offroad Weekend Ardennes October — tips, trails and campsite addresses",
+      "nl": "Offroad Weekend Ardennen oktober — tips, trails en camping-adressen"
+    },
+    "/forum/clubmeetup-nl-2026-zomer-locatie": {
+      "en": "Clubmeetup NL 2026 (summer) — we're still looking for input on location & planning",
+      "nl": "Clubmeetup NL 2026 (zomer) — locatie & planning zoeken we nog input op"
+    }
+  },
+  {
+    "/blog/amerikaanse-v8-4x4-ford-raptor-ram-trx": {
+      "en": "American V8 4x4: the culture of the Ford Raptor and Ram TRX",
+      "nl": "Amerikaanse V8 4x4: de cultuur van de Ford Raptor en Ram TRX"
+    },
+    "/journal/ram-1500-rho-vervangt-trx": {
+      "en": "Ram 1500 RHO: the successor to the TRX, without the supercharger V8",
+      "nl": "Ram 1500 RHO: de opvolger van de TRX, zonder supercharger-V8"
+    },
+    "/blog/beste-4x4-texaanse-woestijn-sasquatch": {
+      "en": "Best 4x4 for the Texan desert — Sasquatch builds and lifted trucks",
+      "nl": "Beste 4x4 voor de Texaanse woestijn — Sasquatch builds en lifted trucks"
+    }
+  },
+  {
+    "/blog/overlanding-vs-europa-vs-amerika": {
+      "en": "Overlanding in the US vs Europe: what is the difference?",
+      "nl": "Overlanding in de VS vs Europa: wat is het verschil?"
+    },
+    "/blog/beste-4x4-voor-overlanding-europa": {
+      "en": "Best 4x4 for overlanding in Europe: buying guide 2026",
+      "nl": "Beste 4x4 voor overlanding in Europa: koopgids 2026"
+    },
+    "/amerikaans/cultuur/overlanding": {
+      "en": "Overlanding (self-supported travel)",
+      "nl": "Overlanding (self-supported reizen)"
+    }
+  },
+  {
+    "/collecties/beste-elektrische-4x4-2026": {
+      "en": "Best electric 4x4 of 2026",
+      "nl": "Beste elektrische 4x4 van 2026"
+    },
+    "/journal/mercedes-g580-eq-range-kritiek": {
+      "en": "Mercedes G580 EQ under fire: 473 km range on a 116 kWh battery",
+      "nl": "Mercedes G580 EQ onder vuur: 473 km range op een 116 kWh accu"
+    },
+    "/journal/scout-traveler-productie-2027": {
+      "en": "Scout Traveler: production in South Carolina confirmed for late 2027",
+      "nl": "Scout Traveler: productie in South Carolina definitief gepland voor late 2027"
+    }
   }
 ]
