@@ -1,3 +1,4 @@
+import { localized } from "./mirror-localization";
 import * as cheerio from "cheerio";
 import type { Element } from "domhandler";
 import { imageWithFallback, normalizeCmsImageUrl } from "@/lib/cms-images";
@@ -492,8 +493,8 @@ function renderPostDetail(
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: title,
-    description,
+    headline: localized(title, locale),
+    description: localized(description, locale),
     image: [new URL(image, SITE_ORIGIN).href],
     inLanguage: locale,
     publisher: { "@type": "Organization", name: "4x4models", url: SITE_ORIGIN },

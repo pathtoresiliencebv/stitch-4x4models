@@ -1,3 +1,4 @@
+import { localizeMirrorCopy } from "./mirror-localization";
 import { editorialSize, replaceDefaultPhoto } from "./editorial-photos";
 import { load, type CheerioAPI } from "cheerio";
 import { knownMirrorImagePaths, mirrorImageForPath } from "@/data/live-mirror/image-map";
@@ -165,6 +166,7 @@ export function finishMirrorSeo(html: string, path: string, translated: boolean)
   const search = base === "/zoeken" || base === "/search";
   const url = absoluteUrl(path);
   const page = { path, base, locale, url, search };
+  if (!search) localizeMirrorCopy($, base, locale);
   setLinks($, page, translated);
   const title = pageTitle($, base, locale);
   const headings = $("main h1");

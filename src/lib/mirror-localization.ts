@@ -1,0 +1,53 @@
+import type { CheerioAPI } from "cheerio";
+import type { Locale } from "./i18n-routing";
+import english from "@/data/live-mirror/english-copy.json";
+import dutch from "@/data/live-mirror/dutch-copy.json";
+import guides from "@/data/live-mirror/journal-guides.json";
+
+const copy: Record<Locale, Record<string, string>> = { en: english, nl: dutch };
+const boilerplate = {
+  en: "Start with the use case, then compare size, payload, drivetrain, aftermarket support and maintenance. A good 4x4 build stays focused before it gets expensive.",
+  nl: "Begin bij het gebruiksdoel en vergelijk daarna formaat, laadvermogen, aandrijving, aftermarket en onderhoud. Een goede 4x4 build blijft eerst gefocust.",
+};
+
+export function localized(text: string, locale: Locale) {
+  const key = text.trim().replace(/\s+/g, " ");
+  const dictionary = copy[locale];
+  if (!Object.hasOwn(dictionary, key)) return text;
+  return text.replace(/\S[\s\S]*\S|\S/, () => dictionary[key]);
+}
+
+function localizeGuide($: CheerioAPI, base: string, locale: Locale) {
+  const slug = base.match(/^\/journal\/([^/]+)$/)?.[1];
+  if (!slug || !Object.hasOwn(guides, slug)) return;
+  const paragraphs = $(".cms-blog-detail__content > p");
+  if (paragraphs.length !== 2 || paragraphs.last().text().trim() !== boilerplate[locale]) return;
+  const guide = guides[slug as keyof typeof guides];
+  paragraphs.last().text(guide[locale]);
+  if (paragraphs.first().text() === $(".cms-blog-detail__intro").text()) paragraphs.first().remove();
+  $(".cms-blog-detail__meta").each((_, node) => {
+    const meta = $(node);
+    meta.text(meta.text().replace(/\d+ min read$/, locale === "nl" ? "1 min leestijd" : "1 min read"));
+  });
+}
+
+// Match the original copy exactly so later CMS edits always take precedence.
+export function localizeMirrorCopy($: CheerioAPI, base: string, locale: Locale) {
+  localizeGuide($, base, locale);
+  const title = $("title").first();
+  const key = "title:" + title.text().trim();
+  title.text(Object.hasOwn(copy[locale], key) ? copy[locale][key] : localized(title.text(), locale));
+  $("body, body *").not("script, style, noscript, code, pre, svg, textarea").contents().each((_, node) => {
+    if (node.type === "text" && node.data.trim()) node.data = localized(node.data, locale);
+  });
+  for (const [selector, attr] of [["meta[name=description]", "content"], ["img[alt]", "alt"], ["[aria-label]", "aria-label"]]) {
+    $(selector).each((_, node) => {
+      const current = $(node).attr(attr);
+      if (current) $(node).attr(attr, localized(current, locale));
+    });
+  }
+  $("main .cms-managed-section__body").each((_, node) => {
+    const body = $(node);
+    if (body.prev().text().trim() === body.text().trim()) body.remove();
+  });
+}
