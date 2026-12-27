@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { finishMirrorSeo } from "@/lib/mirror-seo";
 import { bridgeSecret, hasCmsConnection, requestEntity } from "@/lib/base44-transport";
 import { readFile } from "node:fs/promises";
@@ -636,19 +637,26 @@ async function readPublishedBlogPosts(pathname: string) {
   if (!hasCmsConnection()) {
     return { records: [], status: "missing-key" } satisfies Base44ReadResult<BlogPost>;
   }
-  const filter: Record<string, unknown> = {
-    status: "published",
-    is_product: false,
-  };
-  const result = await readBase44EntityResult<BlogPost>("BlogPost", filter, {
-    limit: 1000,
-    sortBy: "-published_at",
-  });
-  return {
-    ...result,
-    records: await preparePublishedBlogPosts(result.records),
-  };
+  try {
+    return { status: "ok", records: await (bridgeSecret() ? cachedArticles() : loadArticles()) } satisfies Base44ReadResult<BlogPost>;
+  } catch {
+    return { status: "network-error", records: [] } satisfies Base44ReadResult<BlogPost>;
+  }
 }
+
+// Only cache successful public reads. A failing upstream must not turn into a cached empty list.
+async function loadArticles() {
+  for (const delay of [0, 400, 1400]) {
+    if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+    const result = await readBase44EntityResult<BlogPost>("BlogPost", {
+      status: "published", is_product: false,
+    }, { limit: 1000, sortBy: "-published_at" });
+    if (result.status === "ok") return preparePublishedBlogPosts(result.records);
+  }
+  throw new Error("Published articles unavailable");
+}
+
+const cachedArticles = unstable_cache(loadArticles, ["public-articles-v1"], { revalidate: 30 });
 
 function recordsForLocale<T extends { locale?: string | null }>(
   records: T[],
@@ -861,15 +869,20 @@ export async function GET(
     resolved.publicPathname,
     resolved.locale,
   );
-  const [base44Page, publishedBlogRead] = await Promise.all([
-    readBase44MirrorPage(
-      cmsContentPathname,
-      resolved.html,
-      resolved.locale,
-    ),
-    readPublishedBlogPosts(resolved.publicPathname),
-  ]);
+  const publishedBlogRead = await readPublishedBlogPosts(resolved.publicPathname);
   const publishedBlogPosts = publishedBlogRead.records;
+  const base = stripSupportedLocalePrefix(resolved.publicPathname);
+  const dynamicArticle = "dynamic" in resolved && /^\/(blog|journal)\/[^/]+$/.test(base);
+  if (dynamicArticle && publishedBlogRead.status === "network-error") {
+    return new Response("Temporarily unavailable", {
+      status: 503, headers: { "Retry-After": "30", "Cache-Control": "no-store" },
+    });
+  }
+  const hasArticle = dynamicArticle && publishedBlogPosts.some(post =>
+    "/" + blogSurfaceForPost(post) + "/" + post.slug === base &&
+    ((post.locale || "nl") === resolved.locale || movedDutchArticle(resolved.publicPathname, post.locale === "nl")));
+  const base44Page = hasArticle ? undefined
+    : await readBase44MirrorPage(cmsContentPathname, resolved.html, resolved.locale);
   const hasDynamicCmsContent = Boolean(
     base44Page?.cms.page ||
     base44Page?.cms.sections.length ||
@@ -902,7 +915,6 @@ export async function GET(
     resolved.publicPathname,
     resolved.locale,
   );
-  const base = stripSupportedLocalePrefix(resolved.publicPathname);
   const otherLocale = resolved.locale === "nl" ? "en" : "nl";
   const hasAlternate = "dynamic" in resolved &&
     publishedPostsForLocale(publishedBlogPosts, otherLocale).some((post) =>

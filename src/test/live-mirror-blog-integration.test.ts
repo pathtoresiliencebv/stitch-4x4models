@@ -38,6 +38,16 @@ function responseForUrl(url: string) {
 }
 
 describe("live mirror BlogPost integration", () => {
+  it("reports an upstream outage as temporary instead of a missing article", async () => {
+    const fetch = vi.fn(async () => new Response(null, { status: 502 }));
+    vi.stubGlobal("fetch", fetch);
+    const response = await GET(new Request("https://www.4x4models.com/nl/blog/new"), {
+      params: Promise.resolve({ path: ["nl", "blog", "new"] }),
+    });
+    expect(response.status).toBe(503);
+    expect(response.headers.get("retry-after")).toBe("30");
+    expect(fetch).toHaveBeenCalledTimes(3);
+  });
   beforeEach(() => {
     process.env.BASE44_API_KEY = "test-key";
     process.env.BASE44_MIRROR_ENABLED = "false";

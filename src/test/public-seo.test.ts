@@ -114,3 +114,8 @@ describe("Moved Dutch articles", () => {
     expect($(".language-switcher__link").attr("href")).toBe("/blog?lang=en");
   });
 });
+
+it("removes a duplicate CMS heading with the site name suffix", () => {
+  const page = shell.replace("<h1>Toyota</h1>", "<h1>Toyota · 4x4models</h1><h1>Toyota</h1>");
+  expect(load(finishMirrorSeo(page, "/blog/toyota", true))("h1")).toHaveLength(1);
+});

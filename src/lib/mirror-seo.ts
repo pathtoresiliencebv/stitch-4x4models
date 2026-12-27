@@ -154,7 +154,7 @@ export function finishMirrorSeo(html: string, path: string, translated: boolean)
   setLinks($, page, translated);
   const title = pageTitle($, base, locale);
   const headings = $("main h1");
-  if (headings.length === 2 && headings.first().text().trim() === headings.last().text().trim()) {
+  if (headings.length === 2 && headings.first().text().trim().replace(/ · 4x4models$/, "") === headings.last().text().trim()) {
     headings.last().remove();
   }
   const description = $('meta[name="description"]').first().attr("content") || "";

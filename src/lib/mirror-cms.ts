@@ -394,7 +394,7 @@ function applySection(
     if (!image.length && supportsStandaloneSectionImage(section.section_type)) {
       image = ($("<img>")
         .addClass("cms-managed-section__image")
-        .attr({ loading: "lazy", decoding: "async" })) as cheerio.Cheerio<Element>;
+        .attr({ loading: "lazy", decoding: "async", alt: "" })) as cheerio.Cheerio<Element>;
       target.append(image);
     }
     if (image.length) {
