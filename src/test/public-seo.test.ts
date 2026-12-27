@@ -212,6 +212,9 @@ it("combines static and CMS reading suggestions without claiming a missing CMS r
   const path = "/nl/journal/mercedes-g580-eq-range-kritiek";
   const article = applyPublishedBlogPosts(shell, [
     { ...post, slug: "electric-off-roaders", journal_category: "TECH" },
+    { ...post, slug: "elektrisch-off-road-de-toekomst-van-4x4" },
+    { ...post, slug: "elektrische-4x4-2025" },
+    { ...post, slug: "scout-traveler-productie-2027", journal_category: "TECH" },
   ], path, "nl");
   expect(article.detail).toBe(false);
   const $ = load(finishMirrorSeo(article.html, path, true));

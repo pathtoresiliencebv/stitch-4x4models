@@ -23,6 +23,8 @@ export function appendRelatedLinks($: CheerioAPI, locale: Locale, links: Map<str
   if (!links.size) return;
   const existing = $("main .related-pages ul").first();
   if (existing.length) {
+    // Reserve one slot for a catalogue destination when CMS stories fill the list.
+    if (existing.children().length === 4) existing.children().last().remove();
     appendItems($, existing, links);
     return;
   }
