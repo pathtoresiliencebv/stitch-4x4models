@@ -13,6 +13,7 @@ const shell = `<!doctype html>
     <header>
       <img src="/images/brand/logo.png" alt="4x4models">
       <nav><a href="/merken">Merken</a><a href="/blog">Blog</a></nav>
+      <nav id="mobile-nav"><a href="/merken">Merken</a><a href="/blog">Blog</a></nav>
     </header>
     <main>
       <section>
@@ -83,6 +84,7 @@ describe("mirror CMS structured rendering", () => {
           section: "navigation",
           key: "main_links",
           value_long: JSON.stringify([
+            { label: "4x4models", href: "/" },
             { label: "4x4 merken", href: "/merken" },
             { label: "Verhalen", href: "/blog" },
           ]),
@@ -108,7 +110,9 @@ describe("mirror CMS structured rendering", () => {
     expect(result.html).toContain('href="/merken/toyota/land-cruiser-300"');
     expect(result.html).toContain('src="/images/brands/hummer.jpg"');
     expect(result.html).toContain("--card-photo: url('/images/brands/hummer.jpg')");
-    expect(result.html).toContain(">4x4 merken</a>");
+    const header = cheerio.load(result.html)("header nav a");
+    expect(header.map((_index, a) => a.attribs.href).get()).toEqual(["/merken", "/blog", "/merken", "/blog"]);
+    expect(header.eq(2).text()).toBe("4x4 merken");
     expect(result.html).toContain('href="https://jasonmohabali.com"');
     expect(result.applied).toEqual({
       page: true,

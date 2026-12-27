@@ -622,12 +622,19 @@ function applyGlobalContent(
         label?: string;
         href?: string;
       }>;
-      const navAnchors = $("header nav a");
-      links.forEach((link, index) => {
-        const anchor = navAnchors.eq(index);
-        if (!anchor.length) return;
-        if (link.label) anchor.text(plainText(link.label));
-        if (link.href) anchor.attr("href", plainText(link.href));
+      // The CMS can include the home logo. Each menu has its own set of section links.
+      const isHome = (href?: string) => /^\/(?:nl\/?|en\/?)?$/.test(href ?? "");
+      $("header nav").each((_index, nav) => {
+        const anchors = $(nav).find("a");
+        const items = isHome(links[0]?.href) && !isHome(anchors.first().attr("href"))
+          ? links.slice(1)
+          : links;
+        items.forEach((link, index) => {
+          const anchor = anchors.eq(index);
+          if (!anchor.length) return;
+          if (link.label) anchor.text(plainText(link.label));
+          if (link.href) anchor.attr("href", plainText(link.href));
+        });
       });
       applied += 1;
     } catch {
