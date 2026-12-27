@@ -22,7 +22,7 @@ it("uses the private bridge for filtered reads and scoped writes", async () => {
   const pages = await base44List("WebsitePage", { q: { slug: "home" }, sort_by: "slug", limit: 1 });
   expect(pages.total).toBe(1);
   const [url, options] = vi.mocked(fetch).mock.calls[0];
-  expect(url).toBe("https://stimulating-growth-suite-ai.base44.app/api/functions/vercelCms");
+  expect(url).toBe("https://base44.app/api/apps/699871557dfcaafa02868052/functions/vercelCms");
   expect(new Headers(options?.headers).get("x-cms-secret")).toBe("test-bridge");
   expect(JSON.parse(String(options?.body))).toMatchObject({
     entity: "WebsitePage", method: "GET", limit: 1, filter: { slug: "home" }, sort: "slug",
@@ -74,7 +74,7 @@ it("only lets the configured cron call the publication function", async () => {
   const request = new Request(url, { headers: { authorization: "Bearer test-clock" } });
   expect((await GET(request)).status).toBe(204);
   const [target, init] = vi.mocked(fetch).mock.calls[0];
-  expect(target).toBe("https://stimulating-growth-suite-ai.base44.app/api/functions/publishScheduledPosts");
+  expect(target).toBe("https://base44.app/api/apps/699871557dfcaafa02868052/functions/publishScheduledPosts");
   expect(new Headers(init?.headers).get("x-cms-secret")).toBe("test-bridge");
   vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 403 }));
   expect((await GET(request)).status).toBe(502);

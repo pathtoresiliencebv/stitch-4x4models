@@ -657,7 +657,7 @@
 ```typescript
 // API Configuration
 const API_CONFIG = {
-  baseUrl: 'https://stimulating-growth-suite-ai.base44.app/api',
+  baseUrl: 'https://base44.app/api/apps/699871557dfcaafa02868052',
   appId: '699871557dfcaafa02868052',
   apiKey: process.env.BASE44_API_KEY,
 };

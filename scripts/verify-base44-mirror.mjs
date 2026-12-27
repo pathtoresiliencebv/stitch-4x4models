@@ -6,7 +6,7 @@ const manifestPath = path.join(root, "src/data/live-mirror/manifest.json");
 const apiUrl =
   process.env.BASE44_API_URL ||
   process.env.NEXT_PUBLIC_BASE44_API_URL ||
-  "https://stimulating-growth-suite-ai.base44.app/api";
+  "https://base44.app/api/apps/699871557dfcaafa02868052";
 const apiKey = process.env.BASE44_API_KEY;
 const webshopId = process.env.NEXT_PUBLIC_WEBSHOP_ID || "";
 

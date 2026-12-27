@@ -333,7 +333,7 @@ export default async function AdminDashboardPage() {
   if (!session) redirect("/api/auth/login?returnTo=/admin");
   if (session.user.role !== "admin") notFound();
 
-  const crm = "https://stimulating-growth-suite-ai.base44.app";
+  const crm = "https://4x4models.base44.app";
   const shopQuery = process.env.NEXT_PUBLIC_WEBSHOP_ID
     ? `?id=${encodeURIComponent(process.env.NEXT_PUBLIC_WEBSHOP_ID)}`
     : "";

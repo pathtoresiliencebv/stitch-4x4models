@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "stimulating-growth-suite-ai.base44.app",
+        hostname: "4x4models.base44.app",
       },
       {
         protocol: "https",

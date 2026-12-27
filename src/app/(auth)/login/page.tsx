@@ -59,7 +59,7 @@ export default async function LoginPage({
                 <input className="min-w-0 border border-ink-soft p-3" type="password" name="password" autoComplete="current-password" required />
               </label>
               <button type="submit" className="bg-ink px-5 py-4 font-bold text-white hover:bg-[#855311]">Inloggen</button>
-              <a className="py-3 underline" href="https://stimulating-growth-suite-ai.base44.app/login">
+              <a className="py-3 underline" href="https://4x4models.base44.app/login">
                 Wachtwoord vergeten? Open Base44
               </a>
             </form>

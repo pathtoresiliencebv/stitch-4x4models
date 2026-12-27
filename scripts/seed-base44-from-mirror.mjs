@@ -10,7 +10,7 @@ const publicImagesDir = path.join(root, "public/images");
 const apiUrl =
   process.env.BASE44_API_URL ||
   process.env.NEXT_PUBLIC_BASE44_API_URL ||
-  "https://stimulating-growth-suite-ai.base44.app/api";
+  "https://base44.app/api/apps/699871557dfcaafa02868052";
 const apiKey = process.env.BASE44_API_KEY;
 let activeWebshopId = process.env.NEXT_PUBLIC_WEBSHOP_ID || "";
 const write = process.argv.includes("--write");
