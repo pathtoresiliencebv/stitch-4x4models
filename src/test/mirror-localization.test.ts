@@ -30,3 +30,10 @@ it("keeps the article but removes repeated labels and consecutive identical para
   localizeMirrorCopy($, "/merken/toyota/hilux", "en");
   expect($("main p").toArray().map(node => $(node).text())).toEqual(["Overview", "Original text"]);
 });
+
+it("keeps English metadata during a CMS outage when only the Dutch shell is available", () => {
+  const page = '<title>International Scout II — International Harvester / Scout Motors · 4x4models</title><meta name="description" content="International Scout II van International Harvester / Scout Motors. Specificaties, off-road-materiaal en productiehistorie."><main><h1>International Scout II</h1></main>';
+  const en = load(finishMirrorSeo(page, "/merken/scout/scout-ii", true));
+  expect(en("title").text()).toContain("specs and history");
+  expect(en('meta[name=description]').attr("content")).toContain("Specifications");
+});

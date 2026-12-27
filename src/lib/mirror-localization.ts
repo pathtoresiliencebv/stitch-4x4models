@@ -40,7 +40,12 @@ export function localizeMirrorCopy($: CheerioAPI, base: string, locale: Locale) 
   $("body, body *").not("script, style, noscript, code, pre, svg, textarea").contents().each((_, node) => {
     if (node.type === "text" && node.data.trim()) node.data = localized(node.data, locale);
   });
-  for (const [selector, attr] of [["meta[name=description]", "content"], ["img[alt]", "alt"], ["[aria-label]", "aria-label"]]) {
+  const description = $("meta[name=description]").first();
+  const content = description.attr("content") || "";
+  const descriptionKey = "description:" + content.trim();
+  description.attr("content", Object.hasOwn(copy[locale], descriptionKey)
+    ? copy[locale][descriptionKey] : localized(content, locale));
+  for (const [selector, attr] of [["img[alt]", "alt"], ["[aria-label]", "aria-label"]]) {
     $(selector).each((_, node) => {
       const current = $(node).attr(attr);
       if (current) $(node).attr(attr, localized(current, locale));
