@@ -42,7 +42,7 @@ function sizeImages($: CheerioAPI) {
 
 const titles = {
   "/": ["4x4-modellen, merken en terreinwagentechniek | 4x4models", "4x4 models, brands and off-road technology | 4x4models"],
-  "/forum": ["4x4-forum over techniek, projecten en evenementen | 4x4models", "4x4 forum and owner experiences · 4x4models"],
+  "/forum": ["4x4-forum over techniek en evenementen | 4x4models", "4x4 forum and owner experiences · 4x4models"],
   "/shop": ["4x4-shop voor schaalmodellen en uitrusting | 4x4models", "4x4 scale models and off-road gear | 4x4models"],
   "/merken": ["4x4-merken en hun terreinwagens | 4x4models", "4x4 brands and their off-road vehicles | 4x4models"],
   "/blog": ["4x4-blog met koopadvies en technische uitleg | 4x4models", "4x4 buying guides and technical articles | 4x4models"],

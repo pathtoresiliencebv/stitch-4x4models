@@ -10,8 +10,8 @@ const titles = new Map([
   ["/journal", ["Journal · 4x4models", "4x4-nieuws en analyses van nieuwe modellen | 4x4models"]],
   ["/leren", ["Kenniscentrum · 4x4models", "4x4, AWD en 4WD uitgelegd | 4x4models"]],
   ["/merken/hummer", ["Hummer · 4x4models", "Hummer-modellen van H1 tot Hummer EV | 4x4models"]],
-  [classics, ["De 10 beste 4x4-modellen aller tijden · 4x4models", "De 10 beste 4x4’s aller tijden, van Willys tot Jimny | 4x4models"]],
-  [family, ["4x4 met 7 zitplaatsen: de beste gezins-4x4-modellen · 4x4models", "4x4 met 7 zitplaatsen vergelijken op ruimte en gebruik | 4x4models"]],
+  [classics, ["De 10 beste 4x4-modellen aller tijden · 4x4models", "De 10 beste 4x4’s ooit, van Willys tot Jimny | 4x4models"]],
+  [family, ["4x4 met 7 zitplaatsen: de beste gezins-4x4-modellen · 4x4models", "4x4 met 7 zitplaatsen: welke past bij je gezin? | 4x4models"]],
 ]);
 
 const descriptions = new Map([

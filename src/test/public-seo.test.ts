@@ -179,3 +179,10 @@ it("reports local model revisions without overwriting more recent CMS dates", ()
     clock.mockRestore();
   }
 });
+
+it("keeps the family guide search title and social cards in sync", () => {
+  const page = shell.replace("<title>Test</title>", "<title>4x4 met 7 zitplaatsen: de beste gezins-4x4-modellen · 4x4models</title>");
+  const $ = load(finishMirrorSeo(page, "/nl/blog/4x4-met-7-zitplaatsen-gezins-4x4", true));
+  expect($("title").text()).toContain("welke past bij je gezin?");
+  expect($('meta[property="og:title"]').attr("content")).toBe($("title").text());
+});
