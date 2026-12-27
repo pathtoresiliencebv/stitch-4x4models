@@ -15,6 +15,9 @@ it.each(["nl", "en"])("keeps product photos and filters shop categories in %s", 
   expect(images.join()).not.toContain("homepage");
   expect($(".shop-product img")).toHaveLength(14);
   expect($(".shop-product .bg-ink")).toHaveLength(0);
+  expect($(".page-actions a").attr("href")).toBe("#producten");
+  expect($(".shop-category .card-action")).toHaveLength(4);
+  expect($(".shop-product span.mt-auto").first().text()).toBe(locale === "nl" ? "Bekijk product →" : "View product →");
   const links = new Set<string>();
   for (const [category, count] of Object.entries({
     modelautos: 4, "off-road-gear": 4, "boeken-media": 3, "kleding-merch": 3,

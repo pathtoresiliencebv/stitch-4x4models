@@ -1,3 +1,4 @@
+import { addPageActions } from "./mirror-actions";
 import { filterForum } from "./mirror-forum";
 import { localizeEnglishControls } from "./mirror-english-controls";
 import { prepareShop } from "./mirror-shop";
@@ -197,6 +198,7 @@ export function finishMirrorSeo(html: string, path: string, translated: boolean,
   if (locale === "en") localizeEnglishControls($, base);
   if (locale === "nl") applyDutchGuides($, base);
   appendRelatedPages($, base, locale);
+  addPageActions($, base, locale);
   const title = pageTitle($, base, locale);
   const headings = $("main h1");
   if (headings.length === 2 && headings.first().text().trim().replace(/ · 4x4models$/, "") === headings.last().text().trim()) {

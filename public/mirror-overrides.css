@@ -784,7 +784,7 @@ main a.group.no-underline:where(:has(> div)) {
   }
 
   .mirror-premium main :is(.forum-card, .shop-category)[href*="?categorie="]::before {
-    grid-row: 1 / 4;
+    grid-row: 1 / 6;
     margin: 0;
     aspect-ratio: auto;
   }
@@ -2630,5 +2630,84 @@ main a.group.no-underline:where(:has(> div)) {
   .mirror-premium main .shop-product > div:first-child > span:last-of-type {
     letter-spacing: 0.02em !important;
     text-transform: none;
+  }
+}
+
+.mirror-premium main .page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.mirror-premium main .page-actions > a,
+.mirror-premium main a .card-action,
+.mirror-premium main a.shop-product > div:last-child > span.mt-auto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  scroll-margin-block: 6rem;
+  gap: 0.5rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 4px;
+  background: #211d18;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: normal !important;
+  text-decoration: none;
+}
+
+.mirror-premium main .page-actions > a:first-child {
+  background: #f2b563;
+  color: #211d18;
+}
+
+.mirror-premium main .page-actions > a::after,
+.mirror-premium main a .card-action::after {
+  content: "→";
+}
+
+.mirror-premium main a > .card-action {
+  margin-top: 1rem;
+  padding-inline: 0.75rem;
+}
+
+.mirror-premium main a:is(:hover, :focus-visible) .card-action,
+.mirror-premium main a.shop-product:is(:hover, :focus-visible) > div:last-child > span.mt-auto,
+.mirror-premium main .page-actions > a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.mirror-premium main :is(.page-actions a, a:has(.card-action)):focus-visible {
+  outline: 3px solid #171513;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+
+.mirror-premium main :is(#threads, #producten) {
+  scroll-margin-top: 6rem;
+}
+
+@media (max-width: 639px) {
+  .mirror-premium main :is(.forum-card, .shop-category)[href*="?categorie="] > .card-action {
+    grid-column: 2;
+    justify-self: start;
+    margin: 0 0.75rem 0.75rem 0;
+  }
+  .mirror-premium main .page-actions > a {
+    flex: 1 1 auto;
+  }
+  .mirror-premium main a.group.border-t > .card-action {
+    background: transparent;
+    color: #77420e;
+    padding-inline: 0;
+    text-decoration: underline;
+    margin-top: 0;
   }
 }
