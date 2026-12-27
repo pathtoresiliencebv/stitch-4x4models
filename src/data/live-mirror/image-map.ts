@@ -116,31 +116,31 @@ const americaImages: Record<string, string> = {
 };
 
 const forumImages: Record<string, string> = {
-  "beste-budget-lift-voor-jimny": "/images/brands/suzuki.jpg",
-  "bronco-sport-vs-bronco-eeuwige-discussie": "/images/brands/ford.jpg",
+  "beste-budget-lift-voor-jimny": "/images/editorial/jimny.jpg",
+  "bronco-sport-vs-bronco-eeuwige-discussie": "/images/editorial/bronco-badlands.jpg",
   "budget-build-jimny-33-cooper": "/images/brands/suzuki.jpg",
-  "clubmeetup-nl-2026-zomer-locatie": "/images/collections/beste-4x4-voor-overlanding.jpg",
-  "defender-110-naar-130-conversie": "/images/brands/land-rover.jpg",
+  "clubmeetup-nl-2026-zomer-locatie": "/images/editorial/rooftop-tent-vs-ground-tent.jpg",
+  "defender-110-naar-130-conversie": "/images/editorial/defender.jpg",
   "dieselfilter-ontluchten-water-tank": "/images/brands/nissan.jpg",
   "hoeveel-km-gaat-lc70-motor-mee": "/images/brands/toyota.jpg",
-  "iedereen-zegt-at-banden-maar": "/images/brands/land-rover.jpg",
-  "is-de-defender-octa-echt-off-road": "/images/brands/land-rover.jpg",
+  "iedereen-zegt-at-banden-maar": "/images/editorial/tire-size-without-ruining-the-build.jpg",
+  "is-de-defender-octa-echt-off-road": "/images/editorial/defender-octa.jpg",
   "lada-niva-vs-nieuwe-defender-wie-wint": "/images/brands/land-rover.jpg",
-  "mijn-1998-land-cruiser-hzj75-build": "/images/brands/toyota.jpg",
-  "mijn-4h-schakelt-pas-na-3-seconden": "/images/blog/differentieelslot-open-limited-slip-locking.jpg",
+  "mijn-1998-land-cruiser-hzj75-build": "/images/editorial/land-cruiser-70.jpg",
+  "mijn-4h-schakelt-pas-na-3-seconden": "/images/explainers/4x4-systemen-uitgelegd.jpg",
   "differentieelslot-vs-lsd-wanneer-wat": "/images/blog/differentieelslot-open-limited-slip-locking.jpg",
-  "overlanding-morocco-2026-groep": "/images/collections/beste-4x4-voor-overlanding.jpg",
-  "offroad-weekend-ardennen-oktober-tips": "/images/collections/beste-4x4-sneeuw-ijs.jpg",
-  "project-roxor-diesel-swap-35": "/images/brands/mahindra.jpg",
-  "trophy-4x4-belgie-2026": "/images/collections/beste-4x4-voor-overlanding.jpg",
-  "waarom-na-3-toyotas-toch-jeep": "/images/brands/jeep.jpg",
+  "overlanding-morocco-2026-groep": "/images/collections/beste-4x4-woestijn.jpg",
+  "offroad-weekend-ardennen-oktober-tips": "/images/blog/beste-4x4-voor-overlanding-europa.jpg",
+  "project-roxor-diesel-swap-35": "/images/editorial/roxor.jpg",
+  "trophy-4x4-belgie-2026": "/images/blog/approach-angle-departure-angle-wading-depth.jpg",
+  "waarom-na-3-toyotas-toch-jeep": "/images/editorial/wrangler.jpg",
 };
 
 const forumCategoryImages: Record<string, string> = {
-  algemeen: "/images/brands/jeep.jpg",
+  algemeen: "/images/blog/geschiedenis-jeep-wrangler.jpg",
   evenementen: "/images/collections/beste-4x4-voor-overlanding.jpg",
-  "mods-en-builds": "/images/brands/toyota.jpg",
-  techniek: "/images/blog/differentieelslot-open-limited-slip-locking.jpg",
+  "mods-en-builds": "/images/editorial/first-5-upgrades.jpg",
+  techniek: "/images/blog/hoe-een-4x4-werkt-techniek-uitgelegd.jpg",
 };
 
 function cleanInternalPath(href?: string) {

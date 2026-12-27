@@ -1,5 +1,5 @@
 import type { CheerioAPI } from "cheerio";
-import { knownMirrorImagePaths } from "@/data/live-mirror/image-map";
+import { knownMirrorImagePaths, mirrorImageForPath } from "@/data/live-mirror/image-map";
 import { editorialSize } from "./editorial-photos";
 
 const localPhotos = new Set(knownMirrorImagePaths);
@@ -7,8 +7,9 @@ const logo = "/images/brand/logo.png";
 
 function widthFor(path: string) {
   if (path === logo) return 480;
+  if (path.startsWith("/images/editorial/")) return Number(editorialSize(path)?.width) || 0;
   if (localPhotos.has(path) && path.endsWith(".jpg")) return 1600;
-  return path.endsWith(".jpg") ? Number(editorialSize(path)?.width) : 0;
+  return 0;
 }
 
 function asset(path: string, width: number) {
@@ -24,8 +25,26 @@ function candidates(path: string, width: number) {
   return sources.join(", ");
 }
 
+function prepareForumCards($: CheerioAPI) {
+  $("main a.group[href]").each((_, node) => {
+    const card = $(node);
+    const href = card.attr("href")!;
+    if (!/^\/(?:nl\/|en\/)?forum(?:\/[^/]+|\?categorie=.+)$/.test(href)) return;
+    if (!card.children("h3").length) return;
+    card.removeClass("group").addClass("forum-card");
+    const current = card.attr("data-cms-image");
+    if (current && !/^\/images\/(hero\/homepage|brands\/[\w-]+|collections\/beste-4x4-(sneeuw-ijs|voor-overlanding))\.jpg$/.test(current)) return;
+    const photo = mirrorImageForPath(href);
+    card.attr("data-cms-image", photo);
+    for (const key of ["--forum-photo", "--forum-category-photo", "--card-photo"]) {
+      card.css(key, "url('" + photo + "')");
+    }
+  });
+}
+
 // Keep original URLs for crawlers, social previews and browsers without srcset.
 export function applyResponsiveImages($: CheerioAPI, base: string) {
+  prepareForumCards($);
   const first = $("main img").first()[0];
   const sizesByPath = new Map<string, string>();
   $("img[src]").each((_index, node) => {

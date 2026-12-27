@@ -704,187 +704,109 @@ main a.group.no-underline:where(:has(> div)) {
 .mirror-premium main a[href="/journal/scout-traveler-productie-2027"] { --card-photo: url("/images/responsive/480/journal/scout-traveler-productie-2027.jpg.webp"); }
 .mirror-premium main a[href="/journal/toyota-land-cruiser-250-europa-2026-trims"] { --card-photo: url("/images/responsive/480/journal/toyota-land-cruiser-250-europa-2026-trims.jpg.webp"); }
 
-.mirror-premium main a[href^="/forum/"] {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-end !important;
-  min-height: clamp(260px, 24vw, 360px) !important;
-  padding: clamp(22px, 2.3vw, 32px) !important;
-  background: #15110d !important;
+.mirror-premium main section:has(.forum-card) {
+  padding-top: clamp(1.5rem, 3vw, 3rem) !important;
+  padding-bottom: 1.5rem;
 }
 
-.mirror-premium main a[href^="/forum/"]::before,
-.mirror-premium main a[href^="/forum?categorie="]::before {
+.mirror-premium main section:has(.forum-card) > .items-baseline {
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.mirror-premium main .forum-card {
+  --inset: clamp(1rem, 1.6vw, 1.375rem);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 var(--inset) var(--inset);
+  border: 1px solid var(--mirror-rule);
+  border-radius: 6px;
+  background: white;
+  color: var(--mirror-graphite);
+}
+
+.mirror-premium main .forum-card::before {
   content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: var(--forum-photo, var(--forum-category-photo, url("/images/responsive/480/hero/homepage.jpg.webp")));
-  background-size: cover;
-  background-position: center;
-  opacity: 0.72;
-  transform: scale(1.01);
-  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease;
+  flex: none;
+  aspect-ratio: 16 / 9;
+  margin: 0 calc(-1 * var(--inset)) var(--inset);
+  background: var(--mirror-ivory-deep) var(--forum-photo) center / cover no-repeat;
 }
 
-.mirror-premium main a[href^="/forum/"]::after,
-.mirror-premium main a[href^="/forum?categorie="]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(13, 11, 9, 0.05), rgba(13, 11, 9, 0.55) 48%, rgba(8, 7, 6, 0.94)),
-    radial-gradient(circle at 72% 16%, rgba(198, 145, 77, 0.15), transparent 18rem);
+.mirror-premium main .forum-card > div,
+.mirror-premium main .forum-card > div > div {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: #62594f;
 }
 
-.mirror-premium main a[href^="/forum/"]:hover::before,
-.mirror-premium main a[href^="/forum?categorie="]:hover::before {
-  opacity: 0.88;
-  transform: scale(1.055);
+.mirror-premium main .forum-card :is(span, time, li) {
+  letter-spacing: 0.06em !important;
+  color: #62594f;
 }
 
-.mirror-premium main a[class~="group"][class~="no-underline"][href^="/forum/"] > *,
-.mirror-premium main a[class~="group"][class~="no-underline"][href^="/forum?categorie="] > * {
-  position: relative !important;
-  inset: auto !important;
-  z-index: 2 !important;
+.mirror-premium main .forum-card h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--mirror-graphite);
+  overflow-wrap: anywhere;
 }
 
-.mirror-premium main a[class~="group"][class~="no-underline"][href^="/forum/"] > div:first-child,
-.mirror-premium main a[class~="group"][class~="no-underline"][href^="/forum?categorie="] > div:first-child {
-  position: relative !important;
-  inset: auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-end !important;
-  width: auto !important;
-  height: auto !important;
-  min-height: 0 !important;
-  margin-top: auto !important;
-  margin-bottom: 14px !important;
-  overflow: visible !important;
-  background: transparent !important;
+.mirror-premium main .forum-card > p {
+  color: #514a43;
 }
 
-.mirror-premium main a[class~="group"][class~="no-underline"][href^="/forum/"] > div:not(:first-child),
-.mirror-premium main a[class~="group"][class~="no-underline"][href^="/forum?categorie="] > div:not(:first-child) {
-  position: relative !important;
-  inset: auto !important;
-  z-index: 2 !important;
-  padding: 0 !important;
-  background: transparent !important;
+.mirror-premium main .forum-card:focus-visible {
+  outline: 3px solid #854b11;
+  outline-offset: 3px;
 }
 
-.mirror-premium main a[href^="/forum/"] h3 {
-  display: block !important;
-  color: #ffffff !important;
-  font-size: clamp(18px, 1.35vw, 23px) !important;
-  line-height: 1.06 !important;
-  max-width: 20ch;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.68);
+.mirror-premium main .forum-card:is(:hover, :focus-visible) h3 {
+  color: #854b11;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
-.mirror-premium main a[href^="/forum/"] p {
-  display: none !important;
-}
+@media (max-width: 639px) {
+  .mirror-premium main .grid:has(.forum-card[href*="?categorie="]) {
+    row-gap: 0.75rem;
+  }
 
-.mirror-premium main a[href^="/forum/"] p,
-.mirror-premium main a[href^="/forum/"] span {
-  color: rgba(251, 250, 246, 0.76) !important;
-}
+  .mirror-premium main .forum-card[href*="?categorie="] {
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr);
+    column-gap: 0.875rem;
+    padding: 0;
+  }
 
-.mirror-premium main a[href^="/forum/"] strong {
-  color: #ffffff !important;
-}
+  .mirror-premium main .forum-card[href*="?categorie="]::before {
+    grid-row: 1 / 4;
+    margin: 0;
+    aspect-ratio: auto;
+  }
 
-.mirror-premium main a[href="/forum/mijn-1998-land-cruiser-hzj75-build"],
-.mirror-premium main a[href="/forum/hoeveel-km-gaat-lc70-motor-mee"],
-.mirror-premium main a[href="/forum/defender-110-naar-130-conversie"] {
-  --forum-photo: url("/images/responsive/480/brands/toyota.jpg.webp");
-}
+  .mirror-premium main .forum-card[href*="?categorie="] > * {
+    margin: 0;
+    padding-right: 0.75rem;
+  }
 
-.mirror-premium main a[href="/forum/beste-budget-lift-voor-jimny"],
-.mirror-premium main a[href="/forum/budget-build-jimny-33-cooper"] {
-  --forum-photo: url("/images/responsive/480/brands/suzuki.jpg.webp");
-}
+  .mirror-premium main .forum-card[href*="?categorie="] > div {
+    padding-top: 0.75rem;
+  }
 
-.mirror-premium main a[href="/forum/lada-niva-vs-nieuwe-defender-wie-wint"],
-.mirror-premium main a[href="/forum/is-de-defender-octa-echt-off-road"] {
-  --forum-photo: url("/images/responsive/480/brands/land-rover.jpg.webp");
-}
+  .mirror-premium main .forum-card[href*="?categorie="] > h3 {
+    font-size: 1.0625rem;
+    margin-block: 0.25rem;
+  }
 
-.mirror-premium main a[href="/forum/mijn-4h-schakelt-pas-na-3-seconden"],
-.mirror-premium main a[href="/forum/differentieelslot-vs-lsd-wanneer-wat"] {
-  --forum-photo: url("/images/responsive/480/blog/differentieelslot-open-limited-slip-locking.jpg.webp");
-}
-
-.mirror-premium main a[href^="/forum?categorie="] {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-end !important;
-  min-height: clamp(250px, 24vw, 350px) !important;
-  padding: clamp(22px, 2.4vw, 32px) !important;
-  background: #15110d !important;
-  border: 1px solid rgba(198, 145, 77, 0.16) !important;
-}
-
-.mirror-premium main a[href^="/forum?categorie="] > * {
-  position: relative !important;
-  inset: auto !important;
-  z-index: 2 !important;
-}
-
-.mirror-premium main a[href^="/forum?categorie="] > div:first-child {
-  position: relative !important;
-  inset: auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-end !important;
-  width: auto !important;
-  height: auto !important;
-  min-height: 0 !important;
-  margin-top: auto !important;
-  margin-bottom: 14px !important;
-  overflow: visible !important;
-  background: transparent !important;
-}
-
-.mirror-premium main a[href^="/forum?categorie="] > div:first-child::before,
-.mirror-premium main a[href^="/forum?categorie="] > div:first-child > div[aria-hidden="true"] {
-  display: none !important;
-}
-
-.mirror-premium main a[href^="/forum?categorie="] h2,
-.mirror-premium main a[href^="/forum?categorie="] h3 {
-  display: block !important;
-  color: #ffffff !important;
-  font-size: clamp(22px, 1.9vw, 30px) !important;
-  line-height: 1.05 !important;
-  max-width: 16ch;
-  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.72);
-}
-
-.mirror-premium main a[href^="/forum?categorie="] p,
-.mirror-premium main a[href^="/forum?categorie="] span {
-  color: rgba(251, 250, 246, 0.78) !important;
-}
-
-.mirror-premium main a[href="/forum?categorie=algemeen#threads"] {
-  --forum-category-photo: url("/images/responsive/480/hero/homepage.jpg.webp");
-}
-
-.mirror-premium main a[href="/forum?categorie=techniek#threads"] {
-  --forum-category-photo: url("/images/responsive/480/blog/differentieelslot-open-limited-slip-locking.jpg.webp");
-}
-
-.mirror-premium main a[href="/forum?categorie=mods-en-builds#threads"] {
-  --forum-category-photo: url("/images/responsive/480/brands/toyota.jpg.webp");
-}
-
-.mirror-premium main a[href="/forum?categorie=evenementen#threads"] {
-  --forum-category-photo: url("/images/responsive/480/collections/beste-4x4-voor-overlanding.jpg.webp");
+  .mirror-premium main .forum-card[href*="?categorie="] > p {
+    margin-bottom: 0.75rem;
+    -webkit-line-clamp: 2;
+  }
 }
 
 .mirror-premium main a[class~="inline-flex"][href^="/journal/"] {
