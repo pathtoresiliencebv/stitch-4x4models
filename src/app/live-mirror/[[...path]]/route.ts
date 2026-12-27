@@ -287,18 +287,23 @@ function mobileNavHtml(pathname: string) {
     .map(([label, href]) => {
       const localizedHref = localizedPath(href, locale);
       const isCurrent = currentPath === href || currentPath.startsWith(`${href}/`);
-      const currentAttr = isCurrent ? ' aria-current="page"' : "";
+      const currentAttr = isCurrent ? ` aria-current="${currentPath === href ? "page" : "location"}"` : "";
       const currentClass = isCurrent ? " is-active" : "";
       return `<a class="mirror-mobile-nav__link${currentClass}" href="${localizedHref}"${currentAttr}>${label}</a>`;
     })
     .join("");
 
-  return `<nav class="mirror-mobile-nav" aria-label="${locale === "nl" ? "Mobiele navigatie" : "Mobile navigation"}"><div class="mirror-mobile-nav__inner">${links}</div></nav>`;
+  return `<nav id="mobile-nav" popover="auto" class="mirror-mobile-nav" aria-label="${locale === "nl" ? "Mobiele navigatie" : "Mobile navigation"}"><div class="mirror-mobile-nav__inner">${links}</div></nav>`;
 }
 
 function injectMobileNav(html: string, pathname: string) {
   if (html.includes("mirror-mobile-nav")) return html;
-  return html.replace("</header>", `</header>${mobileNavHtml(pathname)}`);
+  // Native popovers expose expanded state and handle Escape and outside taps.
+  return html.replace(
+    /<button\b[^>]*aria-controls="mobile-nav"[^>]*>[\s\S]*?<\/button>/,
+    (button) => button.replace(/ aria-expanded="[^"]*"/, "")
+      .replace(/ aria-label="[^"]*"/, ' aria-label="Menu" popovertarget="mobile-nav"') + mobileNavHtml(pathname),
+  );
 }
 
 function rewriteHtmlLang(html: string, locale: Locale) {

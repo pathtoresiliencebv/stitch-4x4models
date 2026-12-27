@@ -38,6 +38,18 @@ function responseForUrl(url: string) {
 }
 
 describe("live mirror BlogPost integration", () => {
+  it.each(["/nl/merken", "/merken"])("offers mobile navigation on %s and its subpages", async (section) => {
+    const path = section + "/isuzu/mu-x";
+    const response = await GET(new Request("https://www.4x4models.com" + path), {
+      params: Promise.resolve({ path: path.slice(1).split("/") }),
+    });
+    const $ = cheerio.load(await response.text());
+    expect($('button[popovertarget="mobile-nav"]')).toHaveLength(1);
+    expect($('#mobile-nav[popover="auto"] a')).toHaveLength(9);
+    expect($('#mobile-nav a[aria-current="location"]').attr("href")).toBe(section);
+    expect($("title").text()).toContain(section.startsWith("/nl") ? "2e generatie" : "2nd generation");
+  });
+
   it("reports an upstream outage as temporary instead of a missing article", async () => {
     const fetch = vi.fn(async () => new Response(null, { status: 502 }));
     vi.stubGlobal("fetch", fetch);
