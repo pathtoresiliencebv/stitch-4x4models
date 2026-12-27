@@ -20,6 +20,24 @@
         ],
         "createdAt": "2026-12-26T23:39:04.255Z",
         "reason": "Codex review: the left rule marks an editorial blockquote in article text."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/data/live-mirror/pages/merken__isuzu.html"
+        ],
+        "createdAt": "2026-12-27T11:51:31.944Z",
+        "reason": "Codex review: Chrome live H1/H2/body at 320px are 36/24/17px and at 1440px are 72/30/17px. External styles supply the hierarchy."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/data/live-mirror/pages/merken__isuzu__mu-x.html"
+        ],
+        "createdAt": "2026-12-27T11:51:31.949Z",
+        "reason": "Codex review: Chrome live H1/H2/body at 320px are 28/24/17px and at 1440px are 51.84/30/17px. External styles supply the hierarchy."
       }
     ]
   }
