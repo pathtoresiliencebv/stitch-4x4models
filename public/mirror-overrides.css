@@ -476,6 +476,10 @@ main a[class~="group"][class~="no-underline"] {
   filter: saturate(1.09) contrast(1.07) brightness(1.01) !important;
 }
 
+.mirror-premium:lang(en) {
+  --card-action: "View details \2192";
+}
+
 .mirror-premium main a[class~="group"][class~="no-underline"]::after {
   position: absolute;
   left: clamp(18px, 2vw, 26px);
@@ -486,8 +490,8 @@ main a[class~="group"][class~="no-underline"] {
   padding: 0 15px !important;
   border-radius: 2px !important;
   border-color: rgba(169, 111, 45, 0.42) !important;
-  background: rgba(169, 111, 45, 0.065) !important;
-  color: var(--mirror-accent) !important;
+  background: var(--mirror-graphite) !important;
+  color: var(--mirror-ivory) !important;
   font-size: 11px !important;
   font-weight: 800 !important;
   letter-spacing: 0.14em !important;
@@ -986,7 +990,7 @@ main a[class~="group"][class~="no-underline"] {
 }
 
 .mirror-premium main a[class~="group"][class~="no-underline"]:not([href^="/forum/"]):not([href^="/forum?categorie="])::after {
-  content: "Bekijk details \2192";
+  content: var(--card-action, "Bekijk details \2192");
   align-self: flex-start;
   margin-top: 18px;
   min-height: 44px;
@@ -2518,4 +2522,35 @@ main a[class~="group"][class~="no-underline"] {
 .mirror-premium main .model-index a:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 3px;
+}
+
+.mirror-premium main .flex.items-baseline:has(> h2 + .cms-managed-section__body) {
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
+.mirror-premium main .flex.items-baseline > h2 + .cms-managed-section__body {
+  order: 1;
+  flex-basis: 100%;
+  max-width: none;
+  padding-inline-end: max(0px, 100% - 68ch);
+  margin: 0;
+}
+
+.mirror-premium main .flex.items-baseline > h2 + .cms-managed-section__body + a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #854b11 !important;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.mirror-premium main section:has(.prose-article):has(+ section .items-baseline > h2) {
+  padding-bottom: 0;
+}
+
+.mirror-premium main section:has(.prose-article) + section:has(.items-baseline > h2) {
+  padding-top: clamp(1.5rem, 4vw, 3rem) !important;
 }
