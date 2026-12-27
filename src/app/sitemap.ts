@@ -24,7 +24,7 @@ const completeSitemap = unstable_cache(async (webshop: string) => {
     published<BlogPost>("BlogPost", webshop),
   ]);
   return buildPublicSitemap(pages, posts);
-}, ["public-sitemap-v1"], { revalidate: 60 });
+}, ["public-sitemap-v2"], { revalidate: 60 });
 
 export default async function sitemap() {
   if (!hasCmsConnection()) return buildPublicSitemap([], []);

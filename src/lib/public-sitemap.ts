@@ -1,3 +1,4 @@
+import guides from "@/data/live-mirror/journal-guides.json";
 import type { MetadataRoute } from "next";
 import manifest from "@/data/live-mirror/manifest.json";
 import { imageWithFallback } from "./cms-images";
@@ -30,7 +31,8 @@ function lastModified(path: string, base: string, cmsDate?: string) {
   const updated = Date.parse(cmsDate || "");
   const cmsTime = Number.isFinite(updated) && updated <= Date.now() ? updated : 0;
   const model = /^\/merken\/[^/]+\/(?!systemen$)[^/]+$/.test(base);
-  const localTime = guideRevision.has(path) || (model && routes.has(base)) ? Date.UTC(2026, 11, 27) : 0;
+  const journal = base.startsWith("/journal/") && Object.hasOwn(guides, base.slice("/journal/".length));
+  const localTime = journal || guideRevision.has(path) || (model && routes.has(base)) ? Date.UTC(2026, 11, 27) : 0;
   const latest = Math.max(cmsTime, localTime <= Date.now() ? localTime : 0);
   return latest ? new Date(latest) : undefined;
 }

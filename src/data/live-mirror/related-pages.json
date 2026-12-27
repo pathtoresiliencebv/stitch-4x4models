@@ -1,0 +1,330 @@
+[
+  {
+    "/merken/suzuki/jimny": "Jimny (JB64 / JB74)",
+    "/merken/suzuki/samurai-sj": "Samurai / SJ series",
+    "/merken/suzuki/sj410-sj413": "Suzuki Jimny SJ410 / SJ413 (Samurai / Sierra)",
+    "/merken/mahindra/thar": {
+      "en": "Mahindra Thar (2nd generation)",
+      "nl": "Mahindra Thar (2e generatie)"
+    }
+  },
+  {
+    "/merken/jeep/cj-5": "Jeep CJ-5",
+    "/merken/jeep/cj-7": "Jeep CJ-7",
+    "/merken/jeep/cj-8-scrambler": "Jeep CJ-8 Scrambler",
+    "/merken/mahindra/roxor": "Mahindra Roxor"
+  },
+  {
+    "/merken/land-rover/series-i": "Land Rover Series I",
+    "/merken/land-rover/series-ii-iia": "Land Rover Series II / IIA",
+    "/merken/toyota/land-cruiser-fj40": "Toyota Land Cruiser FJ40",
+    "/merken/mercedes-benz/g-class-w460": "Mercedes-Benz G-Class W460"
+  },
+  {
+    "/merken/scout/scout-80": "International Scout 80 (en Scout 800)",
+    "/merken/scout/scout-ii": "International Scout II",
+    "/merken/scout/scout-traveler": {
+      "en": "Scout Traveler SUV (concept, production 2027)",
+      "nl": "Scout Traveler SUV (concept, productie 2027)"
+    }
+  },
+  {
+    "/merken/jeep/wrangler": "Wrangler (JL)",
+    "/merken/ford/bronco-badlands": "Ford Bronco — Badlands / Sasquatch / Black Diamond",
+    "/merken/ford/bronco-everglades": "Ford Bronco Everglades",
+    "/merken/jeep/wrangler-rubicon-392": "Jeep Wrangler Rubicon 392 (20th Anniversary)"
+  },
+  {
+    "/merken/toyota/hilux": "Hilux (8th gen AN130)",
+    "/merken/isuzu/d-max": {
+      "en": "Isuzu D-Max (3rd generation, RG01)",
+      "nl": "Isuzu D-Max (3e generatie, RG01)"
+    },
+    "/merken/mitsubishi/l200-triton": {
+      "en": "Mitsubishi L200 / Triton (6e generation)",
+      "nl": "Mitsubishi L200 / Triton (6e generatie)"
+    },
+    "/merken/nissan/frontier": "Frontier PRO-4X (D41)"
+  },
+  {
+    "/merken/chevrolet-gmc/colorado-zr2": "Chevrolet Colorado ZR2 / ZR2 Bison (2023+)",
+    "/merken/jeep/gladiator": "Gladiator (JT)",
+    "/merken/ineos/grenadier-quartermaster": "Grenadier Quartermaster (Double Cab Pickup)"
+  },
+  {
+    "/merken/ford/f150-raptor": "F-150 Raptor (3rd gen)",
+    "/merken/ram/ram-1500-trx": "RAM 1500 TRX (Final Edition)",
+    "/merken/ram/ram-1500-rho": "RAM 1500 RHO (2025+) — de nieuwe top van de off-road 1500-familie",
+    "/merken/ford/bronco-raptor": "Bronco Raptor (6th gen)"
+  },
+  {
+    "/merken/chevrolet-gmc/sierra-at4x": "GMC Sierra 1500 AT4X AEV Edition",
+    "/merken/chevrolet-gmc/silverado-zr2": "Chevrolet Silverado 1500 ZR2 (Bison)",
+    "/merken/ram/ram-1500-rebel": "RAM 1500 Rebel (G/T package)",
+    "/merken/ram/ram-2500-power-wagon": "RAM 2500 Power Wagon"
+  },
+  {
+    "/merken/toyota/land-cruiser-70": {
+      "en": "Toyota Country Cruiser 70 Series (J70)",
+      "nl": "Toyota Land Cruiser 70 Series (J70)"
+    },
+    "/merken/ineos/grenadier": "Grenadier Station Wagon",
+    "/merken/mercedes-benz/g-class-w461": {
+      "en": "Mercedes-Benz G-Class W461 (Professional) — Mercedes-Benz",
+      "nl": "Mercedes-Benz G-Class W461 (Professional)"
+    },
+    "/merken/nissan/patrol-y61": "Nissan Patrol GR Y61 (Safari)"
+  },
+  {
+    "/merken/land-rover/defender": "Defender (L663)",
+    "/merken/toyota/land-cruiser-250": {
+      "en": "Toyota Country Cruiser 250 Series (Prado)",
+      "nl": "Toyota Land Cruiser 250 Series (Prado)"
+    },
+    "/merken/ineos/grenadier": "Grenadier Station Wagon"
+  },
+  {
+    "/merken/land-rover/discovery": "Discovery (L462 / LR4)",
+    "/merken/jeep/grand-cherokee": "Grand Cherokee (WL)",
+    "/merken/isuzu/mu-x": {
+      "en": "Isuzu MU-X (2nd generation, RJ01)",
+      "nl": "Isuzu MU-X (2e generatie, RJ01)"
+    },
+    "/merken/mitsubishi/pajero-sport": "Mitsubishi Pajero Sport / Montero Sport / Challenger"
+  },
+  {
+    "/merken/mitsubishi/pajero": "Pajero (4th gen V80/V90)",
+    "/merken/nissan/patrol-y60": "Nissan Patrol GR Y60 (Safari)",
+    "/merken/toyota/4runner": "4Runner (5th gen N280)",
+    "/merken/nissan/xterra": "Xterra (N50, 2nd gen)"
+  },
+  {
+    "/merken/toyota/fj-cruiser": "FJ Cruiser (GSJ15)",
+    "/merken/toyota/fj-cruiser-ultimate": "Toyota FJ Cruiser (Last Edition, JP)",
+    "/merken/toyota/4runner": "4Runner (5th gen N280)"
+  },
+  {
+    "/merken/dacia/duster-4x4": {
+      "en": "Dacia Duster 4x4 (3rd generation)",
+      "nl": "Dacia Duster 4x4 (3e generatie)"
+    },
+    "/merken/dacia/bigster": "Dacia Bigster Hybrid-G 150 4x4",
+    "/merken/mitsubishi/outlander-phev": "Outlander PHEV (4th gen GNW)",
+    "/merken/mahindra/scorpio-n": "Mahindra Scorpio-N"
+  },
+  {
+    "/merken/nissan/patrol-y62": "Patrol (Y62)",
+    "/merken/toyota/land-cruiser-300": "Land Cruiser 300 Series (J300)",
+    "/merken/jeep/wagoneer": "Jeep Wagoneer / Grand Wagoneer (WS)",
+    "/merken/land-rover/range-rover": "Range Rover (L460)"
+  },
+  {
+    "/merken/mercedes-benz/g550": "G550 / G500 (W463)",
+    "/merken/mercedes-benz/amg-g63": "Mercedes-AMG G63 (W463)",
+    "/merken/land-rover/defender-octa": "Land Rover Defender OCTA"
+  },
+  {
+    "/merken/hummer/h1": "H1",
+    "/merken/hummer/h2": "H2",
+    "/merken/hummer/h2-sut": "Hummer H2 SUT (Sport Utility Truck)",
+    "/merken/hummer/h3": "H3"
+  },
+  {
+    "/merken/hummer/hummer-ev": "GMC Hummer EV SUV",
+    "/merken/chevrolet-gmc/hummer-ev-pickup": "GMC Hummer EV Pickup (SUT)",
+    "/merken/scout/scout-traveler": {
+      "en": "Scout Traveler SUV (concept, production 2027)",
+      "nl": "Scout Traveler SUV (concept, productie 2027)"
+    },
+    "/merken/mercedes-benz/g580-eq": "G580 with EQ Technology"
+  },
+  {
+    "/merken/hummer/hummer-ev-pickup-sut": "GMC Hummer EV Pickup (5-foot bed SUT)",
+    "/merken/ram/ram-1500-rho": "RAM 1500 RHO (2025+) — de nieuwe top van de off-road 1500-familie",
+    "/merken/ford/f150-raptor": "F-150 Raptor (3rd gen)"
+  },
+  {
+    "/merken/byd/fang-cheng-bao-bao-5": "Fang Cheng Bao Bao 5",
+    "/merken/byd/yangwang-u8": "Yangwang U8 Premium Edition (EREV)",
+    "/merken/mitsubishi/outlander-phev": "Outlander PHEV (4th gen GNW)"
+  },
+  {
+    "/merken/ineos-fusilier/fusilier": "INEOS Fusilier (BEV / Range-Extender EV)",
+    "/merken/mercedes-benz/g580-eq": "G580 with EQ Technology",
+    "/merken/scout/scout-traveler": {
+      "en": "Scout Traveler SUV (concept, production 2027)",
+      "nl": "Scout Traveler SUV (concept, productie 2027)"
+    }
+  },
+  {
+    "/amerikaans/events/bronco-safari": {
+      "en": "Bronco Off-Roadeo & Bronco Safari",
+      "nl": "Bronco Off-Roadeo & Bronco Safari"
+    },
+    "/amerikaans/events/jeep-badge-of-honor": "Jeep Badge of Honor",
+    "/amerikaans/events/ultimate-adventure": "Ultimate Adventure"
+  },
+  {
+    "/amerikaans/events/king-of-the-hammers": "King of the Hammers",
+    "/amerikaans/events/mint-400": "The Mint 400",
+    "/amerikaans/events/rednecks-with-paychecks": "Rednecks With Paychecks (Texas Off-Road Festival)"
+  },
+  {
+    "/amerikaans/events/sema-show": "SEMA Show",
+    "/amerikaans/events/overland-expo-west": "Overland Expo West",
+    "/amerikaans/cultuur/expedition-vehicles": "Expedition vehicles (Earthroamer, GXV)",
+    "/amerikaans/cultuur/overlanding": {
+      "en": "Overlanding (self-supported travel)",
+      "nl": "Overlanding (self-supported reizen)"
+    }
+  },
+  {
+    "/amerikaans/cultuur/pre-runner": {
+      "en": "Pre-runner culture (high-speed desert trucks)",
+      "nl": "Pre-runner-cultuur (high-speed desert trucks)"
+    },
+    "/amerikaans/cultuur/sand-duning": "Sand duning (Glamis / Imperial Sand Dunes)",
+    "/amerikaans/cultuur/texas-lifted-trucks": "Texas-style 'sasquatch' lifted trucks"
+  },
+  {
+    "/amerikaans/cultuur/rock-crawling": {
+      "en": "Rock crawling (Rubicon culture)",
+      "nl": "Rock crawling (Rubicon-cultuur)"
+    },
+    "/amerikaans/events/king-of-the-hammers": "King of the Hammers",
+    "/amerikaans/tuners/warn-industries": "Warn Industries"
+  },
+  {
+    "/amerikaans/tuners/fox-factory": {
+      "en": "Fox Factory (FOX Racing Shox)",
+      "nl": "Fox Factory (FOX Racing Shox)"
+    },
+    "/amerikaans/tuners/king-shocks": "King Shocks",
+    "/amerikaans/tuners/old-man-emu-arb": "Old Man Emu (ARB)"
+  },
+  {
+    "/amerikaans/tuners/method-race-wheels": "Method Race Wheels",
+    "/amerikaans/tuners/dv8-offroad": "DV8 Offroad",
+    "/amerikaans/tuners/addictive-desert-designs": "Addictive Desert Designs (ADD)"
+  },
+  {
+    "/shop/boek-defender-het-verhaal": {
+      "en": "Book: 'Defender - The story of an icon' (softcover, 196 pages)",
+      "nl": "Boek: 'Defender — Het verhaal van een icoon' (softcover, 196 pagina's)"
+    },
+    "/shop/boek-land-cruiser-de-legende": {
+      "en": "Book: 'Land Cruiser - The Legend' (hardcover, 240 pages)",
+      "nl": "Boek: 'Land Cruiser — De Legende' (hardcover, 240 pagina's)"
+    },
+    "/shop/long-way-round-streaming-voucher": {
+      "en": "Streaming voucher: 'The Long Way Round' + 'Long Way Down' + 'Long Way Up'",
+      "nl": "Streaming-voucher: 'The Long Way Round' + 'Long Way Down' + 'Long Way Up'"
+    }
+  },
+  {
+    "/shop/jeep-wrangler-rubicon-392-1-18": "Jeep Wrangler Rubicon 392 (1:18) — 2024",
+    "/shop/ford-bronco-first-gen-1966-1-24": "Ford Bronco First Generation (1:24) — 1966",
+    "/shop/land-cruiser-70-troopcarrier-1-18": "Toyota Land Cruiser 70 Series Troopcarrier (1:18) — Australian Spec",
+    "/shop/land-rover-defender-90-camel-trophy-1-18": "Land Rover Defender 90 Camel Trophy Edition (1:18) — 1991"
+  },
+  {
+    "/shop/cap-trail-tested-oker": "4x4models cap — 'Trail Tested' (oker, snapback)",
+    "/shop/t-shirt-heavyweight-zwart": {
+      "en": "4x4models T-shirt — Heavyweight cotton, black",
+      "nl": "4x4models T-shirt — Heavyweight katoen, zwart"
+    },
+    "/shop/hoodie-oker-embreidery": {
+      "en": "4x4models hoodie in ochre with embroidered emblem",
+      "nl": "4x4models hoodie — Oker, geborduurd embleem"
+    }
+  },
+  {
+    "/shop/terreinherstel-kit-compleet": {
+      "en": "Recovery kit — drum, lines, D-rings, lifting bag",
+      "nl": "Terreinherstel-kit — trommel, lijnen, D-ringen, hijszak"
+    },
+    "/shop/warn-zeon-12-s-lier": {
+      "en": "Warn Zeon 12-S winch — 12,000 lb (5,443 kg) line pull",
+      "nl": "Warn Zeon 12-S lier — 12.000 lb (5.443 kg) trekkracht"
+    },
+    "/shop/32-inch-led-lightbar-combo": {
+      "en": "32-inch LED Lightbar — Combo beam, 21.000 lumens",
+      "nl": "32-inch LED Lightbar — Combo beam, 21.000 lumen"
+    },
+    "/shop/arb-zero-vrijstaande-koelbox-47l": "ARB Zero vrijstaande koelbox 47 liter"
+  },
+  {
+    "/collecties/beste-4x4-voor-overlanding": {
+      "en": "Best 4x4 for overlanding",
+      "nl": "Beste 4x4 voor overlanding"
+    },
+    "/collecties/beste-4x4-sneeuw-ijs": {
+      "en": "Best 4x4 for snow and ice",
+      "nl": "Beste 4x4 voor sneeuw en ijs"
+    },
+    "/collecties/beste-4x4-woestijn": {
+      "en": "Best 4x4 for the desert",
+      "nl": "Beste 4x4 voor de woestijn"
+    }
+  },
+  {
+    "/collecties/amerikaanse-4x4-v8-legacy": {
+      "en": "American 4x4 — V8 legacy",
+      "nl": "Amerikaanse 4x4 — V8 legacy"
+    },
+    "/collecties/historische-iconen-4x4-legendes": {
+      "en": "Historical icons — 4x4 legends",
+      "nl": "Historische iconen — 4x4-legendes"
+    },
+    "/collecties/luxe-4x4-premium-offroad": {
+      "en": "Luxury 4x4 — premium SUV with off-road capability",
+      "nl": "Luxury 4x4 — premium SUV met off-road"
+    }
+  },
+  {
+    "/collecties/beste-elektrische-4x4-2026": {
+      "en": "Best electric 4x4 of 2026",
+      "nl": "Beste elektrische 4x4 van 2026"
+    },
+    "/blog/elektrisch-off-road-de-toekomst-van-4x4": {
+      "en": "Electric off-road: the future of 4x4",
+      "nl": "Elektrisch off-road: de toekomst van 4x4"
+    },
+    "/blog/elektrische-4x4-2025": {
+      "en": "Electric 4x4s in 2025: which brands are doing well?",
+      "nl": "Elektrische 4x4 in 2025: welke merken doen het goed?"
+    }
+  },
+  {
+    "/collecties/budget-4x4-betaalbaar-offroad": {
+      "en": "Budget 4x4 — affordable off-road",
+      "nl": "Budget 4x4 — betaalbaar off-road"
+    },
+    "/blog/budget-4x4-tweedehands-tot-10000-euro": {
+      "en": "Best budget 4x4 up to €10,000 (used) — buying guide 2026",
+      "nl": "Beste budget 4x4 tot 10.000 euro (tweedehands) — koopgids 2026"
+    },
+    "/leren/wat-zijn-4x4-modellen": {
+      "en": "What are 4x4 models? — complete guide",
+      "nl": "Wat zijn 4x4-modellen? — complete uitleg"
+    }
+  },
+  {
+    "/leren/4x4-systemen-uitgelegd": {
+      "en": "4x4 systems explained — all brands at a glance",
+      "nl": "4x4-systemen uitgelegd — alle merken op een rij"
+    },
+    "/blog/hoe-een-4x4-werkt-techniek-uitgelegd": {
+      "en": "How a 4x4 works: the technology explained",
+      "nl": "Hoe een 4x4 werkt: techniek uitgelegd"
+    },
+    "/blog/verschil-4x4-awd-4wd": {
+      "en": "What is the difference between 4x4, AWD and 4WD?",
+      "nl": "Wat is het verschil tussen 4x4, AWD en 4WD?"
+    },
+    "/blog/differentieelslot-open-limited-slip-locking": {
+      "en": "How does a differential lock work? Open, limited-slip and locking explained",
+      "nl": "Hoe werkt een differentieelslot? Open, limited-slip en locking uitgelegd"
+    }
+  }
+]

@@ -2,7 +2,8 @@ import { localized } from "./mirror-localization";
 import * as cheerio from "cheerio";
 import type { Element } from "domhandler";
 import { imageWithFallback, normalizeCmsImageUrl } from "@/lib/cms-images";
-import type { Locale } from "@/lib/i18n-routing";
+import { appendRelatedLinks } from "./mirror-related";
+import { publicPathForLocale, type Locale } from "@/lib/i18n-routing";
 import type { BlogPost } from "@/types/blog";
 
 export type BlogSurface = "blog" | "journal";
@@ -509,6 +510,32 @@ function renderPostDetail(
     .appendTo("head");
 }
 
+const readingGroups = [
+  ["bronco-vs-wrangler", "geschiedenis-jeep-wrangler", "defender-vs-wrangler-vs-land-cruiser", "land-cruiser-vs-defender"],
+  ["best-midsize-off-road-trucks", "ranger-raptor-build-plan", "de-geschiedenis-van-de-toyota-hilux", "de-beste-off-road-truck-modellen-voor-avonturiers"],
+  ["compact-catalog-guide", "used-4x4-buying-checklist", "budget-4x4-tweedehands-tot-10000-euro", "welk-4x4-model-is-het-beste-voor-off-road-rijden"],
+  ["electric-off-roaders", "elektrisch-off-road-de-toekomst-van-4x4", "elektrische-4x4-2025", "mercedes-g580-eq-range-kritiek", "scout-traveler-productie-2027"],
+  ["family-overland-platforms", "4x4-met-7-zitplaatsen-gezins-4x4", "rooftop-tent-vs-ground-tent", "beste-4x4-voor-overlanding-europa"],
+  ["dual-battery-basics", "trail-lighting-guide", "first-5-upgrades"],
+  ["recovery-gear-pack-first", "first-5-upgrades", "tire-size-without-ruining-the-build", "approach-angle-departure-angle-wading-depth"],
+  ["jimny-lightweight-build", "payload-mistakes", "rooftop-tent-vs-ground-tent", "ranger-raptor-build-plan"],
+];
+
+function relatedArticles($: cheerio.CheerioAPI, published: BlogPost[], slug: string, locale: Locale) {
+  const links = new Map<string, string>();
+  const related = readingGroups.filter(group => group.includes(slug)).flat();
+  for (const other of related) {
+    if (other === slug) continue;
+    const post = published.find(item => plainText(item.slug) === other);
+    if (!post || !plainText(post.title)) continue;
+    const href = publicPathForLocale(publicPostPath(post), locale);
+    if (!$('main a[href="' + href + '"]').length) {
+      links.set(href, localized(plainText(post.title), locale));
+    }
+  }
+  appendRelatedLinks($, locale, links);
+}
+
 export function applyPublishedBlogPosts(
   html: string,
   posts: BlogPost[],
@@ -530,6 +557,7 @@ export function applyPublishedBlogPosts(
     ));
     if (!post) return { html, applied: 0, detail: false };
     renderPostDetail($, post, locale);
+    relatedArticles($, published, slug, locale);
     return { html: $.html(), applied: 1, detail: true };
   }
 

@@ -2449,3 +2449,33 @@ main a[class~="group"][class~="no-underline"] {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+.mirror-premium main .related-pages {
+  padding: 2rem max(1.5rem, (100% - 69rem) / 2);
+  background: #f6f3ed;
+  color: #24211d;
+}
+.mirror-premium main .related-pages h2 {
+  font-size: 1.5rem;
+  margin: 0 0 .75rem;
+}
+.mirror-premium main .related-pages ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .25rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.mirror-premium main .related-pages a {
+  display: block;
+  color: #713e13;
+  padding: .75rem 0;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.mirror-premium main .related-pages a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}

@@ -36,3 +36,13 @@ describe("order totals", () => {
     expect(orderTotals([{ price: 500.50, quantity: 1 }])).toEqual({ subtotal: 500.50, shipping: 0, tax: 105.11, total: 605.61 });
   });
 });
+
+it.each(["/merken/suzuki/jimny", "/nl/merken/suzuki/jimny"])("keeps the language of %s", path => {
+  const locale = path.startsWith("/nl/") ? "en" : "nl";
+  const request = new NextRequest(origin + path, {
+    headers: { "accept-language": locale, cookie: "4x4models_locale=" + locale },
+  });
+  const result = proxy(request);
+  expect(result.headers.get("location")).toBeNull();
+  expect(result.headers.get("x-middleware-rewrite")).toBe(origin + "/live-mirror" + path);
+});

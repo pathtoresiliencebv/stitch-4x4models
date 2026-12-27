@@ -186,3 +186,24 @@ it("keeps the family guide search title and social cards in sync", () => {
   expect($("title").text()).toContain("welke past bij je gezin?");
   expect($('meta[property="og:title"]').attr("content")).toBe($("title").text());
 });
+
+it("links to related models in the current language only once", () => {
+  const $ = load(finishMirrorSeo(shell, "/nl/merken/suzuki/jimny", true));
+  const links = $(".related-pages a").map((_, a) => $(a).attr("href")).get();
+  expect(links).toContain("/nl/merken/suzuki/samurai-sj");
+  expect(links).not.toContain("/nl/merken/suzuki/jimny");
+  expect(new Set(links).size).toBe(links.length);
+});
+
+it("limits further reading to published articles in the same locale", () => {
+  const guide = { ...post, slug: "bronco-vs-wrangler", journal_category: "TECH" as const };
+  const page = applyPublishedBlogPosts(shell, [
+    guide,
+    { ...post, id: "2", slug: "geschiedenis-jeep-wrangler" },
+    { ...post, id: "3", slug: "land-cruiser-vs-defender", status: "draft" },
+    { ...post, id: "4", slug: "defender-vs-wrangler-vs-land-cruiser", locale: "en" },
+  ], "/nl/journal/bronco-vs-wrangler", "nl");
+  const $ = load(page.html);
+  expect($(".related-pages a")).toHaveLength(1);
+  expect($(".related-pages a").attr("href")).toBe("/nl/blog/geschiedenis-jeep-wrangler");
+});

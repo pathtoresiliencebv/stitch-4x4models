@@ -1,3 +1,4 @@
+import { appendRelatedPages } from "./mirror-related";
 import { applyDutchGuides } from "./mirror-guides";
 import { applyResponsiveImages } from "./mirror-responsive-images";
 import { localizeMirrorCopy } from "./mirror-localization";
@@ -189,6 +190,7 @@ export function finishMirrorSeo(html: string, path: string, translated: boolean)
   if (!search) localizeMirrorCopy($, base, locale);
   setLinks($, page, translated);
   if (locale === "nl") applyDutchGuides($, base);
+  appendRelatedPages($, base, locale);
   const title = pageTitle($, base, locale);
   const headings = $("main h1");
   if (headings.length === 2 && headings.first().text().trim().replace(/ · 4x4models$/, "") === headings.last().text().trim()) {

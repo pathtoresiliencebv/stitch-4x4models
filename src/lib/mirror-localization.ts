@@ -24,6 +24,8 @@ function localizeGuide($: CheerioAPI, base: string, locale: Locale) {
   if (paragraphs.length !== 2 || paragraphs.last().text().trim() !== boilerplate[locale]) return;
   const guide = guides[slug as keyof typeof guides];
   paragraphs.last().text(guide[locale]);
+  const example = guide.example[locale];
+  paragraphs.last().after($("<h2>").text(example.heading), $("<p>").text(example.text));
   if (paragraphs.first().text() === $(".cms-blog-detail__intro").text()) paragraphs.first().remove();
   $(".cms-blog-detail__meta").each((_, node) => {
     const meta = $(node);

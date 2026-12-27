@@ -19,7 +19,9 @@ it("translates inherited labels and metadata without replacing new CMS edits, li
 it("replaces only the matching boilerplate on journal pages", () => {
   const $ = load('<main><div class="cms-blog-detail__content"><p>Intro</p><p>Start with the use case, then compare size, payload, drivetrain, aftermarket support and maintenance. A good 4x4 build stays focused before it gets expensive.</p></div></main>');
   localizeMirrorCopy($, "/journal/bronco-vs-wrangler", "en");
-  expect($("p").last().text()).toContain("independent front suspension");
+  expect($("p").eq(1).text()).toContain("independent front suspension");
+  expect($("h2").text()).toBe("Try the rear door on your own drive");
+  expect($("p").last().text()).toContain("spare wheel");
   $("p").last().text("New editorial paragraph");
   localizeMirrorCopy($, "/journal/bronco-vs-wrangler", "en");
   expect($("p").last().text()).toBe("New editorial paragraph");

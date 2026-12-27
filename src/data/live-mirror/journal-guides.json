@@ -1,66 +1,226 @@
 {
   "best-midsize-off-road-trucks": {
     "en": "Measure between the wheel housings on the Colorado ZR2, Canyon AT4X, Tacoma, Gladiator and Ranger Raptor. Check whether your longest box fits with the tailgate shut. Then compare the payload left on each specific trim once you account for the cab, canopy and passengers.",
-    "nl": "Leg bij een vergelijking van de Colorado ZR2, Canyon AT4X, Tacoma, Gladiator en Ranger Raptor dezelfde meetlat tussen de wielkasten. Controleer of je langste kist past met de klep dicht. Vergelijk daarna het resterende laadvermogen van elke concrete uitvoering met cabine, kap en passagiers meegerekend."
+    "nl": "Leg bij een vergelijking van de Colorado ZR2, Canyon AT4X, Tacoma, Gladiator en Ranger Raptor dezelfde meetlat tussen de wielkasten. Controleer of je langste kist past met de klep dicht. Vergelijk daarna het resterende laadvermogen van elke concrete uitvoering met cabine, kap en passagiers meegerekend.",
+    "example": {
+      "nl": {
+        "heading": "Past een fiets ook onder de kap?",
+        "text": "Stel dat de fiets met gedraaid stuur precies tussen de wielkasten past. Dan kan hij alsnog te hoog zijn voor de opening van de laadkap. Meet die opening op het smalste punt, inclusief het slot. Teken daarna de vloer van de laadbak op karton en leg er ook de losse wielen en tassen op. Zo zie je vóór de proefrit of de kinderwagen nog mee kan."
+      },
+      "en": {
+        "heading": "Will a bike fit under the canopy?",
+        "text": "Turning the bars may get a bike between the wheel arches, but the canopy opening can still be too low. Measure the narrowest point, including the lock. Mark out the bed on cardboard and lay the wheels and bags next to the bike. If you also travel with a pushchair, try loading that last. A bed that looks large on paper may leave no room to reach a bag."
+      }
+    }
   },
   "bronco-vs-wrangler": {
     "en": "The modern Bronco has independent front suspension, while the Wrangler uses a solid front axle. Drive the same bumpy stretch and notice how often you correct the steering. Match tyre type and body length for a fair comparison. A short two-door feels different from a long four-door.",
-    "nl": "De moderne Bronco heeft onafhankelijke voorwielophanging. De Wrangler gebruikt een starre vooras. Vergelijk het stuurgevoel op hetzelfde stuk hobbelige weg en let op hoeveel correcties je maakt. Kies voor een eerlijke proefrit vergelijkbare banden en carrosserielengtes. Een korte tweedeurs rijdt anders dan een lange vierdeurs."
+    "nl": "De moderne Bronco heeft onafhankelijke voorwielophanging. De Wrangler gebruikt een starre vooras. Vergelijk het stuurgevoel op hetzelfde stuk hobbelige weg en let op hoeveel correcties je maakt. Kies voor een eerlijke proefrit vergelijkbare banden en carrosserielengtes. Een korte tweedeurs rijdt anders dan een lange vierdeurs.",
+    "example": {
+      "nl": {
+        "heading": "Test de achterdeur op je eigen oprit",
+        "text": "Parkeer achteruit op de plek waar je thuis meestal staat. Open de achterdeur en pak een zware tas uit de verste hoek. Let op de ruimte die het reservewiel bij het openen inneemt. Herhaal de proef met een passagier achterin. Als die eerst moet uitstappen om een rugleuning te kunnen neerklappen, telt dat elke keer dat je met vier mensen reist."
+      },
+      "en": {
+        "heading": "Try the rear door on your own drive",
+        "text": "Reverse into your usual parking spot and take a heavy bag from the far corner of the boot. Watch how much space the spare wheel needs as the door swings out. Repeat the test with a rear passenger aboard. If someone must get out to fold a seat before you can reach the bag, that matters on every trip with four people."
+      }
+    }
   },
   "compact-catalog-guide": {
     "en": "Start with three measurements you can check yourself. Measure the garage opening, driveway width and your longest piece of luggage. Remove vehicles that do not fit. Compare the wheelbase and turning circle of the remaining versions.",
-    "nl": "Begin met drie maten die je zelf kunt controleren. Meet de hoogte van de garage, de breedte van de oprit en de lengte van je grootste bagagestuk. Schrap de modellen die daar buiten vallen. Vergelijk daarna de wielbasis en de draaicirkel van de uitvoeringen die overblijven."
+    "nl": "Begin met drie maten die je zelf kunt controleren. Meet de hoogte van de garage, de breedte van de oprit en de lengte van je grootste bagagestuk. Schrap de modellen die daar buiten vallen. Vergelijk daarna de wielbasis en de draaicirkel van de uitvoeringen die overblijven.",
+    "example": {
+      "nl": {
+        "heading": "Welke eis geeft de doorslag?",
+        "text": "Maak vooraf onderscheid tussen een eis en een voorkeur. Een gezin dat dagelijks vijf zitplaatsen gebruikt, kan een vierzitter direct schrappen. Een vlakke laadvloer is misschien alleen nodig tijdens de zomervakantie. Schrijf bij de twee overgebleven modellen welke aanpassing dat ene probleem oplost. Vergelijk de kosten van die aanpassing met het prijsverschil tussen de auto’s."
+      },
+      "en": {
+        "heading": "Which requirement decides the shortlist?",
+        "text": "Separate everyday requirements from occasional preferences. A family that needs five seats every morning can rule out a four-seater immediately. A flat cargo floor might matter only on the annual camping trip. For the two candidates left, write down what it would take to solve that one problem. Compare the cost of the change with the price difference between the vehicles."
+      }
+    }
   },
   "dual-battery-basics": {
     "en": "Measure energy over a full day. A fridge compressor cycles on and off, so its peak power tells you little about overnight demand. Log watt-hours for refrigeration, lights and charging separately. Compare the total with usable battery capacity and the time you spend driving between camps.",
-    "nl": "Meet het verbruik over een etmaal. Een compressor draait in korte periodes en het piekvermogen zegt weinig over de totale vraag. Noteer de watturen van de koelbox, verlichting en laders afzonderlijk. Vergelijk het totaal met de bruikbare capaciteit van de accu en de tijd die je rijdt tussen twee stops."
+    "nl": "Meet het verbruik over een etmaal. Een compressor draait in korte periodes en het piekvermogen zegt weinig over de totale vraag. Noteer de watturen van de koelbox, verlichting en laders afzonderlijk. Vergelijk het totaal met de bruikbare capaciteit van de accu en de tijd die je rijdt tussen twee stops.",
+    "example": {
+      "nl": {
+        "heading": "Van dagverbruik naar een weekend",
+        "text": "Een rekenvoorbeeld met een koelbox van 260 Wh per etmaal, lampen van samen 30 Wh en telefoons van 40 Wh komt uit op 330 Wh per dag. Voor twee etmalen zonder bijladen is de vraag dus 660 Wh. Dit is het verbruik aan de apparaten. Noteer omzettingsverliezen en de bruikbare capaciteit van de accu apart. Meet opnieuw op een warme dag om te zien wat de koelbox dan vraagt."
+      },
+      "en": {
+        "heading": "From daily consumption to a weekend",
+        "text": "Suppose a fridge uses 260 Wh in a day, the lights use 30 Wh and the phones take another 40 Wh. That adds up to 330 Wh a day, or 660 Wh over two days without charging. This figure covers the appliances alone. Record conversion losses and usable battery capacity separately. Repeat the measurement on a hot day to see how much the fridge changes the total."
+      }
+    }
   },
   "electric-off-roaders": {
     "en": "When comparing Rivian, Scout and Jeep Recon, separate production figures from concept targets. Mark the last charger before the trail and the first one after it. Elevation changes, surface and temperature make a single road range figure a poor predictor of that trip.",
-    "nl": "Vergelijk bij Rivian, Scout en Jeep Recon eerst of de cijfers bij een productieauto of bij een concept horen. Noteer voor je route de laatste laadplek voor de onverharde weg en de eerste erna. Hoogteverschil, ondergrond en temperatuur maken een enkele actieradius op papier een slechte voorspeller voor die rit."
+    "nl": "Vergelijk bij Rivian, Scout en Jeep Recon eerst of de cijfers bij een productieauto of bij een concept horen. Noteer voor je route de laatste laadplek voor de onverharde weg en de eerste erna. Hoogteverschil, ondergrond en temperatuur maken een enkele actieradius op papier een slechte voorspeller voor die rit.",
+    "example": {
+      "nl": {
+        "heading": "Reken de terugweg mee",
+        "text": "Een route van 65 km vanaf de laatste laadpaal vraagt bij terugkeer langs dezelfde weg om 130 km rijbereik. Een omleiding van 20 km maakt daar 150 km van. Zet die afstand naast het gemeten verbruik van een vergelijkbare rit met dezelfde belading. Houd de rit naar een tweede laadlocatie apart in je overzicht. Zo wordt duidelijk welke gegevens nog ontbreken om de auto’s eerlijk te vergelijken."
+      },
+      "en": {
+        "heading": "Count the return leg",
+        "text": "A trail that runs 65 km from the last charger requires 130 km of driving if you come back the same way. A 20 km diversion brings that to 150 km. Compare the distance with consumption recorded on similar terrain with the same load. List the distance to a backup charger separately. The gaps in that worksheet show which figures you still need before comparing vehicles."
+      }
+    }
   },
   "family-overland-platforms": {
     "en": "Bring the child seats and your largest bag to the test drive. Can you still reach the third row with the second row occupied? Measure the space behind the last seatback for a pushchair. Check access to the spare wheel with the same seating arrangement.",
-    "nl": "Neem bij de proefrit de kinderstoelen en de grootste reistas mee. Kun je de derde rij nog bereiken wanneer de tweede rij bezet is? Meet achter de laatste rugleuning hoeveel plaats er overblijft voor de kinderwagen. Controleer in die opstelling ook de toegang tot het reservewiel."
+    "nl": "Neem bij de proefrit de kinderstoelen en de grootste reistas mee. Kun je de derde rij nog bereiken wanneer de tweede rij bezet is? Meet achter de laatste rugleuning hoeveel plaats er overblijft voor de kinderwagen. Controleer in die opstelling ook de toegang tot het reservewiel.",
+    "example": {
+      "nl": {
+        "heading": "Een regenachtige lunchstop",
+        "text": "Pak de auto voor een denkbeeldige lunch in de regen. Leg de jassen, lunchbox en droge sokken op de plek waar je ze onderweg wilt hebben. Laat daarna één persoon alles pakken terwijl de rest blijft zitten. Noteer hoeveel kisten daarvoor uit de auto moeten. Met deze proef merk je ook of een gedeelde achterbank in jouw indeling echt voordeel biedt."
+      },
+      "en": {
+        "heading": "A rainy lunch stop",
+        "text": "Pack for an imaginary lunch stop in the rain. Put coats, food and dry socks where you expect to keep them on the road. Ask one person to fetch everything while the rest of the family stays seated. Count the boxes that have to come out first. This also shows whether a split rear bench actually helps with your particular seating arrangement."
+      }
+    }
   },
   "first-5-upgrades": {
     "en": "After each trip, note what you missed in five areas. Consider tyres, recovery gear, protection, storage and power. Did you have to unload the car just to make lunch? Try rearranging the boxes first. Fixed drawers make more sense once you know how often you need access.",
-    "nl": "Noteer na elke rit wat je miste aan banden, bergingsmateriaal, bescherming, opbergruimte en stroom. Moest je voor een simpele lunch de hele auto uitpakken? Probeer eerst een andere indeling van de kisten. Een vaste lade is pas interessant als je weet hoe vaak je erbij moet."
+    "nl": "Noteer na elke rit wat je miste aan banden, bergingsmateriaal, bescherming, opbergruimte en stroom. Moest je voor een simpele lunch de hele auto uitpakken? Probeer eerst een andere indeling van de kisten. Een vaste lade is pas interessant als je weet hoe vaak je erbij moet.",
+    "example": {
+      "nl": {
+        "heading": "Wat kost een oplossing per rit?",
+        "text": "Als je één keer per jaar kampeert, kost een lade van € 600 na drie jaar € 200 per kampeerweekend. Gebruik je hem twee keer per maand, dan is dat in dezelfde periode ruim € 8 per rit. Probeer eerst een weekend met losse, gelabelde kratten. Noteer welke spullen je onderweg steeds nodig hebt en wat de hele reis ongebruikt bleef."
+      },
+      "en": {
+        "heading": "What does an upgrade cost per trip?",
+        "text": "A €600 drawer used on one camping weekend a year works out at €200 per weekend over three years. If you use it twice a month, the same drawer costs a little over €8 per outing. Try a weekend with labelled crates first. Write down what you reached for repeatedly and what stayed untouched throughout the trip."
+      }
+    }
   },
   "jimny-lightweight-build": {
     "en": "Make two packing lists for the Jimny, one for a day trip and one for a weekend. Weigh the boxes with their contents. A removable kitchen can stay home on day trips. Measure the room left when both rear seats are in use as well.",
-    "nl": "Maak twee paklijsten voor de Jimny, één voor een dagrit en één voor een weekend. Weeg de kisten inclusief inhoud. Met een uitneembare kampeerkeuken neem je op een dagrit alleen de spullen mee die je gebruikt. Meet ook hoeveel ruimte er overblijft als beide achterstoelen nodig zijn."
+    "nl": "Maak twee paklijsten voor de Jimny, één voor een dagrit en één voor een weekend. Weeg de kisten inclusief inhoud. Met een uitneembare kampeerkeuken neem je op een dagrit alleen de spullen mee die je gebruikt. Meet ook hoeveel ruimte er overblijft als beide achterstoelen nodig zijn.",
+    "example": {
+      "nl": {
+        "heading": "Vergelijk twee versies van dezelfde kist",
+        "text": "Weeg een complete kookkist en haal er na een weekend uit wat je niet hebt gebruikt. Een voorbeeld van 18 kg dat teruggaat naar 12 kg scheelt een derde van het gewicht van de kist. Meet ook de buitenmaten. Als een kleinere kist rechtop achter de stoel past, win je mogelijk meer bruikbare ruimte dan door alleen het gewicht te verlagen."
+      },
+      "en": {
+        "heading": "Compare two versions of the same box",
+        "text": "Weigh your kitchen box fully packed, then set aside the items you never used over a weekend. Cutting a sample box from 18 kg to 12 kg removes a third of its weight. Measure the outside dimensions too. If a smaller box fits upright behind a seat, the change in usable space may be more valuable than the weight saving alone."
+      }
+    }
   },
   "land-cruiser-vs-defender": {
     "en": "Set the seats in both vehicles as you would for the trip. Measure the flat floor and the clearance below the luggage cover. The Defender’s side-hinged rear door needs space behind the vehicle. Try opening it in a tight parking space with an overnight bag within reach.",
-    "nl": "Zet de stoelen van beide auto’s in de stand waarin je echt reist. Meet daarna de vlakke laadvloer en de hoogte onder de afdekking. De achterdeur van de Defender vraagt ruimte achter de auto. Probeer die eens te openen op een krappe parkeerplaats met de bagage voor één nacht binnen handbereik."
+    "nl": "Zet de stoelen van beide auto’s in de stand waarin je echt reist. Meet daarna de vlakke laadvloer en de hoogte onder de afdekking. De achterdeur van de Defender vraagt ruimte achter de auto. Probeer die eens te openen op een krappe parkeerplaats met de bagage voor één nacht binnen handbereik.",
+    "example": {
+      "nl": {
+        "heading": "Dezelfde bagage, een andere indeling",
+        "text": "Gebruik voor beide auto’s dezelfde twee koffers, een opvouwbare stoel en een koelbox. Zet eerst de koelbox bij de achterdeur en probeer daarna een koffer uit te nemen. Wissel de volgorde om. Fotografeer beide indelingen met de achterbank in de stand waarin je passagiers echt reizen. Die foto’s helpen bij het vergelijken van een korte en een lange carrosserie."
+      },
+      "en": {
+        "heading": "Same luggage, different layouts",
+        "text": "Bring the same two cases, folding chair and fridge to both viewings. Put the fridge by the rear door first and try to remove a suitcase. Then reverse the order. Photograph both layouts with the second row set where your passengers actually sit. The photos are particularly useful when comparing short and long body styles."
+      }
+    }
   },
   "payload-mistakes": {
     "en": "Weigh the vehicle with a full tank, passengers and permanent accessories. Subtract that reading from the permitted gross weight. An awning and a drawer system have already used part of your luggage allowance. Check the axle loads separately, especially with bikes mounted behind the rear bumper.",
-    "nl": "Weeg de auto met volle tank, reizigers en alle vaste accessoires. Trek het gemeten gewicht af van de toegestane maximummassa. Een luifel en een ladeblok gaan dus al van je bagageruimte in kilo’s af. Bekijk ook de aslasten. Een fietsendrager achter op de auto belast vooral de achteras."
+    "nl": "Weeg de auto met volle tank, reizigers en alle vaste accessoires. Trek het gemeten gewicht af van de toegestane maximummassa. Een luifel en een ladeblok gaan dus al van je bagageruimte in kilo’s af. Bekijk ook de aslasten. Een fietsendrager achter op de auto belast vooral de achteras.",
+    "example": {
+      "nl": {
+        "heading": "Voorkom dat je de bestuurder dubbel telt",
+        "text": "Stel dat de auto op de weegbrug 2.350 kg weegt, inclusief bestuurder en volle tank. Bij een fictieve maximumwaarde van 2.800 kg is het verschil 450 kg. Trek alleen de mensen en spullen af die bij het wegen ontbraken. Een passagier van 80 kg en 120 kg aan kisten laten in dit voorbeeld 250 kg over. Kijk daarnaast naar de afzonderlijke aslasten op het weegbewijs."
+      },
+      "en": {
+        "heading": "Do not count the driver twice",
+        "text": "Imagine a weighbridge reading of 2,350 kg with the driver aboard and the tank full. A hypothetical maximum of 2,800 kg leaves a difference of 450 kg. Deduct only passengers and luggage missing at the weigh-in. A passenger of 80 kg and boxes weighing 120 kg would leave 250 kg in this example. Check the separate axle readings on the ticket as well."
+      }
+    }
   },
   "ranger-raptor-build-plan": {
     "en": "Draw the bed to scale, including the wheel housings. Keep items you reach for at every stop near the tailgate. Try secured removable boxes for a weekend before deciding whether fixed drawers justify the added weight and lost height.",
-    "nl": "Teken de laadbak op schaal met de wielkasten erbij. Geef spullen die je bij elke stop nodig hebt een plek bij de achterklep. Probeer de indeling een weekend met losse, vastgezette kisten. Kijk daarna pas of een vast ladesysteem het extra gewicht en de verloren hoogte waard is."
+    "nl": "Teken de laadbak op schaal met de wielkasten erbij. Geef spullen die je bij elke stop nodig hebt een plek bij de achterklep. Probeer de indeling een weekend met losse, vastgezette kisten. Kijk daarna pas of een vast ladesysteem het extra gewicht en de verloren hoogte waard is.",
+    "example": {
+      "nl": {
+        "heading": "Teken de laadbak van bovenaf",
+        "text": "Maak een schets met een vak voor elke kist. Markeer de spullen die je tijdens een korte stop gebruikt in een andere kleur dan de kampeerspullen. Leg de gesloten achterklep als grens op je tekening en teken ook de ruimte die een uitschuifbare lade nodig heeft. Probeer die indeling een weekend met spullen die je al hebt voordat je een vast systeem bestelt."
+      },
+      "en": {
+        "heading": "Sketch the bed from above",
+        "text": "Draw a rectangle for each box. Use one colour for things you need on a quick stop and another for camp equipment. Mark the closed tailgate on the drawing and allow space outside the bed for a drawer to extend. Try the layout for a weekend with equipment you already own before ordering a permanent system."
+      }
+    }
   },
   "recovery-gear-pack-first": {
     "en": "Start with the vehicle manual and the trail operator’s requirements. Check which equipment suits your vehicle and keep the instructions with it. Pack the boot as you would for a trip. Can you reach gloves, a shovel and your phone without unloading the camping gear?",
-    "nl": "Begin bij de handleiding van je auto en de eisen van de terreinbeheerder. Controleer welke uitrusting bij jouw voertuig hoort en bewaar de documentatie erbij. Pak de spullen thuis eens uit met de achterbak vol. Kun je bij de handschoenen, schep en telefoon zonder eerst de kampeerspullen uit te laden?"
+    "nl": "Begin bij de handleiding van je auto en de eisen van de terreinbeheerder. Controleer welke uitrusting bij jouw voertuig hoort en bewaar de documentatie erbij. Pak de spullen thuis eens uit met de achterbak vol. Kun je bij de handschoenen, schep en telefoon zonder eerst de kampeerspullen uit te laden?",
+    "example": {
+      "nl": {
+        "heading": "Wat vind je terug zonder uit te pakken?",
+        "text": "Maak een inventaris met per voorwerp de opbergplek, de handleiding en de datum van de laatste controle. Laat een reisgenoot bij een stilstaande auto de handschoenen en de documentatie opzoeken. Duurt dat lang, geef de vakken dan duidelijke labels. Houd onbekend of beschadigd materiaal apart voor beoordeling door een deskundige. Vraag vooraf welke instructie de organisator op het terrein verzorgt."
+      },
+      "en": {
+        "heading": "Can someone else find the kit?",
+        "text": "List each item with its storage location, instructions and last inspection date. With the vehicle parked, ask a travelling companion to find the gloves and documentation. If it takes a long time, label the compartments. Set unfamiliar or damaged equipment aside for professional assessment. Ask the venue what instruction is included before booking a session."
+      }
+    }
   },
   "rooftop-tent-vs-ground-tent": {
     "en": "Staying three nights and taking day trips? A ground tent lets you leave camp set up. A quick-folding roof tent makes more sense if you move every morning. Compare storage space at home and count the rack itself when you work out the roof load.",
-    "nl": "Blijf je drie nachten op dezelfde plek en maak je dagritten? Met een grondtent blijft je kamp staan. Wie elke ochtend verder rijdt, heeft vaak meer aan een snel inklapbare daktent. Vergelijk ook de opbergruimte thuis en tel de dakdragers mee in het gewicht op het dak."
+    "nl": "Blijf je drie nachten op dezelfde plek en maak je dagritten? Met een grondtent blijft je kamp staan. Wie elke ochtend verder rijdt, heeft vaak meer aan een snel inklapbare daktent. Vergelijk ook de opbergruimte thuis en tel de dakdragers mee in het gewicht op het dak.",
+    "example": {
+      "nl": {
+        "heading": "Tel de keren dat het kamp afgebroken wordt",
+        "text": "Stel dat je vier nachten op één camping staat en drie dagtochten met de auto maakt. Een vaste grondtent zet je één keer op. Een daktent klap je voor iedere dagtocht in en bij terugkomst weer uit. Verhuis je juist iedere ochtend, dan valt dat verschil weg. Vergelijk ook waar je nat tentdoek thuis kunt laten drogen en hoeveel plaats het ingepakte materiaal inneemt."
+      },
+      "en": {
+        "heading": "Count how often you break camp",
+        "text": "Imagine four nights at one campsite with three day trips by car. A ground tent goes up once. A roof tent has to fold away before each outing and open again when you return. Move on every morning and that difference disappears. Also consider where you can dry wet fabric at home and how much storage space the packed tent needs."
+      }
+    }
   },
   "tire-size-without-ruining-the-build": {
     "en": "Compare overall diameter with the factory tyre. A 30 mm increase gives a solid axle about 15 mm of extra clearance. The taller effective gearing becomes apparent at low speed. Check the weight of the complete spare and the space available inside the wheel arch too.",
-    "nl": "Vergelijk de buitendiameter met de originele maat. Een toename van 30 mm geeft onder een starre as theoretisch 15 mm extra ruimte. De langere effectieve overbrenging merk je juist bij langzaam rijden. Neem in je vergelijking ook het gewicht van een compleet reservewiel en de ruimte in de wielkast mee."
+    "nl": "Vergelijk de buitendiameter met de originele maat. Een toename van 30 mm geeft onder een starre as theoretisch 15 mm extra ruimte. De langere effectieve overbrenging merk je juist bij langzaam rijden. Neem in je vergelijking ook het gewicht van een compleet reservewiel en de ruimte in de wielkast mee.",
+    "example": {
+      "nl": {
+        "heading": "Lees de maat van links naar rechts",
+        "text": "Bij de voorbeeldmaat 245/70 R16 is de nominale breedte 245 mm. De wanghoogte is 70 procent daarvan, dus 171,5 mm. De velgdiameter is 16 inch, oftewel 406,4 mm. Tel twee wangen en de velg op en je komt theoretisch op 749,4 mm. De werkelijke afmetingen verschillen per band. Deze berekening vertelt je niet of een maat is goedgekeurd voor jouw uitvoering."
+      },
+      "en": {
+        "heading": "Read the size from left to right",
+        "text": "In the example 245/70 R16, the nominal width is 245 mm. The sidewall height is 70 per cent of that, or 171.5 mm. The 16-inch rim measures 406.4 mm across. Two sidewalls plus the rim give a theoretical diameter of 749.4 mm. Actual dimensions vary by tyre. This calculation cannot establish whether a size is approved for your vehicle."
+      }
+    }
   },
   "trail-lighting-guide": {
     "en": "On private ground, check which areas the existing lights already cover. Look at the bonnet and windscreen too. Reflected light can reduce visibility. Compare beam patterns from the driver’s seat and check where the lights may be used before buying them.",
-    "nl": "Bekijk op eigen terrein welke delen van de weg de bestaande verlichting al bereikt. Let ook op de motorkap en de voorruit. Licht dat daar terugkaatst kan het zicht juist verminderen. Vergelijk de lichtbeelden vanaf de bestuurdersstoel en controleer voor aanschaf waar de lampen gebruikt mogen worden."
+    "nl": "Bekijk op eigen terrein welke delen van de weg de bestaande verlichting al bereikt. Let ook op de motorkap en de voorruit. Licht dat daar terugkaatst kan het zicht juist verminderen. Vergelijk de lichtbeelden vanaf de bestuurdersstoel en controleer voor aanschaf waar de lampen gebruikt mogen worden.",
+    "example": {
+      "nl": {
+        "heading": "Vergelijk twee lichtbeelden zonder cameratruc",
+        "text": "Zet voor een vergelijking de camera op dezelfde plek en vergrendel de belichting. Automatische belichting kan een felle voorgrond op de foto compenseren en de achtergrond donkerder maken. Kies drie herkenningspunten in beeld, bijvoorbeeld de rand van het pad, een bocht en een boom verderop. Noteer per foto wat je op die plekken kunt onderscheiden en waar je hinderlijke reflecties ziet."
+      },
+      "en": {
+        "heading": "Compare two beam patterns with fixed exposure",
+        "text": "Keep the camera in the same position and lock the exposure. Automatic exposure can compensate for a bright foreground by making the background look darker. Pick three landmarks such as the edge of the track, a bend and a distant tree. For each picture, note which details remain visible at those points and where distracting reflections appear."
+      }
+    }
   },
   "used-4x4-buying-checklist": {
     "en": "Ask for service invoices for the transfer case and differentials. Compare recorded mileage with the service history. Have a pre-purchase inspector check inside the frame rails, around skid plate mounts and near older repairs. Fresh black underseal can obscure previous work.",
-    "nl": "Vraag om onderhoudsfacturen van de tussenbak en de differentiëlen. Vergelijk de kilometerstanden met de onderhoudshistorie. Laat bij een aankoopkeuring ook de binnenkant van de chassisrails, de bevestigingen van beschermplaten en oude reparaties beoordelen. Een verse zwarte coating kan eerder werk aan het zicht onttrekken."
+    "nl": "Vraag om onderhoudsfacturen van de tussenbak en de differentiëlen. Vergelijk de kilometerstanden met de onderhoudshistorie. Laat bij een aankoopkeuring ook de binnenkant van de chassisrails, de bevestigingen van beschermplaten en oude reparaties beoordelen. Een verse zwarte coating kan eerder werk aan het zicht onttrekken.",
+    "example": {
+      "nl": {
+        "heading": "Leg de onderhoudshistorie op volgorde",
+        "text": "Maak per factuur een regel met datum, kilometerstand, garage en uitgevoerde werkzaamheden. Een vermelding van een grote beurt zegt weinig over de olie in de tussenbak. Zoek de concrete omschrijving op de rekening. Ontbreekt een periode, vraag dan of er nog digitale werkorders zijn. Neem de open vragen mee naar een onafhankelijke keuring en laat de garage aangeven welke punten ze daadwerkelijk heeft kunnen controleren."
+      },
+      "en": {
+        "heading": "Put the service history in order",
+        "text": "Give each invoice a row with the date, mileage, workshop and work performed. A major service entry alone tells you little about the transfer case oil. Look for an itemised description on the invoice. If there is a gap, ask whether digital work orders are available. Bring unresolved questions to an independent inspection and ask the workshop to record what it could verify."
+      }
+    }
   }
 }

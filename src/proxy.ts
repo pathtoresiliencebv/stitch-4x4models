@@ -111,10 +111,8 @@ export function proxy(request: NextRequest) {
     return redirectToLocale(request, "en");
   }
 
-  if (pathname !== "/nl" && !pathname.startsWith("/nl/") && shouldRedirectToDutch(request)) {
-    return redirectToLocale(request, "nl");
-  }
-
+  // Each public URL has one language, independent of browser preferences.
+  // Explicit choices and the language-neutral checkout still use the cookie.
   const target = request.nextUrl.clone();
   target.pathname = pathname === "/" ? "/live-mirror" : `/live-mirror${pathname}`;
   const response = NextResponse.rewrite(target);
