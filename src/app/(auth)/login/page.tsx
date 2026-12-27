@@ -2,6 +2,11 @@ import { isCasdoorConfigured, isLocalDevAuthEnabled, isBase44AuthEnabled } from 
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 
+export const metadata = {
+  robots: { index: false, follow: false },
+  alternates: null,
+};
+
 export default async function LoginPage({
   searchParams,
 }: {

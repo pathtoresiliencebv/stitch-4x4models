@@ -37,8 +37,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
     languages: {
-      nl: "/",
-      en: "/en",
+      nl: "/nl",
+      en: "/",
       "x-default": "/",
     },
   },

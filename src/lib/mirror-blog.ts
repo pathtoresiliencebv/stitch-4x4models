@@ -148,10 +148,7 @@ export function publishedPostsForLocale(posts: BlogPost[], locale: Locale) {
     Boolean(plainText(post.title)) &&
     Boolean(plainText(post.slug))
   ));
-  const localized = candidates.filter((post) => post.locale === locale);
-  const selected = localized.length
-    ? localized
-    : candidates.filter((post) => !post.locale || post.locale === "nl");
+  const selected = candidates.filter((post) => (post.locale || "nl") === locale);
   const bySlug = new Map<string, BlogPost>();
 
   selected
@@ -383,7 +380,9 @@ function renderPostDetail(
   const surface = blogSurfaceForPost(post);
   const title = plainText(post.title);
   const excerpt = plainText(post.excerpt || post.meta_description);
-  const description = plainText(post.meta_description || post.excerpt || post.content);
+  const summary = plainText(post.excerpt || post.content);
+  const description = plainText(post.meta_description) ||
+    (summary.length > 155 ? summary.slice(0, 154).replace(/\s+\S*$/, "") + "…" : summary) || title;
   const href = publicPostPath(post);
   const localizedHref = locale === "nl" ? `/nl${href}` : href;
   const canonical = `${SITE_ORIGIN}${localizedHref}`;
@@ -492,7 +491,9 @@ function renderPostDetail(
     "@type": "Article",
     headline: title,
     description,
-    image: [image],
+    image: [new URL(image, SITE_ORIGIN).href],
+    inLanguage: locale,
+    publisher: { "@type": "Organization", name: "4x4models", url: SITE_ORIGIN },
     datePublished: post.published_at || post.created_date,
     dateModified: post.updated_date || post.published_at || post.created_date,
     author: post.author ? { "@type": "Person", name: plainText(post.author) } : undefined,

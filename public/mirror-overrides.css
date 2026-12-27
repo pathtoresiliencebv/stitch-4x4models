@@ -2361,3 +2361,17 @@ main a[class~="group"][class~="no-underline"] {
     transition: none !important;
   }
 }
+
+.mirror-premium main .bg-sky-soft [role="region"] a.whitespace-nowrap {
+  background: var(--mirror-graphite) !important;
+  color: var(--mirror-ivory) !important;
+}
+
+.mirror-premium main .bg-sky-soft [role="region"] a.whitespace-nowrap span {
+  color: inherit !important;
+}
+
+.mirror-premium main .bg-sky-soft [role="region"] a.whitespace-nowrap:is(:hover, :focus-visible) span {
+  color: var(--mirror-accent-strong) !important;
+  text-decoration: underline;
+}

@@ -1,0 +1,99 @@
+import { describe, expect, it } from "vitest";
+import { load } from "cheerio";
+import { buildPublicSitemap } from "@/lib/public-sitemap";
+import { finishMirrorSeo } from "@/lib/mirror-seo";
+import { applyPublishedBlogPosts } from "@/lib/mirror-blog";
+import robots from "@/app/robots";
+import type { BlogPost } from "@/types/blog";
+
+const post: BlogPost = {
+  id: "1", status: "published", locale: "nl", title: "Nieuws uit het veld",
+  slug: "nieuws-uit-het-veld", content: "Een verhaal over de Hilux. ".repeat(40),
+  updated_date: "2025-11-05T05:10:00Z", featured_image_url: "/images/brands/toyota.jpg",
+};
+const shell = `<html><head><title>Test</title><meta name="viewport" content="width=device-width">
+<meta name="viewport"><meta name="description" content="Test &lt;/script&gt;">
+<link rel="canonical" href="/"><link rel="alternate" hreflang="en" href="/">
+<meta property="og:image" content="/old.jpg"></head>
+<body><main><h1>Toyota</h1><img src="/images/brands/toyota.jpg"></main></body></html>`;
+
+describe("Public SEO", () => {
+  it("only lists published public records and matches dates and languages to actual entries", () => {
+    const sitemap = buildPublicSitemap([
+      { slug: "en/new-page", status: "published" },
+      { slug: "admin/secret", status: "published" },
+      { slug: "draft", status: "draft" },
+      { slug: "//example.com", status: "published" },
+    ], [post, post, { ...post, slug: "product", is_product: true },
+      { ...post, slug: "scheduled", status: "draft" }, { ...post, slug: "../secret" }]);
+    const paths = sitemap.map((entry) => new URL(entry.url).pathname);
+    expect(new Set(paths).size).toBe(paths.length);
+    expect(paths).toContain("/new-page");
+    expect(paths.join(" ")).not.toMatch(/secret|draft|scheduled|\/blog\/product\b|example\.com/);
+    const article = sitemap.find((entry) => entry.url.endsWith(post.slug!));
+    expect(article?.url).toBe("https://www.4x4models.com/nl/blog/nieuws-uit-het-veld");
+    expect(article?.lastModified).toEqual(new Date(post.updated_date!));
+    expect(article?.alternates).toBeUndefined();
+    expect(sitemap.find((entry) => entry.url.endsWith("/new-page"))?.lastModified).toBeUndefined();
+    expect(robots().sitemap).toBe("https://www.4x4models.com/sitemap.xml");
+  });
+
+  it("pairs journal translations and uses the public language paths", () => {
+    const journal = { ...post, journal_category: "TECH" as const };
+    const entries = buildPublicSitemap([], [journal, { ...journal, locale: "en" }])
+      .filter((entry) => entry.url.endsWith(post.slug!));
+    expect(entries).toHaveLength(2);
+    for (const entry of entries) expect(entry.alternates?.languages).toMatchObject({
+      en: "https://www.4x4models.com/journal/nieuws-uit-het-veld",
+      nl: "https://www.4x4models.com/nl/journal/nieuws-uit-het-veld",
+    });
+  });
+
+  it("keeps English metadata, breadcrumbs, photo dimensions and safe JSON consistent", () => {
+    const $ = load(finishMirrorSeo(shell, "/merken/toyota", true));
+    expect($('meta[name="viewport"]')).toHaveLength(1);
+    expect($('link[hreflang="nl"]').attr("href")).toBe("https://www.4x4models.com/nl/merken/toyota");
+    expect($('meta[property="og:locale"]').attr("content")).toBe("en_US");
+    expect($('meta[property="og:image"]')).toHaveLength(1);
+    expect($("img").attr("width")).toBe("2752");
+    expect($("img").attr("height")).toBe("1536");
+    const graph = JSON.parse($('script[type="application/ld+json"]').text())["@graph"];
+    expect(graph[1].itemListElement.at(-1).item).toBe($('link[rel="canonical"]').attr("href"));
+  });
+
+  it("does not invent translations or expose the full article in the description", () => {
+    const path = "/nl/blog/nieuws-uit-het-veld";
+    const article = applyPublishedBlogPosts(shell, [post], path, "nl");
+    const $ = load(finishMirrorSeo(article.html, path, false));
+    expect($("link[hreflang]")).toHaveLength(0);
+    expect($('meta[name="description"]').attr("content")!.length).toBeLessThanOrEqual(155);
+    const schema = JSON.parse($('script[type="application/ld+json"]').first().text());
+    expect(schema.image[0]).toBe("https://www.4x4models.com/images/brands/toyota.jpg");
+    expect(schema.image[0]).toBe($('meta[name="twitter:image"]').attr("content"));
+    expect(applyPublishedBlogPosts(shell, [post], "/blog/nieuws-uit-het-veld", "en").detail).toBe(false);
+  });
+
+  it("uses only the visible product offer and ignores unrelated card prices", () => {
+    const product = shell.replace("<h1>Toyota</h1>", `
+      <header><span>SKU ABC-123</span><span>Op voorraad</span><h1>Lier</h1></header>
+      <a href="/shop/other"><span class="tabular-nums">€ 999</span></a>
+      <span class="tabular-nums">€ 349,50</span>`);
+    const $ = load(finishMirrorSeo(product, "/nl/shop/lier", true));
+    const graph = JSON.parse($('script[type="application/ld+json"]').text())["@graph"];
+    expect(graph.at(-1)).toMatchObject({
+      "@type": "Product", sku: "ABC-123", offers: { price: 349.5, priceCurrency: "EUR" },
+    });
+  });
+
+  it("keeps editorial titles and removes identical duplicate article headings", () => {
+    const $ = load(finishMirrorSeo(shell.replace("</h1>", "</h1><h1>Toyota</h1>"), "/blog", true));
+    expect($("h1")).toHaveLength(1);
+    expect($("title").text()).toBe("Test");
+  });
+
+  it("excludes internal search from indexing", () => {
+    const $ = load(finishMirrorSeo(shell, "/nl/zoeken", false));
+    expect($('meta[name="robots"]').attr("content")).toBe("noindex, follow");
+    expect($("link[hreflang]")).toHaveLength(0);
+  });
+});

@@ -2,6 +2,19 @@ import type { NextConfig } from "next";
 import path from "node:path";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [{ source: "/sitemap-0.xml", destination: "/sitemap.xml", permanent: true }];
+  },
+  async headers() {
+    return [
+      "/admin/:path*", "/api/:path*", "/login", "/register", "/checkout",
+      "/shop/:step(cart|checkout|order-confirmed)",
+      "/:lang(en|nl)/shop/:step(cart|checkout|order-confirmed)",
+    ].map((source) => ({
+      source,
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    }));
+  },
   turbopack: {
     root: path.resolve(__dirname),
   },

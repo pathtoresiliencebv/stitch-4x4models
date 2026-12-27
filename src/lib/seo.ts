@@ -1,3 +1,4 @@
+import { publicPathForLocale } from "@/lib/i18n-routing";
 import type { Metadata } from "next";
 import type { BlogPost, ProductCategory, ProductTag, WebsitePage } from "@/types/base44";
 import type { Locale } from "@/types/common";
@@ -56,7 +57,7 @@ export function absoluteUrl(path: string) {
 
 export function localePath(locale: Locale, path = "") {
   const normalized = path ? `/${path.replace(/^\/+/, "")}` : "";
-  return `/${locale}${normalized}`;
+  return publicPathForLocale(normalized || "/", locale);
 }
 
 export function localeAlternates(locale: Locale, path = "") {
@@ -65,6 +66,7 @@ export function localeAlternates(locale: Locale, path = "") {
     languages: {
       en: localePath("en", path),
       nl: localePath("nl", path),
+      "x-default": localePath("en", path),
     },
   };
 }

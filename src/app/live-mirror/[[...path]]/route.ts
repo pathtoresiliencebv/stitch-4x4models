@@ -1,3 +1,4 @@
+import { finishMirrorSeo } from "@/lib/mirror-seo";
 import { bridgeSecret, hasCmsConnection, requestEntity } from "@/lib/base44-transport";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -25,6 +26,8 @@ import {
 } from "@/lib/mirror-cms";
 import {
   applyPublishedBlogPosts,
+  blogSurfaceForPost,
+  publishedPostsForLocale,
   extractStructuredArticleContent,
   isBlogPublicSurface,
   needsStructuredArticleFallback,
@@ -296,21 +299,6 @@ function injectMobileNav(html: string, pathname: string) {
   return html.replace("</header>", `</header>${mobileNavHtml(pathname)}`);
 }
 
-function absoluteSiteUrl(pathname: string) {
-  return `${SITE_ORIGIN}${pathname === "/" ? "/" : pathname}`;
-}
-
-function alternateLinkTags(pathname: string) {
-  const enPath = publicPathForLocale(pathname, "en");
-  const nlPath = publicPathForLocale(pathname, "nl");
-
-  return [
-    `<link rel="alternate" hrefLang="en" href="${absoluteSiteUrl(enPath)}"/>`,
-    `<link rel="alternate" hrefLang="nl" href="${absoluteSiteUrl(nlPath)}"/>`,
-    `<link rel="alternate" hrefLang="x-default" href="${absoluteSiteUrl(enPath)}"/>`,
-  ].join("");
-}
-
 function rewriteHtmlLang(html: string, locale: Locale) {
   if (/<html\b[^>]*\blang="/i.test(html)) {
     return html.replace(/<html\b([^>]*)\blang="[^"]*"/i, `<html$1lang="${locale}"`);
@@ -340,26 +328,10 @@ function shouldLocalizeHref(pathname: string) {
 function rewriteLocalizedInternalLinks(html: string, locale: Locale) {
   return html.replace(/href="\/([^"#?]*)(\?[^"]*)?"/g, (match, pathPart: string, query = "") => {
     const pathname = `/${pathPart}`;
-    if (!shouldLocalizeHref(pathname)) return match;
+    if (!shouldLocalizeHref(pathname) || /^\?lang=(nl|en)$/.test(query)) return match;
 
     return `href="${publicPathForLocale(pathname, locale)}${query}"`;
   });
-}
-
-function rewriteCanonicalUrls(html: string, pathname: string) {
-  const canonicalUrl = `${SITE_ORIGIN}${pathname === "/" ? "/" : pathname}`;
-  const normalized = html
-    .replaceAll("https://4x4models.com", SITE_ORIGIN)
-    .replaceAll("http://4x4models.com", SITE_ORIGIN)
-    .replace(/<link\s+rel="alternate"[^>]*>/gi, "");
-
-  const withCanonical = normalized.includes('rel="canonical"')
-    ? normalized.replace(/<link rel="canonical" href="[^"]*"\/?>/g, `<link rel="canonical" href="${canonicalUrl}"/>${alternateLinkTags(pathname)}`)
-    : normalized.replace("</head>", `<link rel="canonical" href="${canonicalUrl}"/>${alternateLinkTags(pathname)}</head>`);
-
-  return withCanonical
-    .replace(/<meta property="og:url" content="[^"]*"\/?>/g, `<meta property="og:url" content="${canonicalUrl}"/>`)
-    .replace(/<meta name="twitter:url" content="[^"]*"\/?>/g, `<meta name="twitter:url" content="${canonicalUrl}"/>`);
 }
 
 function escapeHtml(value: string) {
@@ -500,13 +472,15 @@ async function renderSearchPage(request: Request, pathname: string, pages: Recor
   const shellWithMetadata = rewriteSearchMetadata(shell.html, locale, query);
   const html = replaceMainContent(shellWithMetadata, renderSearchContent(query, results, locale));
 
-  return new Response(applyMirrorTransforms(html, canonicalPathname, locale), {
+  const transformed = applyMirrorTransforms(html, canonicalPathname, locale);
+  return new Response(finishMirrorSeo(transformed, canonicalPathname, false), {
     headers: {
       "content-type": "text/html; charset=utf-8",
       "cache-control": "public, max-age=0, must-revalidate",
       "x-mirror-source": "local",
       "x-mirror-locale": locale,
       "x-mirror-content-path": "search-index",
+      "X-Robots-Tag": "noindex, follow",
     },
   });
 }
@@ -666,7 +640,7 @@ async function readPublishedBlogPosts(pathname: string) {
     is_product: false,
   };
   const result = await readBase44EntityResult<BlogPost>("BlogPost", filter, {
-    limit: 250,
+    limit: 1000,
     sortBy: "-published_at",
   });
   return {
@@ -783,25 +757,13 @@ async function readBase44MirrorPage(
 }
 
 function applyMirrorTransforms(html: string, pathname: string, locale: Locale) {
-  const transformed = rewriteHtmlLang(
-    rewriteCanonicalUrls(
-      injectMobileNav(
-        injectHeaderSearch(
-          rewriteLanguageSwitcher(
-            rewriteLocalizedInternalLinks(
-              addCardImageVars(rewriteBrandAssets(rewriteLocalImageUrls(html))),
-              locale,
-            ),
-            pathname,
-          ),
-          pathname,
-        ),
-        pathname,
-      ),
-      pathname,
-    ),
-    locale,
-  );
+  const normalized = html
+    .replaceAll("https://4x4models.com", SITE_ORIGIN)
+    .replaceAll("http://4x4models.com", SITE_ORIGIN);
+  const assets = addCardImageVars(rewriteBrandAssets(rewriteLocalImageUrls(normalized)));
+  const localized = rewriteLanguageSwitcher(rewriteLocalizedInternalLinks(assets, locale), pathname);
+  const navigation = injectMobileNav(injectHeaderSearch(localized, pathname), pathname);
+  const transformed = rewriteHtmlLang(navigation, locale);
 
   return injectMirrorOverrides(
     addPremiumBodyClass(fixMirrorA11ySemantics(transformed)),
@@ -950,7 +912,13 @@ export async function GET(
   const carouselResult = applyVehicleCarousels(blogResult.html, resolved.locale);
   const localizedHtml = rewriteLocalizedInternalLinks(carouselResult.html, resolved.locale);
 
-  return new Response(localizedHtml, {
+  const otherLocale = resolved.locale === "nl" ? "en" : "nl";
+  const base = stripSupportedLocalePrefix(resolved.publicPathname);
+  const translated = !("dynamic" in resolved) || (blogResult.detail &&
+    publishedPostsForLocale(publishedBlogPosts, otherLocale).some((post) =>
+      "/" + blogSurfaceForPost(post) + "/" + post.slug === base));
+  const result = finishMirrorSeo(localizedHtml, resolved.publicPathname, translated);
+  return new Response(result, {
     headers: {
       "content-type": "text/html; charset=utf-8",
       "cache-control": "public, max-age=0, must-revalidate",

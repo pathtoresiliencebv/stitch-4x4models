@@ -4,31 +4,36 @@ import { requireAdminApiSession } from "@/lib/auth/admin-api";
 import { base44Fetch, base44List } from "@/lib/base44-api";
 import type { SeoAuditIssue, SeoTask } from "@/types/base44";
 
+type Mutation = {
+  entity?: string;
+  id?: string;
+  status?: string;
+  scheduled_date?: string;
+};
+
+function validateMutation(body: Mutation | null) {
+  if (!body || typeof body.id !== "string" || !/^[a-f0-9]{24}$/i.test(body.id) ||
+      (body.entity !== "SeoTask" && body.entity !== "SeoAuditIssue")) {
+    return "Invalid SEO mutation";
+  }
+  const allowed = body.entity === "SeoTask"
+    ? ["todo", "in_progress", "ready", "scheduled", "done"]
+    : ["open", "in_progress", "fixed", "ignored"];
+  if (!body.status || !allowed.includes(body.status)) return "Unsupported SEO status";
+  if (body.status === "scheduled" && !(Date.parse(body.scheduled_date || "") > Date.now())) {
+    return "Kies een tijdstip in de toekomst.";
+  }
+}
+
 export async function PUT(request: NextRequest) {
   const auth = await requireAdminApiSession();
   if (auth.response) return auth.response;
 
   try {
-    const body = (await request.json()) as {
-      entity?: "SeoTask" | "SeoAuditIssue";
-      id?: string;
-      status?: string;
-      scheduled_date?: string;
-      due_date?: string;
-    };
-    if (!body.id || !body.entity || !["SeoTask", "SeoAuditIssue"].includes(body.entity)) {
-      return NextResponse.json({ error: "Invalid SEO mutation" }, { status: 400 });
-    }
-    const allowedTaskStatuses = ["todo", "in_progress", "ready", "scheduled", "done"];
-    const allowedIssueStatuses = ["open", "in_progress", "fixed", "ignored"];
-    const allowed = body.entity === "SeoTask" ? allowedTaskStatuses : allowedIssueStatuses;
-    if (!body.status || !allowed.includes(body.status)) {
-      return NextResponse.json({ error: "Unsupported SEO status" }, { status: 400 });
-    }
+    const body = await request.json().catch(() => null);
+    const error = validateMutation(body);
+    if (error) return NextResponse.json({ error }, { status: 400 });
 
-    if (body.status === "scheduled" && !(Date.parse(body.scheduled_date || "") > Date.now())) {
-      return NextResponse.json({ error: "Kies een tijdstip in de toekomst." }, { status: 400 });
-    }
     const payload = body.entity === "SeoTask"
       ? {
           status: body.status,

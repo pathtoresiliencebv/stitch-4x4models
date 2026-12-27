@@ -3,6 +3,11 @@ import { isCasdoorConfigured, isBase44AuthEnabled } from "@/lib/auth/casdoor";
 import Link from "next/link";
 import { ArrowRight, UserPlus } from "lucide-react";
 
+export const metadata = {
+  robots: { index: false, follow: false },
+  alternates: null,
+};
+
 export default async function RegisterPage({
   searchParams,
 }: {

@@ -1,70 +1,26 @@
-import type { MetadataRoute } from "next";
-import manifest from "@/data/live-mirror/manifest.json";
-import { mirrorImageForPath } from "@/data/live-mirror/image-map";
-import { publicPathForLocale, stripSupportedLocalePrefix } from "@/lib/i18n-routing";
+import { base44List } from "@/lib/base44-api";
+import { buildPublicSitemap, type PageInfo } from "@/lib/public-sitemap";
+import type { BlogPost } from "@/types/blog";
 
-type MirrorManifest = {
-  pages: Record<string, string>;
-};
+export const dynamic = "force-dynamic";
 
-const SITEMAP_ORIGIN = "https://www.4x4models.com";
-const routes = Object.keys((manifest as MirrorManifest).pages).sort();
-const publicRoutes = Array.from(new Set(
-  routes.flatMap((path) => {
-    const basePath = stripSupportedLocalePrefix(path);
-    return [
-      publicPathForLocale(basePath, "en"),
-      publicPathForLocale(basePath, "nl"),
-    ];
-  })
-)).sort();
-
-function sitemapUrl(path: string) {
-  return new URL(path, SITEMAP_ORIGIN).toString();
+async function published<T>(entity: "WebsitePage" | "BlogPost") {
+  const blog = entity === "BlogPost";
+  const webshop = process.env.NEXT_PUBLIC_WEBSHOP_ID;
+  try {
+    const { records } = await base44List<T>(entity, {
+      q: { status: "published", ...(blog ? { is_product: false } : webshop ? { webshop_id: webshop } : {}) },
+      limit: 1000,
+      sort_by: blog ? "-published_at" : "-updated_date",
+    });
+    return records;
+  } catch {
+    console.warn("Sitemap could not refresh", entity);
+    return [];
+  }
 }
 
-function localizedAlternates(path: string) {
-  const basePath = stripSupportedLocalePrefix(path);
-  const enPath = publicPathForLocale(basePath, "en");
-  const nlPath = publicPathForLocale(basePath, "nl");
-
-  return {
-    languages: {
-      en: sitemapUrl(enPath),
-      nl: sitemapUrl(nlPath),
-      "x-default": sitemapUrl(enPath),
-    },
-  };
-}
-
-function routePriority(path: string) {
-  const basePath = stripSupportedLocalePrefix(path);
-  if (basePath === "/") return 1;
-  if (["/merken", "/amerikaans", "/collecties", "/blog", "/journal", "/shop", "/forum"].includes(basePath)) return 0.9;
-  if (basePath.split("/").length <= 3) return 0.75;
-  return 0.62;
-}
-
-function changeFrequency(path: string): MetadataRoute.Sitemap[number]["changeFrequency"] {
-  const basePath = stripSupportedLocalePrefix(path);
-  if (basePath === "/" || basePath === "/journal" || basePath.startsWith("/journal/")) return "daily";
-  if (basePath === "/blog" || basePath.startsWith("/blog/") || basePath === "/shop" || basePath.startsWith("/shop/")) return "weekly";
-  return "monthly";
-}
-
-export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
-  return publicRoutes.map((path) => {
-    const image = mirrorImageForPath(stripSupportedLocalePrefix(path));
-
-    return {
-      url: sitemapUrl(path),
-      lastModified: now,
-      changeFrequency: changeFrequency(path),
-      priority: routePriority(path),
-      images: image ? [sitemapUrl(image)] : undefined,
-      alternates: localizedAlternates(path),
-    };
-  });
+export default async function sitemap() {
+  const [pages, posts] = await Promise.all([published<PageInfo>("WebsitePage"), published<BlogPost>("BlogPost")]);
+  return buildPublicSitemap(pages, posts);
 }
