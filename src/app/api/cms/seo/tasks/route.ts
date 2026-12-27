@@ -26,10 +26,13 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: "Unsupported SEO status" }, { status: 400 });
     }
 
+    if (body.status === "scheduled" && !(Date.parse(body.scheduled_date || "") > Date.now())) {
+      return NextResponse.json({ error: "Kies een tijdstip in de toekomst." }, { status: 400 });
+    }
     const payload = body.entity === "SeoTask"
       ? {
           status: body.status,
-          scheduled_date: body.status === "scheduled" ? body.scheduled_date || new Date().toISOString() : undefined,
+          scheduled_date: body.status === "scheduled" ? body.scheduled_date : null,
           due_date: body.due_date || undefined,
         }
       : { status: body.status };

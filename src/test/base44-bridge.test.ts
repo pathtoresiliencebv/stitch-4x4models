@@ -63,3 +63,19 @@ it.each(["admin", "user"])("checks the server-side Base44 role for %s", async (r
     expect(result.headers.get("location")).toContain("auth=failed");
   }
 });
+
+it("only lets the configured cron call the publication function", async () => {
+  const { GET } = await import("@/app/api/cron/publish/route");
+  const url = origin + "/api/cron/publish";
+  vi.stubEnv("CRON_SECRET", "test-clock");
+  expect((await GET(new Request(url))).status).toBe(401);
+  expect(fetch).not.toHaveBeenCalled();
+  vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 204 }));
+  const request = new Request(url, { headers: { authorization: "Bearer test-clock" } });
+  expect((await GET(request)).status).toBe(204);
+  const [target, init] = vi.mocked(fetch).mock.calls[0];
+  expect(target).toBe("https://stimulating-growth-suite-ai.base44.app/api/functions/publishScheduledPosts");
+  expect(new Headers(init?.headers).get("x-cms-secret")).toBe("test-bridge");
+  vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 403 }));
+  expect((await GET(request)).status).toBe(502);
+});

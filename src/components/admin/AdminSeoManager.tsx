@@ -46,6 +46,7 @@ export default function AdminSeoManager({
   const [tasks, setTasks] = useState(initialTasks);
   const [issues, setIssues] = useState(initialIssues);
   const [query, setQuery] = useState("");
+  const [planningId, setPlanningId] = useState("");
   const [workingId, setWorkingId] = useState("");
   const [syncing, setSyncing] = useState(false);
   const [message, setMessage] = useState("");
@@ -92,6 +93,7 @@ export default function AdminSeoManager({
       } else {
         setIssues((current) => current.map((record) => record.id === id ? result.record as SeoAuditIssue : record));
       }
+      setPlanningId("");
       setMessage("SEO-planning bijgewerkt.");
     } catch {
       setError("SEO-status kon niet worden opgeslagen. Controleer de verbinding en probeer opnieuw.");
@@ -222,7 +224,10 @@ export default function AdminSeoManager({
                         disabled={busy}
                         aria-label={`Status van ${task.title}`}
                         className="rounded border border-[#d8cfc0] bg-white px-2 py-2 text-xs font-semibold"
-                        onChange={(event) => updateSeoRecord("SeoTask", task.id, event.target.value)}
+                        onChange={(event) => {
+                          if (event.target.value === "scheduled") setPlanningId(task.id);
+                          else void updateSeoRecord("SeoTask", task.id, event.target.value);
+                        }}
                         value={task.status || "todo"}
                       >
                         <option value="todo">Te doen</option>
@@ -233,6 +238,30 @@ export default function AdminSeoManager({
                       </select>
                       <a className="rounded border border-[#d8cfc0] bg-white px-3 py-2 text-center text-xs font-bold text-[#855311]" href={`/admin/content?slug=${encodeURIComponent(task.page_slug || "home")}`}>Open pagina</a>
                     </div>
+                    {task.status === "scheduled" && (
+                      <button type="button" className="mt-2 text-sm underline" onClick={() => setPlanningId(task.id)}>
+                        Wijzig planning {task.scheduled_date && new Date(task.scheduled_date).toLocaleString("nl-NL", { timeZone: "Europe/Amsterdam" })} (Amsterdam)
+                      </button>
+                    )}
+                    {planningId === task.id && (
+                      <form className="mt-3 flex flex-wrap items-end gap-3 text-sm" onSubmit={(event) => {
+                        event.preventDefault();
+                        const input = event.currentTarget.elements.namedItem("time") as HTMLInputElement;
+                        if (!(Date.parse(input.value) > Date.now())) {
+                          input.setCustomValidity("Kies een tijdstip in de toekomst.");
+                          input.reportValidity();
+                          return;
+                        }
+                        void updateSeoRecord("SeoTask", task.id, "scheduled", new Date(input.value).toISOString());
+                      }}>
+                        <label>Inplannen ({Intl.DateTimeFormat().resolvedOptions().timeZone})
+                          <input type="datetime-local" name="time" required onChange={event => event.currentTarget.setCustomValidity("")}
+                            className="mt-1 block max-w-full rounded border p-2" />
+                        </label>
+                        <button className="rounded bg-stone-900 px-3 py-2 text-white" disabled={busy}>Opslaan</button>
+                        <button type="button" className="p-2 underline" disabled={busy} onClick={() => setPlanningId("")}>Annuleren</button>
+                      </form>
+                    )}
                   </div>
                 ))}
               </div>

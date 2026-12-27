@@ -13,13 +13,13 @@ export function hasCmsConnection() {
   return Boolean(bridgeSecret() || (key && key !== "[SENSITIVE]"));
 }
 
-export function sendToBridge(payload: object | FormData) {
+export function sendToBridge(payload: object | FormData, action: "vercelCms" | "publishScheduledPosts" = "vercelCms") {
   const secret = bridgeSecret();
   if (!secret) throw new Error("CMS bridge is not configured");
   const headers = new Headers({ "x-cms-secret": secret });
   const form = payload instanceof FormData;
   if (!form) headers.set("Content-Type", "application/json");
-  return fetch(`${appOrigin}/api/functions/vercelCms`, {
+  return fetch(`${appOrigin}/api/functions/${action}`, {
     method: "POST",
     headers,
     body: form ? payload : JSON.stringify(payload),
