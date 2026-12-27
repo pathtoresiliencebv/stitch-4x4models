@@ -39,8 +39,8 @@
     "g-class-w461": "/images/editorial/g-class-w461.jpg",
     "g550": "/images/editorial/g550.jpg",
     "g580-eq": "/images/editorial/g580-eq.jpg",
-    "l200-triton": "/images/editorial/l200-triton.jpg",
-    "outlander-phev": "/images/editorial/outlander-phev.jpg",
+    "l200-triton": "/images/editorial/triton-4wd.jpg",
+    "outlander-phev": "/images/editorial/outlander-gnw.jpg",
     "pajero": "/images/editorial/pajero.jpg",
     "pajero-sport": "/images/editorial/pajero-sport.jpg",
     "frontier": "/images/editorial/frontier.jpg",
@@ -52,11 +52,11 @@
     "ram-2500-power-wagon": "/images/editorial/ram-2500-power-wagon.jpg",
     "scout-80": "/images/editorial/scout-80.jpg",
     "scout-ii": "/images/editorial/scout-ii.jpg",
-    "scout-traveler": "/images/editorial/scout-traveler.jpg",
+    "scout-traveler": "/images/editorial/scout-traveler-profile.png",
     "jimny": "/images/editorial/jimny.jpg",
     "samurai-sj": "/images/editorial/samurai-sj.jpg",
     "sj410-sj413": "/images/editorial/sj410-sj413.jpg",
-    "4runner": "/images/editorial/4runner.jpg",
+    "4runner": "/images/editorial/4runner-n280.jpg",
     "fj-cruiser": "/images/editorial/fj-cruiser.jpg",
     "hilux": "/images/editorial/hilux.jpg",
     "land-cruiser-250": "/images/editorial/land-cruiser-250.jpg",
@@ -87,7 +87,10 @@
     "welk-4x4-model-is-het-beste-voor-off-road-rijden": "/images/editorial/welk-4x4-model-is-het-beste-voor-off-road-rijden.jpg",
     "de-geschiedenis-van-de-toyota-hilux": "/images/editorial/de-geschiedenis-van-de-toyota-hilux.jpg",
     "sierra-at4x": "/images/editorial/sierra-at4x.jpg",
-    "fj-cruiser-ultimate": "/images/editorial/fj-cruiser-ultimate.jpg"
+    "fj-cruiser-ultimate": "/images/editorial/fj-final.jpg",
+    "fusilier": "/images/editorial/fusilier-profile.png",
+    "bronco-everglades": "/images/editorial/bronco-everglades-profile.png",
+    "scout-traveler-productie-2027": "/images/editorial/scout-traveler-profile.png"
   },
   "dimensions": {
     "fang-cheng-bao-bao-5.jpg": [
@@ -429,6 +432,34 @@
     "lean-overland-setup.jpg": [
       795,
       576
+    ],
+    "4runner-n280.jpg": [
+      960,
+      692
+    ],
+    "outlander-gnw.jpg": [
+      960,
+      565
+    ],
+    "triton-4wd.jpg": [
+      960,
+      540
+    ],
+    "fj-final.jpg": [
+      960,
+      720
+    ],
+    "scout-traveler-profile.png": [
+      1200,
+      750
+    ],
+    "fusilier-profile.png": [
+      1200,
+      750
+    ],
+    "bronco-everglades-profile.png": [
+      1200,
+      750
     ]
   }
 }

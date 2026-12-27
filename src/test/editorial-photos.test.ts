@@ -33,3 +33,18 @@ it("keeps article photos distinct and model navigation readable without generic 
   expect(result.html).toContain(">Toyota</a>");
   expect(result.html).not.toContain("generic.jpg");
 });
+
+it.each([
+  ["toyota/4runner", "4runner-n280.jpg"],
+  ["toyota/fj-cruiser-ultimate", "fj-final.jpg"],
+  ["mitsubishi/outlander-phev", "outlander-gnw.jpg"],
+  ["mitsubishi/l200-triton", "triton-4wd.jpg"],
+  ["ineos-fusilier/fusilier", "fusilier-profile.png"],
+  ["ford/bronco-everglades", "bronco-everglades-profile.png"],
+  ["scout/scout-traveler", "scout-traveler-profile.png"],
+])("does not substitute the brand or another generation for %s", (slug, filename) => {
+  const path = "/merken/" + slug;
+  const brand = slug.split("/")[0].replace("-fusilier", "");
+  expect(imageWithFallback("/images/brands/" + brand + ".jpg", path)).toBe("/images/editorial/" + filename);
+  expect(mirrorImageForPath("/nl" + path)).toBe("/images/editorial/" + filename);
+});
