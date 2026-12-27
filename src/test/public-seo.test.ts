@@ -97,3 +97,20 @@ describe("Public SEO", () => {
     expect($("link[hreflang]")).toHaveLength(0);
   });
 });
+
+describe("Moved Dutch articles", () => {
+  it("only redirects former English addresses after the target is published", async () => {
+    const { movedDutchArticle } = await import("@/lib/i18n-routing");
+    const path = "/blog/de-geschiedenis-van-de-toyota-hilux";
+    expect(movedDutchArticle(path, false)).toBeUndefined();
+    expect(movedDutchArticle(path, true)).toBe("/nl" + path);
+    expect(movedDutchArticle("/nl" + path, true)).toBeUndefined();
+    expect(movedDutchArticle("/blog/another-post", true)).toBeUndefined();
+  });
+
+  it("links to the other language listing when no translation exists", () => {
+    const html = shell.replace("<main>", '<a class="language-switcher__link" href="/blog/example">EN</a><main>');
+    const $ = load(finishMirrorSeo(html, "/nl/blog/example", false));
+    expect($(".language-switcher__link").attr("href")).toBe("/blog?lang=en");
+  });
+});

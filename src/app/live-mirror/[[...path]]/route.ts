@@ -6,6 +6,7 @@ import manifest from "@/data/live-mirror/manifest.json";
 import { mirrorCssVarsForHref } from "@/data/live-mirror/image-map";
 import {
   localeForPublicPathname,
+  movedDutchArticle,
   publicPathForLocale,
   stripSupportedLocalePrefix,
   type Locale,
@@ -901,22 +902,33 @@ export async function GET(
     resolved.publicPathname,
     resolved.locale,
   );
+  const base = stripSupportedLocalePrefix(resolved.publicPathname);
+  const otherLocale = resolved.locale === "nl" ? "en" : "nl";
+  const hasAlternate = "dynamic" in resolved &&
+    publishedPostsForLocale(publishedBlogPosts, otherLocale).some((post) =>
+      "/" + blogSurfaceForPost(post) + "/" + post.slug === base);
   if (
     "dynamic" in resolved &&
     resolved.dynamic &&
     !hasDynamicCmsContent &&
     !blogResult.detail
   ) {
+    const destination = movedDutchArticle(resolved.publicPathname, hasAlternate);
+    if (destination) {
+      const params = new URL(request.url).searchParams;
+      params.delete("lang");
+      params.delete("locale");
+      return new Response(null, {
+        status: 308,
+        headers: { Location: destination + (params.size ? "?" + params : "") },
+      });
+    }
     return notFoundResponse();
   }
   const carouselResult = applyVehicleCarousels(blogResult.html, resolved.locale);
   const localizedHtml = rewriteLocalizedInternalLinks(carouselResult.html, resolved.locale);
 
-  const otherLocale = resolved.locale === "nl" ? "en" : "nl";
-  const base = stripSupportedLocalePrefix(resolved.publicPathname);
-  const translated = !("dynamic" in resolved) || (blogResult.detail &&
-    publishedPostsForLocale(publishedBlogPosts, otherLocale).some((post) =>
-      "/" + blogSurfaceForPost(post) + "/" + post.slug === base));
+  const translated = !("dynamic" in resolved) || (blogResult.detail && hasAlternate);
   const result = finishMirrorSeo(localizedHtml, resolved.publicPathname, translated);
   return new Response(result, {
     headers: {

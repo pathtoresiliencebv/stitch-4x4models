@@ -61,12 +61,17 @@ function visibleProduct($: CheerioAPI, path: string, image: string, description:
     path, amount, ["op voorraad", "in stock"].includes(stock) ? 1 : 0);
 }
 
-export function finishMirrorSeo(html: string, path: string, translated: boolean) {
-  const $ = load(html);
-  const locale = localeForPublicPathname(path);
-  const base = stripSupportedLocalePrefix(path);
-  const search = base === "/zoeken" || base === "/search";
-  const url = absoluteUrl(path);
+type Page = {
+  path: string;
+  base: string;
+  locale: "nl" | "en";
+  url: string;
+  search: boolean;
+};
+
+type Preview = Page & { title: string; description: string; image: string };
+
+function setLinks($: CheerioAPI, { path, base, locale, url, search }: Page, translated: boolean) {
   const head = $("head");
   sizeImages($);
   $('meta[name="viewport"]').slice(1).remove();
@@ -78,21 +83,23 @@ export function finishMirrorSeo(html: string, path: string, translated: boolean)
       $("<link>").attr({ rel: "alternate", hreflang: lang, href }).appendTo(head);
     }
   }
+  if (!translated && !search) {
+    // A missing translation should lead to the other language's listing, never a 404.
+    const lang = locale === "nl" ? "en" : "nl";
+    const listing = base.match(/^\/(blog|journal)\//)?.[1];
+    const target = publicPathForLocale(listing ? "/" + listing : "/", lang);
+    $(".language-switcher__link:not(.is-active)").attr({
+      href: target + "?lang=" + lang,
+      "aria-label": lang === "en" ? "Browse in English" : "Bekijk in het Nederlands",
+    });
+  }
   if (search) {
     $('meta[name="robots"]').remove();
     $("<meta>").attr({ name: "robots", content: "noindex, follow" }).appendTo(head);
   }
+}
 
-  const title = pageTitle($, base, locale);
-  const headings = $("main h1");
-  if (headings.length === 2 && headings.first().text().trim() === headings.last().text().trim()) {
-    headings.last().remove();
-  }
-  const description = $('meta[name="description"]').first().attr("content") || "";
-  const hero = $("main img").first();
-  const article = /^\/(blog|journal)\/[^/]+$/.test(base);
-  const image = (base === "/" ? preview : normalizeCmsImageUrl(hero.attr("src"))) || mirrorImageForPath(base);
-  const alt = base === "/" ? title : hero.attr("alt") || title;
+function setSocialTags($: CheerioAPI, { title, description, image, locale, url }: Preview, alt: string, article: boolean) {
   const size = dimensions(image);
   const meta = {
     "og:title": title, "og:description": description, "og:url": url, "og:site_name": "4x4models",
@@ -105,35 +112,58 @@ export function finishMirrorSeo(html: string, path: string, translated: boolean)
   for (const [key, content] of Object.entries(meta)) {
     const attribute = key.startsWith("og:") ? "property" : "name";
     $(`meta[${attribute}="${key}"]`).remove();
-    if (content) $("<meta>").attr({ [attribute]: key, content }).appendTo(head);
+    if (content) $("<meta>").attr({ [attribute]: key, content }).appendTo("head");
   }
+}
 
-  if (!search) {
-    const home = absoluteUrl(publicPathForLocale("/", locale));
-    const site = { ...websiteJsonLd(), "@id": home + "#website", url: home, inLanguage: locale };
-    const graph: object[] = [{
-      "@type": "WebPage", url, name: title, description, inLanguage: locale, isPartOf: site,
-      primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(image) },
-    }];
-    if (base === "/") {
-      graph.push({ ...organizationJsonLd(), logo: absoluteUrl("/images/brand/logo.png") });
-    } else {
-      const [, section, detail] = base.split("/");
-      const crumbs = [{ name: "Home", path: home }];
-      if (detail && ["merken", "shop", "blog", "journal", "collecties", "forum"].includes(section)) {
-        const name = locale === "en" && section === "merken" ? "Brands"
-          : locale === "en" && section === "collecties" ? "Collections" : section[0].toUpperCase() + section.slice(1);
-        crumbs.push({ name, path: publicPathForLocale("/" + section, locale) });
-      }
-      crumbs.push({ name: $("main h1").first().text().trim() || title, path });
-      graph.push(breadcrumbsJsonLd(crumbs));
-      if (section === "shop" && detail) {
-        const product = visibleProduct($, path, image, description);
-        if (product) graph.push(product);
-      }
+function addSchema($: CheerioAPI, { title, description, image, locale, url, base, path }: Preview) {
+  const home = absoluteUrl(publicPathForLocale("/", locale));
+  const site = { ...websiteJsonLd(), "@id": home + "#website", url: home, inLanguage: locale };
+  const graph: object[] = [{
+    "@type": "WebPage", url, name: title, description, inLanguage: locale, isPartOf: site,
+    primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(image) },
+  }];
+  if (base === "/") {
+    graph.push({ ...organizationJsonLd(), logo: absoluteUrl("/images/brand/logo.png") });
+  } else {
+    const [, section, detail] = base.split("/");
+    const crumbs = [{ name: "Home", path: home }];
+    if (detail && ["merken", "shop", "blog", "journal", "collecties", "forum"].includes(section)) {
+      const name = locale === "en" && section === "merken" ? "Brands"
+        : locale === "en" && section === "collecties" ? "Collections" : section[0].toUpperCase() + section.slice(1);
+      crumbs.push({ name, path: publicPathForLocale("/" + section, locale) });
     }
-    const data = jsonLd({ "@context": "https://schema.org", "@graph": graph });
-    $("<script>").attr("type", "application/ld+json").text(data).appendTo(head);
+    crumbs.push({ name: $("main h1").first().text().trim() || title, path });
+    graph.push(breadcrumbsJsonLd(crumbs));
+    if (section === "shop" && detail) {
+      const product = visibleProduct($, path, image, description);
+      if (product) graph.push(product);
+    }
   }
+  const data = jsonLd({ "@context": "https://schema.org", "@graph": graph });
+  $("<script>").attr("type", "application/ld+json").text(data).appendTo("head");
+}
+
+export function finishMirrorSeo(html: string, path: string, translated: boolean) {
+  const $ = load(html);
+  const locale = localeForPublicPathname(path);
+  const base = stripSupportedLocalePrefix(path);
+  const search = base === "/zoeken" || base === "/search";
+  const url = absoluteUrl(path);
+  const page = { path, base, locale, url, search };
+  setLinks($, page, translated);
+  const title = pageTitle($, base, locale);
+  const headings = $("main h1");
+  if (headings.length === 2 && headings.first().text().trim() === headings.last().text().trim()) {
+    headings.last().remove();
+  }
+  const description = $('meta[name="description"]').first().attr("content") || "";
+  const hero = $("main img").first();
+  const article = /^\/(blog|journal)\/[^/]+$/.test(base);
+  const image = (base === "/" ? preview : normalizeCmsImageUrl(hero.attr("src"))) || mirrorImageForPath(base);
+  const alt = base === "/" ? title : hero.attr("alt") || title;
+  const previewData = { ...page, title, description, image };
+  setSocialTags($, previewData, alt, article);
+  if (!search) addSchema($, previewData);
   return $.html();
 }

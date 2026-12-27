@@ -60,3 +60,15 @@ export function preferredLocaleFromAcceptLanguage(header: string | null): Locale
 
   return preferred === "nl" || preferred?.startsWith("nl-") ? "nl" : "en";
 }
+
+// These Dutch articles originally appeared at unprefixed English URLs.
+const movedArticles = new Set([
+  "/blog/ontdek-de-beste-4x4-modellen-van-2025-4x4models-com",
+  "/blog/de-beste-off-road-truck-modellen-voor-avonturiers",
+  "/blog/de-geschiedenis-van-de-toyota-hilux",
+  "/blog/welk-4x4-model-is-het-beste-voor-off-road-rijden",
+]);
+
+export function movedDutchArticle(path: string, hasDutchVersion: boolean) {
+  return hasDutchVersion && movedArticles.has(path) ? publicPathForLocale(path, "nl") : undefined;
+}
