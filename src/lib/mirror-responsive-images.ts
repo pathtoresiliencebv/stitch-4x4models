@@ -65,6 +65,17 @@ export function applyResponsiveImages($: CheerioAPI, base: string) {
     el.attr("style", el.attr("style")!.replace(/url\((['"]?)(\/images\/[\w./-]+\.jpg)\1\)/g,
       (original, quote, path) => widthFor(path) ? `url(${quote}${asset(path, 480)}${quote})` : original));
   });
+  applySectionCover($, base);
+}
+
+function applySectionCover($: CheerioAPI, base: string) {
+  const banner = $("main > div > section:first-child, main article > section:first-child")
+    .filter(":has(h1):not(:has(img))").first();
+  if (banner.length) {
+    const custom = banner.attr("data-cms-image");
+    const cover = custom && custom !== "/images/hero/homepage.jpg" ? custom : mirrorImageForPath(base);
+    if (cover !== "/images/hero/homepage.jpg" && widthFor(cover)) banner.css("--mirror-cover", "url('" + asset(cover, 960) + "')");
+  }
 }
 
 function updatePreloads($: CheerioAPI, sizesByPath: Map<string, string>) {

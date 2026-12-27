@@ -57,6 +57,10 @@ function removeRepeatedActions($: CheerioAPI) {
 }
 
 function shopActions($: CheerioAPI) {
+  $("main h2 + span").each((_, node) => {
+    const text = $(node).text().trim();
+    if (/^\d+ boards$/.test(text)) $(node).text(text.replace("boards", "categories"));
+  });
   $('main a[href="/over-ons"].inline-flex').each((_, node) => {
     const link = $(node);
     if (/^(Enquire|Request|Vraag aan|Request info|Request information|Ask about)\s*→$/.test(link.text().trim())) {

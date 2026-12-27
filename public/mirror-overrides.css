@@ -298,7 +298,7 @@
   background:
     linear-gradient(180deg, rgba(9, 8, 7, 0.2), rgba(9, 8, 7, 0.24) 38%, rgba(9, 8, 7, 0.82)),
     linear-gradient(90deg, rgba(7, 6, 5, 0.72), rgba(7, 6, 5, 0.16) 58%, rgba(7, 6, 5, 0.52)),
-    var(--mirror-cover) center / cover no-repeat !important;
+    var(--mirror-cover) center / cover no-repeat #211d18 !important;
   color: var(--mirror-ivory) !important;
 }
 
@@ -427,7 +427,7 @@ main a.group.no-underline:where(:has(> div)) {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: var(--card-photo, url("/images/responsive/480/hero/homepage.jpg.webp"));
+  background-image: var(--card-photo, none);
   background-size: cover;
   background-position: center;
   opacity: 0.9;
@@ -573,7 +573,7 @@ main a.group.no-underline:where(:has(> div)) {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: var(--card-photo, url("/images/responsive/480/hero/homepage.jpg.webp"));
+  background-image: var(--card-photo, none);
   background-size: cover;
   background-position: center;
   opacity: 0.82;
@@ -600,14 +600,14 @@ main a.group.no-underline:where(:has(> div)) {
   transform: scale(1.055);
 }
 
-.mirror-premium main a[href^="/merken/"] > div:first-child::before,
+.mirror-premium main a.group[href^="/merken/"] > div:first-child::before,
 .mirror-premium main a[href^="/collecties/"] > div:first-child::before,
 .mirror-premium main a[href^="/journal/"] > div:first-child::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: var(--card-photo, url("/images/responsive/480/hero/homepage.jpg.webp"));
+  background-image: var(--card-photo, none);
   background-size: cover;
   background-position: center;
   opacity: 0.88;
@@ -974,7 +974,7 @@ main a.group.no-underline:where(:has(> div)) {
   background:
     linear-gradient(180deg, rgba(10, 9, 8, 0.18), rgba(10, 9, 8, 0.58)),
     linear-gradient(90deg, rgba(12, 10, 9, 0.82), rgba(12, 10, 9, 0.28) 62%, rgba(12, 10, 9, 0.76)),
-    var(--mirror-cover) center / cover no-repeat;
+    var(--mirror-cover) center / cover no-repeat #211d18;
   color: var(--mirror-ivory);
 }
 
@@ -2354,12 +2354,7 @@ main a.group.no-underline:where(:has(> div)) {
 
 
 .mirror-premium {
-  --mirror-cover: url("/images/responsive/960/hero/homepage.jpg.webp");
-}
-@media (min-width: 961px) {
-  .mirror-premium {
-    --mirror-cover: url("/images/responsive/1600/hero/homepage.jpg.webp");
-  }
+  --mirror-cover: none;
 }
 
 .mirror-premium main .model-guides {
@@ -2710,4 +2705,69 @@ main a.group.no-underline:where(:has(> div)) {
     text-decoration: underline;
     margin-top: 0;
   }
+}
+
+.mirror-premium main :is(article, div) > section:first-child:not(.model-hero) > .absolute.inset-0:has(> img) {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.mirror-premium main section:first-child:has(> .absolute.inset-0 > img):not(.model-hero)::after {
+  background: linear-gradient(0deg, rgb(0 0 0 / 80%), transparent 85%);
+  mix-blend-mode: normal;
+}
+
+.mirror-premium main .catalogue-models {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+}
+
+.mirror-premium main .catalogue-models.space-y-2 > div:not([hidden]) {
+  margin: 0;
+}
+
+.mirror-premium main a.catalogue-model {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  color: #211d18;
+  transform: none;
+  box-shadow: none;
+}
+
+.mirror-premium main a.catalogue-model::before {
+  content: "";
+  aspect-ratio: 16 / 10;
+  background: var(--card-photo) center / cover no-repeat;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.mirror-premium main .catalogue-model > div:first-child {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mirror-premium main .catalogue-model > p {
+  margin-bottom: 1rem;
+  color: #514a43;
+}
+
+.mirror-premium main .catalogue-model > div:last-child {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: #77420e;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.mirror-premium main section:first-child:has(.page-actions) p strong {
+  color: inherit;
 }

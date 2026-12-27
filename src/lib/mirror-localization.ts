@@ -44,6 +44,22 @@ export function localizeMirrorCopy($: CheerioAPI, base: string, locale: Locale) 
   const path = locale === "nl" ? "/nl" + base : base;
   const imported = isImportedGuide($, path);
   localizeGuide($, base, locale);
+  if (locale === "en") {
+    $("main h1, main h2, main h3").each((_, node) => {
+      const heading = $(node);
+      if (heading.text().trim().endsWith("Ford Motor Company")) heading.text(heading.text());
+    });
+  }
+  if (locale === "en" && base.startsWith("/amerikaans/tuners/")) {
+    $("main h2, main p").each((_, node) => {
+      const current = $(node).text().trim();
+      const translated = current
+        .replace(/^Waar (.+) voor staat$/, "What $1 stands for")
+        .replace(/^Merken waarop (.+) past$/, "Brands $1 fits")
+        .replace(/^De producten waar (.+) vandaag de dag mee wordt geassocieerd\.$/, "Products associated with $1.");
+      if (current !== translated) $(node).text(translated);
+    });
+  }
   const title = $("title").first();
   title.text(localizedMetadata("title", title.text(), locale));
   $("body, body *").not("script, style, noscript, code, pre, svg, textarea").contents().each((_, node) => {

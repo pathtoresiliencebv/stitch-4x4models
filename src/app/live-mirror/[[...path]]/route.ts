@@ -591,12 +591,25 @@ async function readBase44EntityResult<T>(
   }
 }
 
+async function loadMirrorRecords(
+  entity: string,
+  filter: Record<string, unknown>,
+  options: { limit?: number; sortBy?: string },
+) {
+  const result = await readBase44EntityResult(entity, filter, options);
+  if (result.status !== "ok") throw new Error("Mirror records unavailable: " + entity);
+  return result.records;
+}
+
+const cachedMirrorRecords = unstable_cache(loadMirrorRecords, ["public-mirror-v1"], { revalidate: 60 });
+
 async function readBase44Entity<T>(
   entity: string,
   filter: Record<string, unknown>,
   options: { limit?: number; sortBy?: string } = {},
 ) {
-  return (await readBase44EntityResult<T>(entity, filter, options)).records;
+  const read = bridgeSecret() ? cachedMirrorRecords : loadMirrorRecords;
+  return await read(entity, filter, options) as T[];
 }
 
 async function preparePublishedBlogPosts(posts: BlogPost[]) {

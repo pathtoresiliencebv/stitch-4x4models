@@ -1,3 +1,4 @@
+import { prepareCataloguePhotos } from "./mirror-catalogue";
 import { addPageActions } from "./mirror-actions";
 import { filterForum } from "./mirror-forum";
 import { localizeEnglishControls } from "./mirror-english-controls";
@@ -6,7 +7,7 @@ import { appendRelatedPages } from "./mirror-related";
 import { applyDutchGuides } from "./mirror-guides";
 import { applyResponsiveImages } from "./mirror-responsive-images";
 import { localizeMirrorCopy } from "./mirror-localization";
-import { editorialSize, replaceDefaultPhoto } from "./editorial-photos";
+import { editorialSize } from "./editorial-photos";
 import { load, type CheerioAPI } from "cheerio";
 import { knownMirrorImagePaths, mirrorImageForPath } from "@/data/live-mirror/image-map";
 import { normalizeCmsImageUrl } from "./cms-images";
@@ -87,27 +88,6 @@ type Preview = Page & { title: string; description: string; image: string };
 
 function setLinks($: CheerioAPI, { path, base, locale, url, search }: Page, translated: boolean) {
   const head = $("head");
-  const hero = $("main img").first();
-  const src = hero.attr("src");
-  const photo = replaceDefaultPhoto(base, src || "");
-  if (src && photo !== src) {
-    hero.attr("src", photo).removeAttr("srcset width height");
-    hero.closest("[data-cms-image]").attr("data-cms-image", photo).css("--cms-section-photo", "url('" + photo + "')");
-  }
-  if (/^\/merken\/[^/]+\/(?!systemen$)[^/]+$/.test(base)) {
-    hero.closest("section:has(h1)").addClass("model-hero");
-    // Omit the decorative brand banner when it would illustrate a different vehicle.
-    $('main article img[src^="/images/brands/"], main article img[src="/images/hero/homepage.jpg"]').each((_i, image) => {
-      if (image === hero[0]) return;
-      const section = $(image).closest("section");
-      if ($(image).parent().hasClass("aspect-[21/9]") && !section.text().trim() &&
-        section.find("img, a, button, video, iframe").length === 1) {
-        section.remove();
-      } else {
-        $(image).remove();
-      }
-    });
-  }
   sizeImages($);
   applyResponsiveImages($, base);
   const credits = $("<a>").attr({ href: "/images/editorial/credits.html", class: "photo-credits" })
@@ -193,6 +173,7 @@ export function finishMirrorSeo(html: string, path: string, translated: boolean,
   const page = { path, base, locale, url, search };
   if (!search) localizeMirrorCopy($, base, locale);
   if (base === "/shop" || base.startsWith("/shop/")) prepareShop($, path, category);
+  prepareCataloguePhotos($, base);
   setLinks($, page, translated);
   if (base === "/forum") filterForum($, path, locale, category);
   if (locale === "en") localizeEnglishControls($, base);

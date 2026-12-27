@@ -54,6 +54,7 @@ const collectionImages: Record<string, string> = {
 };
 
 const journalImages: Record<string, string> = {
+  "recovery-gear-pack-first": "/images/shop/terreinherstel-kit-compleet.jpg",
   "defender-octa-2026-update": "/images/journal/defender-octa-2026-update.jpg",
   "marktanalyse-4x4-verkopen-europa-q1-2026": "/images/journal/marktanalyse-4x4-verkopen-europa-q1-2026.jpg",
   "mercedes-g580-eq-range-kritiek": "/images/journal/mercedes-g580-eq-range-kritiek.jpg",
@@ -219,7 +220,7 @@ export function mirrorImageForPath(href?: string) {
   if (pathname === "/shop") return shopImages["land-rover-defender-90-camel-trophy-1-18"];
   if (pathname === "/leren") return explainerImages["wat-zijn-4x4-modellen"];
   if (pathname === "/amerikaans") return blogImages["amerikaanse-v8-4x4-ford-raptor-ram-trx"];
-  if (pathname === "/forum") return DEFAULT_MIRROR_IMAGE;
+  if (pathname === "/forum") return collectionImages["historische-iconen-4x4-legendes"];
 
   return imageFromKeywords(pathname);
 }
