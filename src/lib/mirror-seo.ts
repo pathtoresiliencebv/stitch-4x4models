@@ -26,6 +26,8 @@ function dimensions(src: string) {
 
 function sizeImages($: CheerioAPI) {
   const first = $("main img").first()[0];
+  const modelImage = $(".model-hero img").first();
+  modelImage.attr({ loading: "eager", fetchpriority: "high" });
   $("img").each((_, node) => {
     const image = $(node);
     const size = dimensions(normalizeCmsImageUrl(image.attr("src")));
@@ -38,6 +40,7 @@ function sizeImages($: CheerioAPI) {
 
 const titles = {
   "/": ["4x4-modellen, merken en terreinwagentechniek | 4x4models", "4x4 models, brands and off-road technology | 4x4models"],
+  "/forum": ["4x4-forum over techniek, ombouw en offroadritten | 4x4models", "4x4 forum and owner experiences · 4x4models"],
   "/shop": ["4x4-shop voor schaalmodellen en offroaduitrusting | 4x4models", "4x4 scale models and off-road gear | 4x4models"],
   "/merken": ["4x4-merken en hun terreinwagens | 4x4models", "4x4 brands and their off-road vehicles | 4x4models"],
   "/blog": ["4x4-blog met koopadvies en technische uitleg | 4x4models", "4x4 buying guides and technical articles | 4x4models"],
@@ -45,7 +48,7 @@ const titles = {
 
 function pageTitle($: CheerioAPI, base: string, locale: string) {
   const title = $("title").first().text().trim();
-  const defaults = /^(?:4x4models — (?:kenniscentrum voor|knowledge centre for) 4x4|(?:Shop|Merken|Brands|Blog) · 4x4models)$/i;
+  const defaults = /^(?:4x4models — (?:kenniscentrum voor|knowledge centre for) 4x4|(?:Shop|Merken|Brands|Blog|Forum) · 4x4models)$/i;
   if (!Object.hasOwn(titles, base) || !defaults.test(title)) return title;
   const improved = titles[base as keyof typeof titles][locale === "nl" ? 0 : 1];
   $("title").first().text(improved);

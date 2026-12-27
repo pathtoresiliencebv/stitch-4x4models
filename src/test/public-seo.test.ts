@@ -127,6 +127,13 @@ it("keeps the model hero visible and removes unrelated brand banners", () => {
     <img src="/images/uploads/custom.jpg"></section></article></main>`;
   const $ = load(finishMirrorSeo(page, "/nl/merken/ford/bronco-everglades", true));
   expect($(".model-hero img").attr("src")).toBe("/images/editorial/bronco-everglades.jpg");
+  expect($('.model-hero img[loading="eager"][fetchpriority="high"]')).toHaveLength(1);
   expect($("article section")).toHaveLength(2);
   expect($("article img").last().attr("src")).toBe("/images/uploads/custom.jpg");
+});
+
+it("makes the default forum title descriptive while preserving a custom title", () => {
+  const page = shell.replace("<title>Test</title>", "<title>Forum · 4x4models</title>");
+  expect(load(finishMirrorSeo(page, "/nl/forum", true))("title").text()).toContain("4x4-forum over techniek");
+  expect(load(finishMirrorSeo(shell, "/nl/forum", true))("title").text()).toBe("Test");
 });
