@@ -34,6 +34,12 @@ export async function PUT(request: NextRequest) {
     const error = validateMutation(body);
     if (error) return NextResponse.json({ error }, { status: 400 });
 
+    if (body.entity === "SeoTask" && body.expected) {
+      const current = await base44Fetch<SeoTask>(`/entities/SeoTask/${body.id}`);
+      if (current.status !== body.expected.status || (current.scheduled_date || null) !== body.expected.time) {
+        return NextResponse.json({ error: "De planning is gewijzigd. Vernieuw de pagina." }, { status: 409 });
+      }
+    }
     const payload = body.entity === "SeoTask"
       ? {
           status: body.status,

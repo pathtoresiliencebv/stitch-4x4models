@@ -11,6 +11,7 @@ import {
   SearchCheck,
   TriangleAlert,
 } from "lucide-react";
+import { localSlot, slotUtc, shiftSeoTasks } from "@/lib/seo-planning";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type {
@@ -59,6 +60,43 @@ export default function AdminSeoManager({
       .filter((page) => !needle || `${page.title} ${page.slug} ${page.focus_keyword || ""}`.toLowerCase().includes(needle))
       .sort((a, b) => (a.seo_score || 0) - (b.seo_score || 0));
   }, [initialPages, query]);
+
+  async function reschedule(task: SeoTask, local: string) {
+    setError("");
+    setMessage("");
+    setWorkingId(task.id);
+    let completed = 0;
+    try {
+      const target = slotUtc(local);
+      if (Date.parse(target) <= Date.now()) throw Error("Kies een tijdstip in de toekomst.");
+      const moves = shiftSeoTasks(tasks, task.id, target);
+      if (moves.length > 1 && !window.confirm(
+        `Ook ${moves.length - 1} volgende taken naar latere werkdagen verschuiven? Laat dit venster open tot het opslaan klaar is.`
+      )) return;
+      for (const move of moves) {
+        const previous = tasks.find(item => item.id === move.id);
+        const response = await fetch("/api/cms/seo/tasks", {
+          method: "PUT", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            entity: "SeoTask", id: move.id, status: "scheduled", scheduled_date: move.time,
+            expected: { status: previous?.status, time: previous?.scheduled_date || null },
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.record) throw Error(result.error || "Opslaan mislukt.");
+        setTasks(items => items.map(item => item.id === move.id ? result.record : item));
+        completed++;
+        setMessage(`${completed} van ${moves.length} opgeslagen.`);
+      }
+      setPlanningId("");
+      setMessage("SEO-planning bijgewerkt.");
+    } catch (reason) {
+      setMessage("");
+      setError(`${reason instanceof Error ? reason.message : "Opslaan mislukt."} ${completed} wijzigingen bevestigd. Controleer de planning voor je verdergaat.`);
+    } finally {
+      setWorkingId("");
+    }
+  }
 
   async function updateSeoRecord(
     entity: "SeoTask" | "SeoAuditIssue",
@@ -205,11 +243,11 @@ export default function AdminSeoManager({
                 <CalendarClock className="h-5 w-5 text-[#855311]" />
                 <div>
                   <p className="font-semibold">SEO-planning</p>
-                  <p className="text-sm text-[#675f55]">Zet werk klaar, plan het in of markeer het als afgerond.</p>
+                  <p className="text-sm text-[#675f55]">Bij uitstel schuiven latere taken mee. Zaterdag en zondag worden overgeslagen.</p>
                 </div>
               </div>
               <div className="space-y-3">
-                {tasks.map((task) => (
+                {[...tasks].sort((a, b) => (a.scheduled_date || "z").localeCompare(b.scheduled_date || "z")).map((task) => (
                   <div className="rounded-md border border-[#eee7db] bg-[#fbfaf7] p-3" key={task.id}>
                     <div className="flex items-start gap-3">
                       <SearchCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#855311]" />
@@ -247,15 +285,10 @@ export default function AdminSeoManager({
                       <form className="mt-3 flex flex-wrap items-end gap-3 text-sm" onSubmit={(event) => {
                         event.preventDefault();
                         const input = event.currentTarget.elements.namedItem("time") as HTMLInputElement;
-                        if (!(Date.parse(input.value) > Date.now())) {
-                          input.setCustomValidity("Kies een tijdstip in de toekomst.");
-                          input.reportValidity();
-                          return;
-                        }
-                        void updateSeoRecord("SeoTask", task.id, "scheduled", new Date(input.value).toISOString());
+                        void reschedule(task, input.value);
                       }}>
-                        <label>Inplannen ({Intl.DateTimeFormat().resolvedOptions().timeZone})
-                          <input type="datetime-local" name="time" required onChange={event => event.currentTarget.setCustomValidity("")}
+                        <label>Inplannen (Amsterdam)
+                          <input type="datetime-local" name="time" required defaultValue={task.scheduled_date ? localSlot(task.scheduled_date) : ""}
                             className="mt-1 block max-w-full rounded border p-2" />
                         </label>
                         <button className="rounded bg-stone-900 px-3 py-2 text-white" disabled={busy}>Opslaan</button>
