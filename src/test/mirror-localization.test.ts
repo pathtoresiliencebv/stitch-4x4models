@@ -24,3 +24,9 @@ it("replaces only the matching boilerplate on journal pages", () => {
   localizeMirrorCopy($, "/journal/bronco-vs-wrangler", "en");
   expect($("p").last().text()).toBe("New editorial paragraph");
 });
+
+it("keeps the article but removes repeated labels and consecutive identical paragraphs", () => {
+  const $ = load('<main><div><p class="uppercase">Overzicht</p></div><div class="prose-article"><p class="cms-managed-section__body">Overview</p><p>Original text</p><p>Original text</p></div></main>');
+  localizeMirrorCopy($, "/merken/toyota/hilux", "en");
+  expect($("main p").toArray().map(node => $(node).text())).toEqual(["Overview", "Original text"]);
+});

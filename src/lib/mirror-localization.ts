@@ -46,8 +46,19 @@ export function localizeMirrorCopy($: CheerioAPI, base: string, locale: Locale) 
       if (current) $(node).attr(attr, localized(current, locale));
     });
   }
+  removeRepeatedCopy($);
+}
+
+function removeRepeatedCopy($: CheerioAPI) {
   $("main .cms-managed-section__body").each((_, node) => {
     const body = $(node);
-    if (body.prev().text().trim() === body.text().trim()) body.remove();
+    const labels = body.siblings(".uppercase, h1, h2").add(body.parent().prev().children(".uppercase"));
+    if (labels.toArray().some((el) => $(el).text().trim() === body.text().trim())) body.remove();
+  });
+  $("main .prose-article > p + p").each((_, node) => {
+    const paragraph = $(node);
+    if (!paragraph.children().length && paragraph.text().trim() && paragraph.prev().text() === paragraph.text()) {
+      paragraph.remove();
+    }
   });
 }

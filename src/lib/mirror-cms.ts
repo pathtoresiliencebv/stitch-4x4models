@@ -1,3 +1,4 @@
+import { localized } from "./mirror-localization";
 import { replaceDefaultPhoto } from "./editorial-photos";
 import * as cheerio from "cheerio";
 import type { Element } from "domhandler";
@@ -330,6 +331,17 @@ function applyCard(
   return true;
 }
 
+// Some imported CMS records stored a section label as its first paragraph.
+// Preserve the actual introduction when the same label already exists in the shell.
+function repeatsSectionLabel($: cheerio.CheerioAPI, target: cheerio.Cheerio<Element>, section: WebsiteSection) {
+  if (!section.body || hasManagedMarkup(section.body)) return false;
+  const locale = section.page_slug?.startsWith("en/") ? "en" : "nl";
+  const label = localized(plainText(section.body), locale).trim();
+  return target.find("p.uppercase, h1, h2").toArray().some((node) =>
+    localized(plainText($(node).text()), locale).trim() === label
+  );
+}
+
 function applySection(
   $: cheerio.CheerioAPI,
   element: Element,
@@ -345,7 +357,7 @@ function applySection(
   if (section.title && heading.length) heading.text(plainText(section.title));
 
   const body = directTextParagraph($, target);
-  if (section.body) {
+  if (section.body && !repeatsSectionLabel($, target, section)) {
     let managedBody: cheerio.Cheerio<Element>;
     if (
       ["text", "media", "feature"].includes(section.section_type || "") &&

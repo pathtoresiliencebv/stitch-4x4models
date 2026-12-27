@@ -297,3 +297,12 @@ describe("mirror CMS structured rendering", () => {
     expect(section.attr("style") || "").not.toContain("--cms-section-photo");
   });
 });
+
+it("retains the original model introduction when the imported body repeats its translated label", () => {
+  const page = '<main><section id="intro"><div><p class="uppercase">Overzicht</p></div><div><p>Original model introduction</p></div></section></main>';
+  const result = applyMirrorCmsContent(page, {
+    ...mirrorCmsFallbackBundle(),
+    sections: [{ id: "intro", section_key: "intro", page_slug: "en/merken/toyota/hilux", section_type: "text", body: "Overview" }],
+  }, "/merken/toyota/hilux");
+  expect(result.html).toContain("Original model introduction");
+});
