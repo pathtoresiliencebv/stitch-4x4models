@@ -20,6 +20,9 @@ export function editorialSize(path: string) {
 
 export function replaceDefaultPhoto(path: string, current: string) {
   const base = stripSupportedLocalePrefix(path);
+  if (base === "/journal/trail-lighting-guide" && current === "/images/collections/beste-4x4-voor-overlanding.jpg") {
+    return "/images/shop/32-inch-led-lightbar-combo.jpg";
+  }
   const brand = base.match(/^\/merken\/([\w-]+)\//)?.[1];
   if (/^\/merken\/ineos-fusilier(\/|$)/.test(base) && current === "/images/brands/ineos.jpg") return editorialPhoto(path) || current;
   if (current === "/images/journal/scout-traveler-productie-2027.jpg") return editorialPhoto(path) || current;

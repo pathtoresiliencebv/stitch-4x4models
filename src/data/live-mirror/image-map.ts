@@ -54,6 +54,7 @@ const collectionImages: Record<string, string> = {
 };
 
 const journalImages: Record<string, string> = {
+  "trail-lighting-guide": "/images/shop/32-inch-led-lightbar-combo.jpg",
   "recovery-gear-pack-first": "/images/shop/terreinherstel-kit-compleet.jpg",
   "defender-octa-2026-update": "/images/journal/defender-octa-2026-update.jpg",
   "marktanalyse-4x4-verkopen-europa-q1-2026": "/images/journal/marktanalyse-4x4-verkopen-europa-q1-2026.jpg",

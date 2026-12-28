@@ -1,3 +1,4 @@
+import { syncModelCounts } from "./mirror-model-counts";
 import { prepareCataloguePhotos } from "./mirror-catalogue";
 import { addPageActions } from "./mirror-actions";
 import { filterForum } from "./mirror-forum";
@@ -174,6 +175,7 @@ export function finishMirrorSeo(html: string, path: string, translated: boolean,
   if (!search) localizeMirrorCopy($, base, locale);
   if (base === "/shop" || base.startsWith("/shop/")) prepareShop($, path, category);
   prepareCataloguePhotos($, base);
+  syncModelCounts($, base, locale);
   setLinks($, page, translated);
   if (base === "/forum") filterForum($, path, locale, category);
   if (locale === "en") localizeEnglishControls($, base);
