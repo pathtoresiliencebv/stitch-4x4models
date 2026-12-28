@@ -1,3 +1,4 @@
+import { prepareMirrorLayout } from "./mirror-layout";
 import { syncModelCounts } from "./mirror-model-counts";
 import { prepareCataloguePhotos } from "./mirror-catalogue";
 import { addPageActions } from "./mirror-actions";
@@ -173,7 +174,7 @@ export function finishMirrorSeo(html: string, path: string, translated: boolean,
   const url = absoluteUrl(path);
   const page = { path, base, locale, url, search };
   if (!search) localizeMirrorCopy($, base, locale);
-  if (base === "/shop" || base.startsWith("/shop/")) prepareShop($, path, category);
+  if (base === "/" || base === "/shop" || base.startsWith("/shop/")) prepareShop($, path, category);
   prepareCataloguePhotos($, base);
   syncModelCounts($, base, locale);
   setLinks($, page, translated);
@@ -182,6 +183,7 @@ export function finishMirrorSeo(html: string, path: string, translated: boolean,
   if (locale === "nl") applyDutchGuides($, base);
   appendRelatedPages($, base, locale);
   addPageActions($, base, locale);
+  prepareMirrorLayout($, base, locale);
   const title = pageTitle($, base, locale);
   const headings = $("main h1");
   if (headings.length === 2 && headings.first().text().trim().replace(/ · 4x4models$/, "") === headings.last().text().trim()) {

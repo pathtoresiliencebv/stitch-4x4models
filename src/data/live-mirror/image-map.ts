@@ -94,9 +94,9 @@ const explainerImages: Record<string, string> = {
 };
 
 const americaImages: Record<string, string> = {
-  "expedition-vehicles": "/images/collections/beste-4x4-voor-overlanding.jpg",
+  "expedition-vehicles": "/images/blog/beste-4x4-voor-overlanding-europa.jpg",
   overlanding: "/images/collections/beste-4x4-voor-overlanding.jpg",
-  "pre-runner": "/images/blog/amerikaanse-v8-4x4-ford-raptor-ram-trx.jpg",
+  "pre-runner": "/images/brands/ford.jpg",
   "rock-crawling": "/images/brands/jeep.jpg",
   "sand-duning": "/images/collections/beste-4x4-woestijn.jpg",
   "texas-lifted-trucks": "/images/blog/beste-4x4-texaanse-woestijn-sasquatch.jpg",

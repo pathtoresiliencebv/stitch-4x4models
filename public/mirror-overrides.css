@@ -354,7 +354,9 @@
 }
 
 .mirror-premium h1 {
-  max-width: 11ch;
+  max-width: min(100%, 24ch);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   line-height: 0.98 !important;
 }
 
@@ -568,7 +570,7 @@ main a.group.no-underline:where(:has(> div)) {
   color: rgba(251, 250, 246, 0.76) !important;
 }
 
-.mirror-premium main a[href^="/amerikaans/"] > div:first-child::before {
+.mirror-premium main a:not(.guide-link)[href^="/amerikaans/"] > div:first-child::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -2707,7 +2709,7 @@ main a.group.no-underline:where(:has(> div)) {
   }
 }
 
-.mirror-premium main :is(article, div) > section:first-child:not(.model-hero) > .absolute.inset-0:has(> img) {
+.mirror-premium main :is(article, div) > section:first-child:not(.model-hero, .home-intro) > .absolute.inset-0:has(> img) {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -2770,4 +2772,183 @@ main a.group.no-underline:where(:has(> div)) {
 
 .mirror-premium main section:first-child:has(.page-actions) p strong {
   color: inherit;
+}
+
+.mirror-premium main > div > section.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  height: auto;
+  min-height: 0;
+  padding: 0 !important;
+  background: #211d18 !important;
+}
+
+.mirror-premium main section.home-intro::after,
+.mirror-premium main section.home-intro > [aria-hidden=true],
+.mirror-premium main section.home-intro > .cms-managed-grid:empty {
+  display: none;
+}
+
+.mirror-premium main > div > section.home-intro > .absolute:has(img) {
+  position: relative;
+  grid-area: 1 / 2;
+  align-self: stretch;
+  min-height: 100%;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+.mirror-premium main .home-intro > .relative {
+  grid-area: 1 / 1;
+  height: auto;
+  padding: clamp(2rem, 5vw, 5rem) 2rem clamp(2rem, 5vw, 5rem) max(2rem, (100vw - 70rem) / 2);
+}
+
+.mirror-premium main .home-intro .max-w-wide {
+  padding: 0;
+}
+
+.mirror-premium main .home-intro h1 {
+  font-size: clamp(2.4rem, 4.2vw, 4.75rem);
+  max-width: 13ch;
+  line-height: 1.06 !important;
+}
+
+.mirror-premium main .home-intro .page-actions a + a {
+  border: 1px solid #d6c6b0;
+}
+
+.mirror-premium main a.guide-link {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  min-height: 0 !important;
+  color: #211d18;
+  overflow-wrap: anywhere;
+  transform: none;
+  box-shadow: none;
+}
+
+.mirror-premium main a.guide-link > .guide-photo {
+  position: relative !important;
+  flex: none;
+  height: auto !important;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  background: var(--card-photo, none) center / cover no-repeat #eae5dd !important;
+}
+
+.mirror-premium main a.guide-link > .guide-photo:has(img) {
+  background-image: none !important;
+}
+
+.mirror-premium main a.guide-link .guide-caption,
+.mirror-premium main a.guide-link .cms-blog-card__summary {
+  position: static !important;
+  padding: 1rem 0 0;
+  color: #514a43 !important;
+}
+
+.mirror-premium main a.guide-link .guide-caption > :first-child:not(h3) {
+  color: #764211 !important;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em !important;
+}
+
+.mirror-premium main a.guide-link h3 {
+  color: #211d18 !important;
+  font-size: clamp(1.2rem, 1.65vw, 1.5rem);
+  line-height: 1.22 !important;
+  max-width: none;
+  text-shadow: none;
+}
+
+.mirror-premium main a.guide-directory {
+  border-top: 1px solid #bfb4a6;
+}
+
+.mirror-premium main .guide-directory .flex {
+  flex-wrap: wrap;
+}
+
+.mirror-premium main .guide-directory .truncate {
+  white-space: normal;
+}
+
+.mirror-premium main .guide-action {
+  margin-top: auto;
+  padding-block: 1rem 0.5rem;
+  color: #79400d;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.mirror-premium main .guide-action::after {
+  content: " →";
+}
+
+.mirror-premium main .guide-link:is(:hover, :focus-visible) h3 {
+  color: #79400d !important;
+}
+
+.mirror-premium main .guide-link:focus-visible {
+  outline: 3px solid #895018;
+  outline-offset: -3px;
+}
+
+@media (max-width: 960px) {
+  .mirror-premium main > div > section.home-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mirror-premium main > div > section.home-intro > .absolute:has(img) {
+    min-height: 0;
+  }
+
+  .mirror-premium main .home-intro > .relative {
+    padding: 1.75rem 1.5rem 2rem;
+  }
+}
+
+.mirror-premium main .home-intro p.uppercase {
+  color: #f5ca91 !important;
+}
+
+.mirror-premium main a.guide-link > div:first-child::before {
+  content: none;
+}
+
+.mirror-premium main .guide-directory .guide-caption {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.6rem;
+}
+
+.mirror-premium main .guide-directory .guide-caption > div:first-child {
+  text-transform: none;
+  letter-spacing: normal !important;
+  font-size: 1rem;
+  color: #514a43 !important;
+}
+
+.mirror-premium main .guide-directory > div:nth-child(2) .flex {
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mirror-premium main .guide-link .cms-blog-card__summary {
+  margin-top: auto;
+}
+
+.mirror-premium main .guide-link .cms-blog-card__summary + .guide-action {
+  margin-top: 0;
+}
+
+.mirror-premium main [data-cms-blog-slug="ontdek-de-beste-4x4-modellen-van-2025-4x4models-com"] img {
+  object-position: center 18%;
 }

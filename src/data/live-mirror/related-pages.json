@@ -54,7 +54,10 @@
   {
     "/merken/ford/f150-raptor": "F-150 Raptor (3rd gen)",
     "/merken/ram/ram-1500-trx": "RAM 1500 TRX (Final Edition)",
-    "/merken/ram/ram-1500-rho": "RAM 1500 RHO (2025+) — de nieuwe top van de off-road 1500-familie",
+    "/merken/ram/ram-1500-rho": {
+      "nl": "RAM 1500 RHO (2025+) — de nieuwe top van de off-road 1500-familie",
+      "en": "RAM 1500 RHO (2025+) — off-road flagship of the 1500 range"
+    },
     "/merken/ford/bronco-raptor": "Bronco Raptor (6th gen)"
   },
   {
@@ -140,7 +143,10 @@
   },
   {
     "/merken/hummer/hummer-ev-pickup-sut": "GMC Hummer EV Pickup (5-foot bed SUT)",
-    "/merken/ram/ram-1500-rho": "RAM 1500 RHO (2025+) — de nieuwe top van de off-road 1500-familie",
+    "/merken/ram/ram-1500-rho": {
+      "nl": "RAM 1500 RHO (2025+) — de nieuwe top van de off-road 1500-familie",
+      "en": "RAM 1500 RHO (2025+) — off-road flagship of the 1500 range"
+    },
     "/merken/ford/f150-raptor": "F-150 Raptor (3rd gen)"
   },
   {

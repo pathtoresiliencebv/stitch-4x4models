@@ -14,6 +14,7 @@ const boilerplate = {
 export function localized(text: string, locale: Locale) {
   const key = text.trim().replace(/\s+/g, " ");
   const dictionary = copy[locale];
+  if (locale === "en" && key === "Lieren, bumpers, locking hubs") return "Winches, bumpers, locking hubs";
   if (!Object.hasOwn(dictionary, key)) return text;
   return text.replace(/\S[\s\S]*\S|\S/, () => dictionary[key]);
 }
@@ -63,7 +64,9 @@ export function localizeMirrorCopy($: CheerioAPI, base: string, locale: Locale) 
   const title = $("title").first();
   title.text(localizedMetadata("title", title.text(), locale));
   $("body, body *").not("script, style, noscript, code, pre, svg, textarea").contents().each((_, node) => {
-    if (node.type === "text" && node.data.trim()) node.data = localized(node.data, locale);
+    if (node.type !== "text" || !node.data.trim()) return;
+    node.data = localized(node.data, locale)
+      .replace(/ \((?:the SUV variant is already (?:listed )?in|de SUV-variant staat al in) brands\.json\)/gi, "");
   });
   const description = $("meta[name=description]").first();
   const content = description.attr("content") || "";

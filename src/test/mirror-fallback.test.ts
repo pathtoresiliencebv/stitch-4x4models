@@ -41,3 +41,33 @@ it("uses recovery equipment on a journal card instead of the homepage lineup", (
   const $ = load(finishMirrorSeo(html, "/journal", true));
   expect($("main img").attr("src")).toBe("/images/shop/terreinherstel-kit-compleet.jpg");
 });
+
+it.each(["en", "nl"])("separates the %s home photo from the controls", locale => {
+  const nl = locale === "nl";
+  const $ = fallback(nl ? "__root__" : "en", nl ? "/nl" : "/");
+  expect($(".home-intro > .absolute img")).toHaveLength(1);
+  expect($(".home-intro .page-actions a")).toHaveLength(2);
+  expect($(".home-intro img").hasClass("animate-ken-burns")).toBe(false);
+  expect($("main .shop-product")).toHaveLength(4);
+});
+
+it.each(["en", "nl"])("keeps the %s American directory separate from the model photos", locale => {
+  const nl = locale === "nl";
+  const $ = fallback(nl ? "amerikaans" : "en__amerikaans", nl ? "/nl/amerikaans" : "/amerikaans");
+  expect($(".guide-directory")).toHaveLength(15);
+  expect($(".guide-directory .guide-photo, .guide-photo h3")).toHaveLength(0);
+  expect($(".guide-directory .guide-action").first().text()).toBe(nl ? "Bekijk specialist" : "View specialist");
+  expect($(".catalogue-model")).toHaveLength(12);
+  const photos = $(".guide-photo").map((_, el) => $(el).parent().css("--card-photo")).get();
+  expect(new Set(photos).size).toBe(6);
+});
+
+it("replaces repeated CMS covers without replacing custom artwork", () => {
+  const page = load(readFileSync("src/data/live-mirror/pages/en__amerikaans.html", "utf8"));
+  page('a[href*="/cultuur/"]').attr("data-cms-image", "/images/collections/beste-4x4-voor-overlanding.jpg");
+  page('a[href$="/rock-crawling"]').attr("data-cms-image", "/images/editorial/wrangler.jpg");
+  const $ = load(finishMirrorSeo(page.html(), "/amerikaans", true));
+  const images = $('a[href*="/cultuur/"].guide-link').map((_, el) => $(el).css("--card-photo")).get();
+  expect(new Set(images).size).toBe(6);
+  expect(images.some(image => image.includes("editorial/wrangler.jpg"))).toBe(true);
+});

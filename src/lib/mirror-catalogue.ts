@@ -58,7 +58,9 @@ function prepareCatalogueCards($: CheerioAPI, base: string) {
     }
     if (!model && !/^\/(journal|amerikaans|blog)\//.test(path)) return;
     const source = card.attr("data-cms-image") || card.find("img").first().attr("src");
-    const photo = !source || source === DEFAULT_MIRROR_IMAGE
+    const genericCover = path.startsWith("/amerikaans/cultuur/") &&
+      (source?.startsWith("/images/brands/") || source === "/images/collections/beste-4x4-voor-overlanding.jpg");
+    const photo = !source || source === DEFAULT_MIRROR_IMAGE || genericCover
       ? mirrorImageForPath(path) : replaceDefaultPhoto(path, source);
     if (photo.startsWith("/images/") && photo !== DEFAULT_MIRROR_IMAGE) card.css("--card-photo", "url('" + photo + "')");
   });
